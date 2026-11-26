@@ -4,7 +4,6 @@ import org.checkerframework.checker.nullness.qual.NonNull;
 import org.checkerframework.checker.nullness.qual.Nullable;
 import org.checkerframework.dataflow.qual.Deterministic;
 import org.checkerframework.dataflow.qual.SideEffectFree;
-import org.semanticweb.owlapi.model.OWLAnnotationProperty;
 import org.semanticweb.owlapi.model.OWLLiteral;
 import org.semanticweb.owlapi.model.OWLObject;
 import org.semanticweb.owlapi.model.OWLObjectVisitor;
@@ -18,15 +17,13 @@ import org.swrlapi.builtins.arguments.SWRLLiteralBuiltInArgument;
 import org.swrlapi.exceptions.SWRLBuiltInException;
 import org.swrlapi.literal.OWLLiteralComparator;
 
+import java.math.BigDecimal;
+import java.util.Collection;
 import java.util.Collections;
-import java.util.Comparator;
-import java.util.Set;
 
 class DefaultSWRLLiteralBuiltInArgument extends DefaultSWRLBuiltInArgument implements SWRLLiteralBuiltInArgument
 {
   private static final long serialVersionUID = 1L;
-
-  @NonNull private static final Comparator<OWLLiteral> owlLiteralComparator = OWLLiteralComparator.COMPARATOR;
 
   @NonNull private final OWLLiteral literal;
 
@@ -69,17 +66,52 @@ class DefaultSWRLLiteralBuiltInArgument extends DefaultSWRLBuiltInArgument imple
     return this.literal.hashCode();
   }
 
-  @SideEffectFree @Deterministic @Override public int compareTo(@NonNull OWLObject o)
+  @Override protected int compareValue(DefaultSWRLBuiltInArgument other)
   {
-    if (o == null)
-      throw new NullPointerException();
+    OWLLiteral otherLiteral = ((DefaultSWRLLiteralBuiltInArgument)other).literal;
+    boolean numeric = OWLLiteralComparator.isNumeric(this.literal);
+    boolean otherNumeric = OWLLiteralComparator.isNumeric(otherLiteral);
+    int difference;
+    if (numeric && otherNumeric) {
+      int category = numericCategory(this.literal);
+      difference = Integer.compare(category, numericCategory(otherLiteral));
+      if (difference == 0 && category == 1)
+        difference = new BigDecimal(this.literal.getLiteral()).compareTo(new BigDecimal(otherLiteral.getLiteral()));
+    } else if (numeric != otherNumeric)
+      difference = numeric ? -1 : 1;
+    else {
+      difference = this.literal.getDatatype().compareTo(otherLiteral.getDatatype());
+      if (difference == 0)
+        difference = OWLLiteralComparator.COMPARATOR.compare(this.literal, otherLiteral);
+    }
+    // Value ordering is useful to SQWRL, but distinct lexical forms, datatypes,
+    // and language tags must not collapse in a TreeSet of arguments.
+    return difference != 0 ? difference : this.literal.compareTo(otherLiteral);
+  }
 
-    if (!(o instanceof SWRLLiteralBuiltInArgument))
-      return -1;
+  private static int numericCategory(OWLLiteral literal)
+  {
+    String value = literal.getLiteral();
+    if (literal.isFloat() || literal.isDouble()) {
+      if (value.equals("-INF") || value.equals("-Infinity"))
+        return 0;
+      if (value.equals("INF") || value.equals("Infinity"))
+        return 2;
+      if (value.equals("NaN"))
+        return 3;
+    }
+    try {
+      new BigDecimal(value);
+      return 1;
+    } catch (NumberFormatException e) {
+      // OWLAPI can represent ill-typed literals; give them a stable structural order.
+      return 4;
+    }
+  }
 
-    SWRLLiteralBuiltInArgument other = (SWRLLiteralBuiltInArgument)o;
-
-    return owlLiteralComparator.compare(this.getLiteral(), other.getLiteral());
+  @Override protected Collection<? extends OWLObject> getSignatureObjects()
+  {
+    return Collections.singleton(this.literal);
   }
 
   @Override public void accept(@NonNull SWRLObjectVisitor visitor)
@@ -117,8 +149,4 @@ class DefaultSWRLLiteralBuiltInArgument extends DefaultSWRLBuiltInArgument imple
     return this.literal.getLiteral();
   }
 
-  @NonNull @Override public Set<@NonNull OWLAnnotationProperty> getAnnotationPropertiesInSignature()
-  {
-    return Collections.<@NonNull OWLAnnotationProperty>emptySet(); // TODO Implement getAnnotationPropertiesInSignature
-  }
 }

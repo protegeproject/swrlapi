@@ -116,12 +116,7 @@ public final class NaturalOrderComparator<T> implements Comparator<T>
 
       // skip over leading zeros
       while (ca == '0') {
-        if (ca == '0') {
-          nza++;
-        } else {
-          // only count consecutive zeroes
-          nza = 0;
-        }
+        nza++;
 
         // if the next character isn't a digit, then we've had a run of only zeros
         // we still need to treat this as a 0 for comparison purposes
@@ -132,12 +127,7 @@ public final class NaturalOrderComparator<T> implements Comparator<T>
       }
 
       while (cb == '0') {
-        if (cb == '0') {
-          nzb++;
-        } else {
-          // only count consecutive zeroes
-          nzb = 0;
-        }
+        nzb++;
 
         // if the next character isn't a digit, then we've had a run of only zeros
         // we still need to treat this as a 0 for comparison purposes

@@ -1017,8 +1017,13 @@ public class SWRLBuiltInLibraryImpl extends AbstractSWRLBuiltInLibrary
     checkNumberOfArgumentsEqualTo(3, arguments.size());
 
     org.apache.axis.types.Duration duration2 = getArgumentAsAnAxisDuration(1, arguments);
-    org.apache.axis.types.Duration duration3 = getArgumentAsAnAxisDuration(2, arguments);
-    org.apache.axis.types.Duration operationDuration = XSDTimeUtil.multiplyYearMonthDurations(duration2, duration3);
+    BigDecimal factor = getArgumentAsADecimal(2, arguments);
+    org.apache.axis.types.Duration operationDuration;
+    try {
+      operationDuration = XSDTimeUtil.multiplyYearMonthDuration(duration2, factor);
+    } catch (IllegalArgumentException | ArithmeticException e) {
+      throw new SWRLBuiltInException("Invalid duration arithmetic: " + e.getMessage(), e);
+    }
 
     return processResultArgument(arguments, 0, axisDuration2XSDDuration(operationDuration));
   }
@@ -1034,8 +1039,13 @@ public class SWRLBuiltInLibraryImpl extends AbstractSWRLBuiltInLibrary
     checkNumberOfArgumentsEqualTo(3, arguments.size());
 
     org.apache.axis.types.Duration duration2 = getArgumentAsAnAxisDuration(1, arguments);
-    org.apache.axis.types.Duration duration3 = getArgumentAsAnAxisDuration(2, arguments);
-    org.apache.axis.types.Duration operationDuration = XSDTimeUtil.divideYearMonthDurations(duration2, duration3);
+    BigDecimal factor = getArgumentAsADecimal(2, arguments);
+    org.apache.axis.types.Duration operationDuration;
+    try {
+      operationDuration = XSDTimeUtil.divideYearMonthDuration(duration2, factor);
+    } catch (IllegalArgumentException | ArithmeticException e) {
+      throw new SWRLBuiltInException("Invalid duration arithmetic: " + e.getMessage(), e);
+    }
 
     return processResultArgument(arguments, 0, axisDuration2XSDDuration(operationDuration));
   }
@@ -1087,8 +1097,13 @@ public class SWRLBuiltInLibraryImpl extends AbstractSWRLBuiltInLibrary
     checkNumberOfArgumentsEqualTo(3, arguments.size());
 
     org.apache.axis.types.Duration duration2 = getArgumentAsAnAxisDuration(1, arguments);
-    org.apache.axis.types.Duration duration3 = getArgumentAsAnAxisDuration(2, arguments);
-    org.apache.axis.types.Duration operationDuration = XSDTimeUtil.multiplyDayTimeDurations(duration2, duration3);
+    BigDecimal factor = getArgumentAsADecimal(2, arguments);
+    org.apache.axis.types.Duration operationDuration;
+    try {
+      operationDuration = XSDTimeUtil.multiplyDayTimeDuration(duration2, factor);
+    } catch (IllegalArgumentException | ArithmeticException e) {
+      throw new SWRLBuiltInException("Invalid duration arithmetic: " + e.getMessage(), e);
+    }
 
     return processResultArgument(arguments, 0, axisDuration2XSDDuration(operationDuration));
   }
@@ -1104,8 +1119,13 @@ public class SWRLBuiltInLibraryImpl extends AbstractSWRLBuiltInLibrary
     checkNumberOfArgumentsEqualTo(3, arguments.size());
 
     org.apache.axis.types.Duration duration2 = getArgumentAsAnAxisDuration(1, arguments);
-    org.apache.axis.types.Duration duration3 = getArgumentAsAnAxisDuration(2, arguments);
-    org.apache.axis.types.Duration operationDuration = XSDTimeUtil.divideDayTimeDurations(duration2, duration3);
+    BigDecimal factor = getArgumentAsADecimal(2, arguments);
+    org.apache.axis.types.Duration operationDuration;
+    try {
+      operationDuration = XSDTimeUtil.divideDayTimeDuration(duration2, factor);
+    } catch (IllegalArgumentException | ArithmeticException e) {
+      throw new SWRLBuiltInException("Invalid duration arithmetic: " + e.getMessage(), e);
+    }
 
     return processResultArgument(arguments, 0, axisDuration2XSDDuration(operationDuration));
   }
@@ -1607,7 +1627,7 @@ public class SWRLBuiltInLibraryImpl extends AbstractSWRLBuiltInLibrary
   private org.apache.axis.types.Time getArgumentAsAnAxisTime(int argumentNumber,
     @NonNull List<@NonNull SWRLBuiltInArgument> arguments) throws SWRLBuiltInException
   {
-    String time = getArgumentAsAString(argumentNumber, arguments);
+    String time = getArgumentAsATime(argumentNumber, arguments).getContent();
 
     try {
       return XSDTimeUtil.xsdTimeString2AxisTime(time);
@@ -1638,7 +1658,7 @@ public class SWRLBuiltInLibraryImpl extends AbstractSWRLBuiltInLibrary
 
   @NonNull private XSDDuration axisDuration2XSDDuration(org.apache.axis.types.@NonNull Duration duration)
   {
-    return new XSDDuration(duration.toString());
+    return new XSDDuration(XSDTimeUtil.axisDuration2XSDDurationString(duration));
   }
 
   @NonNull private XSDTime axisTime2XSDTime(org.apache.axis.types.@NonNull Time time)

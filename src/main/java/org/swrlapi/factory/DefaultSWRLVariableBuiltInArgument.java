@@ -5,7 +5,6 @@ import org.checkerframework.checker.nullness.qual.Nullable;
 import org.checkerframework.dataflow.qual.Deterministic;
 import org.checkerframework.dataflow.qual.SideEffectFree;
 import org.semanticweb.owlapi.model.IRI;
-import org.semanticweb.owlapi.model.OWLAnnotationProperty;
 import org.semanticweb.owlapi.model.OWLObject;
 import org.semanticweb.owlapi.model.OWLObjectVisitor;
 import org.semanticweb.owlapi.model.OWLObjectVisitorEx;
@@ -22,10 +21,11 @@ import org.swrlapi.builtins.arguments.SWRLVariableBuiltInArgument;
 import org.swrlapi.exceptions.SWRLAPIException;
 import org.swrlapi.exceptions.SWRLBuiltInException;
 
-import java.util.HashSet;
+import java.util.Collection;
+import java.util.Collections;
 import java.util.Objects;
 import java.util.Optional;
-import java.util.Set;
+import java.util.stream.Stream;
 
 class DefaultSWRLVariableBuiltInArgument extends DefaultSWRLBuiltInArgument implements SWRLVariableBuiltInArgument
 {
@@ -42,7 +42,7 @@ class DefaultSWRLVariableBuiltInArgument extends DefaultSWRLBuiltInArgument impl
   {
     this.variableIRI = variableIRI;
 
-    com.google.common.base.Optional<String> remainder = variableIRI.getRemainder();
+    Optional<String> remainder = variableIRI.getRemainder();
 
     if (remainder.isPresent())
       variableName = remainder.get();
@@ -161,19 +161,33 @@ class DefaultSWRLVariableBuiltInArgument extends DefaultSWRLBuiltInArgument impl
     return visitor.visit(this);
   }
 
-  private int compareTo(@NonNull SWRLVariableBuiltInArgument o)
+  @Override protected int compareValue(DefaultSWRLBuiltInArgument other)
   {
-    return this.getIRI().compareTo(o.getIRI());
+    DefaultSWRLVariableBuiltInArgument variable = (DefaultSWRLVariableBuiltInArgument)other;
+    int difference = this.variableIRI.compareTo(variable.variableIRI);
+    if (difference != 0)
+      return difference;
+    difference = Boolean.compare(this.isBound, variable.isBound);
+    if (difference != 0)
+      return difference;
+    if (this.builtInResult == variable.builtInResult)
+      return 0;
+    if (this.builtInResult == null)
+      return -1;
+    if (variable.builtInResult == null)
+      return 1;
+    return this.builtInResult.compareTo(variable.builtInResult);
   }
 
-  @SideEffectFree @Deterministic @Override public int compareTo(@NonNull OWLObject o)
+  @Override public Stream<?> components()
   {
-    if (!(o instanceof SWRLVariableBuiltInArgument))
-      return -1;
+    return Stream.concat(Stream.of(this.variableIRI), getSignatureObjects().stream());
+  }
 
-    SWRLVariableBuiltInArgument other = (SWRLVariableBuiltInArgument)o;
-
-    return compareTo(other);
+  @Override protected Collection<? extends OWLObject> getSignatureObjects()
+  {
+    return this.builtInResult == null ? Collections.emptyList()
+      : Collections.singleton(this.builtInResult);
   }
 
   @SideEffectFree @Deterministic @Override public boolean equals(@Nullable Object o)
@@ -204,8 +218,4 @@ class DefaultSWRLVariableBuiltInArgument extends DefaultSWRLBuiltInArgument impl
     return result;
   }
 
-  @NonNull @Override public Set<@NonNull OWLAnnotationProperty> getAnnotationPropertiesInSignature()
-  {
-    return new HashSet<>(); // TODO Implement getAnnotationPropertiesInSignature
-  }
 }

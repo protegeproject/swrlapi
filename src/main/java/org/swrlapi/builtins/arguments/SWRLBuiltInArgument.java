@@ -26,6 +26,15 @@ import java.util.Optional;
  * <p>
  * Similarly, a SWRLAPI-aware parser is required to generate SWRLAPI rules from rule text.
  *
+ * Default implementations order arguments by kind and then by their represented values,
+ * with comparison returning zero exactly when the arguments are equal. Numeric literals
+ * retain numeric ordering, with datatype and lexical form breaking value ties.
+ * <p>
+ * Signatures contain the represented OWL entities, including current bound results and
+ * multi-value contents. A variable IRI alone is not an OWL entity. Returned sets are
+ * independent snapshots. Binding state participates in equality and ordering, so an
+ * argument must not be mutated while used as a key in a hashed or sorted collection.
+ *
  * @see org.swrlapi.core.SWRLAPIRule
  * @see org.swrlapi.core.SWRLAPIBuiltInAtom
  * @see org.swrlapi.core.SWRLAPIOWLOntology

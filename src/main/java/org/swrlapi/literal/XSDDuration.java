@@ -37,13 +37,14 @@ public class XSDDuration extends XSDType<XSDDuration>
 
     XSDDuration otherDuration = (XSDDuration)o;
 
-    return this.duration != null && otherDuration.duration != null && this.duration.equals(otherDuration.duration);
+    return this.duration != null && otherDuration.duration != null && XSDTimeUtil.compareAxisDurations(this.duration, otherDuration.duration) == 0;
   }
 
   @SideEffectFree @Deterministic @Override public int hashCode()
   {
     int code = 34;
-    code += this.duration.hashCode();
+    code += java.util.Objects.hash(XSDTimeUtil.durationMonths(this.duration).stripTrailingZeros(),
+      XSDTimeUtil.durationSeconds(this.duration).stripTrailingZeros());
     return code;
   }
 

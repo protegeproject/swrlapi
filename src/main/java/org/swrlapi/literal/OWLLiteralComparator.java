@@ -109,7 +109,10 @@ public final class OWLLiteralComparator implements Comparator<OWLLiteral>
         if (!areTypesIdentical(l1, l2))
           return -1;
         else {
-          if (l1.getDatatype().isBoolean()) {
+          if (l1.hasLang() || l2.hasLang()) {
+            int lexicalComparison = naturalOrderComparator.compare(l1.getLiteral(), l2.getLiteral());
+            return lexicalComparison != 0 ? lexicalComparison : l1.getLang().compareToIgnoreCase(l2.getLang());
+          } else if (l1.getDatatype().isBoolean()) {
             Boolean b1 = Boolean.parseBoolean(l1.getLiteral());
             Boolean b2 = Boolean.parseBoolean(l2.getLiteral());
             return b1.compareTo(b2);

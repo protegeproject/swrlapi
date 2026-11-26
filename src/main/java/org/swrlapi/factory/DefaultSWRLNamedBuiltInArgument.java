@@ -5,7 +5,6 @@ import org.checkerframework.checker.nullness.qual.Nullable;
 import org.checkerframework.dataflow.qual.Deterministic;
 import org.checkerframework.dataflow.qual.SideEffectFree;
 import org.semanticweb.owlapi.model.IRI;
-import org.semanticweb.owlapi.model.OWLAnnotationProperty;
 import org.semanticweb.owlapi.model.OWLEntity;
 import org.semanticweb.owlapi.model.OWLObject;
 import org.semanticweb.owlapi.model.OWLObjectVisitor;
@@ -14,9 +13,10 @@ import org.semanticweb.owlapi.model.SWRLObjectVisitor;
 import org.semanticweb.owlapi.model.SWRLObjectVisitorEx;
 import org.swrlapi.builtins.arguments.SWRLNamedBuiltInArgument;
 
+import java.util.Collection;
 import java.util.Collections;
 import java.util.Objects;
-import java.util.Set;
+import java.util.stream.Stream;
 
 abstract class DefaultSWRLNamedBuiltInArgument extends DefaultSWRLBuiltInArgument implements SWRLNamedBuiltInArgument
 {
@@ -44,19 +44,19 @@ abstract class DefaultSWRLNamedBuiltInArgument extends DefaultSWRLBuiltInArgumen
     return this;
   }
 
-  @SideEffectFree @Deterministic @Override public int compareTo(@NonNull OWLObject o)
+  @Override protected int compareValue(DefaultSWRLBuiltInArgument other)
   {
-    if (!(o instanceof DefaultSWRLNamedBuiltInArgument))
-      return -1;
-
-    DefaultSWRLNamedBuiltInArgument other = (DefaultSWRLNamedBuiltInArgument)o;
-
-    return this.entity.getIRI().compareTo(other.entity.getIRI());
+    return this.entity.compareTo(((DefaultSWRLNamedBuiltInArgument)other).entity);
   }
 
-  @NonNull @Override public Set<@NonNull OWLAnnotationProperty> getAnnotationPropertiesInSignature()
+  @Override public Stream<?> components()
   {
-    return Collections.<@NonNull OWLAnnotationProperty>emptySet(); // TODO Implement getAnnotationPropertiesInSignature
+    return Stream.of(this.entity);
+  }
+
+  @Override protected Collection<? extends OWLObject> getSignatureObjects()
+  {
+    return Collections.singleton(this.entity);
   }
 
   @SideEffectFree @Deterministic @Override public boolean equals(@Nullable Object o)

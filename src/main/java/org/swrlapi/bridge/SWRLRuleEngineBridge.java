@@ -2,6 +2,7 @@ package org.swrlapi.bridge;
 
 import org.checkerframework.checker.nullness.qual.NonNull;
 import org.semanticweb.owlapi.model.OWLAxiom;
+import org.semanticweb.owlapi.model.OWLOntology;
 import org.swrlapi.builtins.arguments.SWRLBuiltInArgument;
 import org.swrlapi.core.IRIResolver;
 import org.swrlapi.exceptions.SWRLBuiltInException;
@@ -26,6 +27,12 @@ import java.util.List;
  */
 public interface SWRLRuleEngineBridge
 {
+  /** Root ontology for an OWLReasoner view. Custom bridges may override this capability. */
+  default OWLOntology getOWLOntology()
+  {
+    throw new UnsupportedOperationException("This bridge does not expose an OWL ontology");
+  }
+
   /**
    * This method is used by a target rule engine to inform the bridge of its implementation.
    *

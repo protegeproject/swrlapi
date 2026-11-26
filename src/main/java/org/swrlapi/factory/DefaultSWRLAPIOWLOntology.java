@@ -31,7 +31,6 @@ import org.semanticweb.owlapi.model.OWLEntity;
 import org.semanticweb.owlapi.model.OWLEquivalentClassesAxiom;
 import org.semanticweb.owlapi.model.OWLEquivalentDataPropertiesAxiom;
 import org.semanticweb.owlapi.model.OWLEquivalentObjectPropertiesAxiom;
-import org.semanticweb.owlapi.model.OWLException;
 import org.semanticweb.owlapi.model.OWLFunctionalDataPropertyAxiom;
 import org.semanticweb.owlapi.model.OWLFunctionalObjectPropertyAxiom;
 import org.semanticweb.owlapi.model.OWLHasKeyAxiom;
@@ -881,6 +880,20 @@ class DefaultSWRLAPIOWLOntology implements SWRLAPIOWLOntology, OWLOntologyChange
     processOWLAsymmetricObjectPropertyAxioms();
     processOWLDisjointObjectPropertiesAxioms();
     processOWLDisjointDataPropertiesAxioms();
+    processOWLDisjointClassesAxioms();
+    this.assertedOWLAxioms.addAll(getOWLSubPropertyChainOfAxioms());
+    this.assertedOWLAxioms.addAll(getOWLHasKeyAxioms());
+    this.assertedOWLAxioms.addAll(getOWLOntology().getAxioms(AxiomType.NEGATIVE_OBJECT_PROPERTY_ASSERTION, Imports.INCLUDED));
+    this.assertedOWLAxioms.addAll(getOWLOntology().getAxioms(AxiomType.NEGATIVE_DATA_PROPERTY_ASSERTION, Imports.INCLUDED));
+  }
+
+  private void processOWLDisjointClassesAxioms()
+  {
+    Set<OWLDisjointClassesAxiom> axioms = getOWLDisjointClassesAxioms();
+    for (OWLDisjointClassesAxiom axiom : axioms)
+      for (OWLClassExpression expression : axiom.getClassExpressions())
+        generateOWLClassDeclarationAxiomIfNecessary(expression);
+    this.assertedOWLAxioms.addAll(axioms);
   }
 
   private void processOWLClassAssertionAxioms()
@@ -1252,7 +1265,7 @@ class DefaultSWRLAPIOWLOntology implements SWRLAPIOWLOntology, OWLOntologyChange
     return getOWLOntology().getAxioms(AxiomType.SUBCLASS_OF, Imports.INCLUDED);
   }
 
-  @NonNull @SuppressWarnings("unused") private Set<@NonNull OWLDisjointClassesAxiom> getOWLDisjointClassesAxioms()
+  @NonNull private Set<@NonNull OWLDisjointClassesAxiom> getOWLDisjointClassesAxioms()
   {
     return getOWLOntology().getAxioms(AxiomType.DISJOINT_CLASSES, Imports.INCLUDED);
   }
@@ -1424,7 +1437,7 @@ class DefaultSWRLAPIOWLOntology implements SWRLAPIOWLOntology, OWLOntologyChange
       .collect(Collectors.toSet());
   }
 
-  @Override public void ontologiesChanged(@Nonnull List<? extends OWLOntologyChange> list) throws OWLException
+  @Override public void ontologiesChanged(@Nonnull List<? extends OWLOntologyChange> list)
   {
     this.hasOntologyChanged = true;
 
@@ -1433,7 +1446,7 @@ class DefaultSWRLAPIOWLOntology implements SWRLAPIOWLOntology, OWLOntologyChange
         processOntology();
       } catch (SWRLBuiltInException e) {
         String message = "error processing SQWRL queries in ontology: " + e.getMessage();
-        throw new OWLException(message);
+        throw new SWRLAPIException(message, e);
       }
     }
   }

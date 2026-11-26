@@ -1,6 +1,8 @@
 package org.swrlapi.factory;
 
 import org.checkerframework.checker.nullness.qual.NonNull;
+import org.semanticweb.owlapi.apibinding.OWLManager;
+import org.semanticweb.owlapi.model.OWLDataFactory;
 import org.semanticweb.owlapi.model.OWLDatatype;
 import org.semanticweb.owlapi.model.OWLLiteral;
 import org.semanticweb.owlapi.vocab.XSDVocabulary;
@@ -9,7 +11,6 @@ import org.swrlapi.literal.XSDDate;
 import org.swrlapi.literal.XSDDateTime;
 import org.swrlapi.literal.XSDDuration;
 import org.swrlapi.literal.XSDTime;
-import uk.ac.manchester.cs.owl.owlapi.OWLLiteralImpl;
 
 import java.math.BigDecimal;
 import java.math.BigInteger;
@@ -19,91 +20,93 @@ import java.util.List;
 class DefaultOWLLiteralFactory implements OWLLiteralFactory
 {
   @NonNull private final OWLDatatypeFactory datatypeFactory;
+  @NonNull private final OWLDataFactory dataFactory;
 
   public DefaultOWLLiteralFactory()
   {
     this.datatypeFactory = SWRLAPIInternalFactory.createOWLDatatypeFactory();
+    this.dataFactory = OWLManager.getOWLDataFactory();
   }
 
   @NonNull @Override public OWLLiteral getOWLLiteral(byte b)
   {
-    return new OWLLiteralImpl("" + b, "", getOWLDatatypeFactory().getByteDatatype());
+    return this.dataFactory.getOWLLiteral("" + b, getOWLDatatypeFactory().getByteDatatype());
   }
 
   @NonNull @Override public OWLLiteral getOWLLiteral(short s)
   {
-    return new OWLLiteralImpl("" + s, "", getOWLDatatypeFactory().getShortDatatype());
+    return this.dataFactory.getOWLLiteral("" + s, getOWLDatatypeFactory().getShortDatatype());
   }
 
   @NonNull @Override public OWLLiteral getOWLLiteral(int i)
   {
-    return new OWLLiteralImpl("" + i, "", getOWLDatatypeFactory().getIntDatatype());
+    return this.dataFactory.getOWLLiteral("" + i, getOWLDatatypeFactory().getIntDatatype());
   }
 
   @NonNull @Override public OWLLiteral getOWLLiteral(long l)
   {
-    return new OWLLiteralImpl("" + l, "", getOWLDatatypeFactory().getLongDatatype());
+    return this.dataFactory.getOWLLiteral("" + l, getOWLDatatypeFactory().getLongDatatype());
   }
 
   @NonNull @Override public OWLLiteral getOWLLiteral(float f)
   {
-    return new OWLLiteralImpl("" + f, "", getOWLDatatypeFactory().getFloatDatatype());
+    return this.dataFactory.getOWLLiteral("" + f, getOWLDatatypeFactory().getFloatDatatype());
   }
 
   @NonNull @Override public OWLLiteral getOWLLiteral(double d)
   {
-    return new OWLLiteralImpl("" + d, "", getOWLDatatypeFactory().getDoubleDatatype());
+    return this.dataFactory.getOWLLiteral("" + d, getOWLDatatypeFactory().getDoubleDatatype());
   }
 
   @NonNull @Override public OWLLiteral getOWLLiteral(@NonNull BigDecimal d)
   {
-    return new OWLLiteralImpl("" + d, "", getOWLDatatypeFactory().getDecimalDatatype());
+    return this.dataFactory.getOWLLiteral("" + d, getOWLDatatypeFactory().getDecimalDatatype());
   }
 
   @NonNull @Override public OWLLiteral getOWLLiteral(@NonNull BigInteger i)
   {
-    return new OWLLiteralImpl("" + i, "", getOWLDatatypeFactory().getIntegerDatatype());
+    return this.dataFactory.getOWLLiteral("" + i, getOWLDatatypeFactory().getIntegerDatatype());
   }
 
   @NonNull @Override public OWLLiteral getOWLLiteral(@NonNull String s)
   {
-    return new OWLLiteralImpl(s, "", getOWLDatatypeFactory().getStringDatatype());
+    return this.dataFactory.getOWLLiteral(s, getOWLDatatypeFactory().getStringDatatype());
   }
 
   @NonNull @Override public OWLLiteral getOWLLiteral(boolean b)
   {
-    return new OWLLiteralImpl("" + b, "", getOWLDatatypeFactory().getBooleanDatatype());
+    return this.dataFactory.getOWLLiteral("" + b, getOWLDatatypeFactory().getBooleanDatatype());
   }
 
   @NonNull @Override public OWLLiteral getOWLLiteral(URI uri)
   {
-    return new OWLLiteralImpl("" + uri, "", getOWLDatatypeFactory().getURIDatatype());
+    return this.dataFactory.getOWLLiteral("" + uri, getOWLDatatypeFactory().getURIDatatype());
   }
 
   @NonNull @Override public OWLLiteral getOWLLiteral(@NonNull XSDDate date)
   {
-    return new OWLLiteralImpl(date.getContent(), "", getOWLDatatypeFactory().getDateDatatype());
+    return this.dataFactory.getOWLLiteral(date.getContent(), getOWLDatatypeFactory().getDateDatatype());
   }
 
   @NonNull @Override public OWLLiteral getOWLLiteral(@NonNull XSDTime time)
   {
-    return new OWLLiteralImpl(time.getContent(), "", getOWLDatatypeFactory().getTimeDatatype());
+    return this.dataFactory.getOWLLiteral(time.getContent(), getOWLDatatypeFactory().getTimeDatatype());
   }
 
   @NonNull @Override public OWLLiteral getOWLLiteral(@NonNull XSDDateTime datetime)
   {
-    return new OWLLiteralImpl(datetime.getContent(), "", getOWLDatatypeFactory().getDateTimeDatatype());
+    return this.dataFactory.getOWLLiteral(datetime.getContent(), getOWLDatatypeFactory().getDateTimeDatatype());
   }
 
   @NonNull @Override public OWLLiteral getOWLLiteral(@NonNull XSDDuration duration)
   {
-    return new OWLLiteralImpl(duration.getContent(), "", getOWLDatatypeFactory().getDurationDatatype());
+    return this.dataFactory.getOWLLiteral(duration.getContent(), getOWLDatatypeFactory().getDurationDatatype());
   }
 
   @NonNull @Override public OWLLiteral getOWLLiteral(@NonNull String literal, @NonNull OWLDatatype datatype)
   {
     validateOWLLiteral(literal, datatype);
-    return new OWLLiteralImpl(literal, "", datatype);
+    return this.dataFactory.getOWLLiteral(literal, datatype);
   }
 
   @NonNull @Override public OWLLiteral createLeastNarrowNumericOWLLiteral(double value,

@@ -91,4 +91,17 @@ class DefaultSQWRLCollectionVariableBuiltInArgument extends DefaultSWRLVariableB
     result = 31 * result + (collectionGroupID != null ? collectionGroupID.hashCode() : 0);
     return result;
   }
+
+  @Override protected int compareValue(DefaultSWRLBuiltInArgument other)
+  {
+    int difference = super.compareValue(other);
+    if (difference != 0)
+      return difference;
+    DefaultSQWRLCollectionVariableBuiltInArgument collection = (DefaultSQWRLCollectionVariableBuiltInArgument)other;
+    difference = this.queryName.compareTo(collection.queryName);
+    if (difference != 0)
+      return difference;
+    difference = this.collectionName.compareTo(collection.collectionName);
+    return difference != 0 ? difference : this.collectionGroupID.compareTo(collection.collectionGroupID);
+  }
 }

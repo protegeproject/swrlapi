@@ -5,6 +5,7 @@
     <groupId>edu.stanford.swrl</groupId>
     <artifactId>swrlapi-parent</artifactId>
     <version>2.1.4-SNAPSHOT</version>
+    <relativePath>../swrlapi-parent/pom.xml</relativePath>
   </parent>
   
   <groupId>edu.stanford.swrl</groupId>
@@ -117,7 +118,7 @@
             <Bundle-SymbolicName>${project.artifactId}</Bundle-SymbolicName>
             <Include-Resource>{maven-resources}</Include-Resource>
             <Import-Package>
-              org.semanticweb.owlapi.*;version="[${owlapi.version},5.0.0)",
+              org.semanticweb.owlapi.*;version="[${owlapi.version},6.0.0)",
               *
             </Import-Package>
             <Export-Package>

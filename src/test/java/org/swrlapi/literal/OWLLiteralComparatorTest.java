@@ -2,6 +2,7 @@ package org.swrlapi.literal;
 
 import org.junit.Assert;
 import org.junit.Test;
+import org.semanticweb.owlapi.apibinding.OWLManager;
 import org.semanticweb.owlapi.model.OWLLiteral;
 import org.swrlapi.factory.OWLDatatypeFactory;
 import org.swrlapi.factory.OWLLiteralFactory;
@@ -11,6 +12,17 @@ public class OWLLiteralComparatorTest
 {
   private static final OWLLiteralFactory literalFactory = SWRLAPIInternalFactory.createOWLLiteralFactory();
   private static final OWLDatatypeFactory datatypeFactory = SWRLAPIInternalFactory.createOWLDatatypeFactory();
+
+  @Test public void testLanguageTagsDistinguishEqualLexicalValues()
+  {
+    OWLLiteral french = OWLManager.getOWLDataFactory().getOWLLiteral("chat", "fr");
+    OWLLiteral english = OWLManager.getOWLDataFactory().getOWLLiteral("chat", "en");
+    OWLLiteral uppercaseFrench = OWLManager.getOWLDataFactory().getOWLLiteral("chat", "FR");
+
+    Assert.assertTrue(OWLLiteralComparator.COMPARATOR.compare(french, english) > 0);
+    Assert.assertTrue(OWLLiteralComparator.COMPARATOR.compare(english, french) < 0);
+    Assert.assertEquals(0, OWLLiteralComparator.COMPARATOR.compare(french, uppercaseFrench));
+  }
 
   @Test public void testXSDIntegerCompare() throws Exception
   {

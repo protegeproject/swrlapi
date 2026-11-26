@@ -35,10 +35,18 @@ import org.swrlapi.builtins.arguments.SWRLVariableBuiltInArgument;
 import org.swrlapi.exceptions.SWRLAPIException;
 import org.swrlapi.exceptions.SWRLBuiltInException;
 
-import javax.annotation.Nonnull;
+import java.util.ArrayDeque;
+import java.util.Collection;
 import java.util.Collections;
+import java.util.Deque;
+import java.util.IdentityHashMap;
+import java.util.LinkedHashSet;
+import java.util.Objects;
 import java.util.Optional;
 import java.util.Set;
+import java.util.function.Function;
+import java.util.stream.Stream;
+import javax.annotation.Nonnull;
 
 abstract class DefaultSWRLBuiltInArgument implements SWRLBuiltInArgument
 {
@@ -156,79 +164,175 @@ abstract class DefaultSWRLBuiltInArgument implements SWRLBuiltInArgument
       getClass().getName() + " is not an " + SWRLAnnotationPropertyBuiltInArgument.class.getName());
   }
 
+  /** OWL objects represented by this argument, including current binding values. */
+  protected abstract Collection<? extends OWLObject> getSignatureObjects();
+
+  // Bindings are mutable and may refer back to a variable. Do not cache results or
+  // use value-based equality to detect cycles in the binding graph.
+  private <T> Set<T> collectSignatureObjects(Function<OWLObject, Set<T>> extractor)
+  {
+    Set<T> result = new LinkedHashSet<>();
+    Set<OWLObject> visited = Collections.newSetFromMap(new IdentityHashMap<>());
+    Deque<OWLObject> pending = new ArrayDeque<>();
+    pending.add(this);
+    while (!pending.isEmpty()) {
+      OWLObject object = pending.removeFirst();
+      if (!visited.add(object))
+        continue;
+      if (object instanceof DefaultSWRLBuiltInArgument)
+        pending.addAll(((DefaultSWRLBuiltInArgument)object).getSignatureObjects());
+      else
+        result.addAll(extractor.apply(object));
+    }
+    return result;
+  }
+
+  private <T extends OWLEntity> Set<T> signatureOfType(Class<T> type)
+  {
+    Set<T> result = new LinkedHashSet<>();
+    for (OWLEntity entity : getSignature())
+      if (type.isInstance(entity))
+        result.add(type.cast(entity));
+    return result;
+  }
+
   @Override public boolean containsEntityInSignature(@NonNull OWLEntity owlEntity)
   {
-    return false; // TODO implement containsEntityInSignature
+    return getSignature().contains(Objects.requireNonNull(owlEntity));
   }
 
-  @NonNull @Override public Set<@NonNull OWLEntity> getSignature()
+  @NonNull @Override public Set<OWLEntity> getSignature()
   {
-    return Collections.<@NonNull OWLEntity>emptySet(); // TODO implement getSignature
+    return collectSignatureObjects(OWLObject::getSignature);
   }
 
-  @NonNull @Override public Set<@NonNull OWLAnonymousIndividual> getAnonymousIndividuals()
+  @NonNull @Override public Set<OWLAnonymousIndividual> getAnonymousIndividuals()
   {
-    return Collections.<@NonNull OWLAnonymousIndividual>emptySet(); // TODO implement getAnonymousIndividuals
+    return collectSignatureObjects(OWLObject::getAnonymousIndividuals);
   }
 
-  @NonNull @Override public Set<@NonNull OWLClass> getClassesInSignature()
+  @NonNull @Override public Set<OWLClassExpression> getNestedClassExpressions()
   {
-    return Collections.<@NonNull OWLClass>emptySet(); // TODO implement getClassesInSignature
+    return collectSignatureObjects(OWLObject::getNestedClassExpressions);
   }
 
-  @NonNull @Override public Set<@NonNull OWLDataProperty> getDataPropertiesInSignature()
+  @NonNull @Override public Set<OWLClass> getClassesInSignature()
   {
-    return Collections.<@NonNull OWLDataProperty>emptySet(); // TODO implement getDataPropertiesInSignature
+    return signatureOfType(OWLClass.class);
   }
 
-  @NonNull @Override public Set<@NonNull OWLObjectProperty> getObjectPropertiesInSignature()
+  @NonNull @Override public Set<OWLDataProperty> getDataPropertiesInSignature()
   {
-    return Collections.<@NonNull OWLObjectProperty>emptySet(); // TODO implement getObjectPropertiesInSignature
+    return signatureOfType(OWLDataProperty.class);
   }
 
-  @NonNull @Override public Set<@NonNull OWLNamedIndividual> getIndividualsInSignature()
+  @NonNull @Override public Set<OWLObjectProperty> getObjectPropertiesInSignature()
   {
-    return Collections.<@NonNull OWLNamedIndividual>emptySet(); // TODO implement getIndividualInSignature
+    return signatureOfType(OWLObjectProperty.class);
   }
 
-  @NonNull @Override public Set<@NonNull OWLDatatype> getDatatypesInSignature()
+  @NonNull @Override public Set<OWLNamedIndividual> getIndividualsInSignature()
   {
-    return Collections.<@NonNull OWLDatatype>emptySet(); // TODO implement getDatatypesInSignature
+    return signatureOfType(OWLNamedIndividual.class);
   }
 
-  @NonNull @Override public Set<@NonNull OWLClassExpression> getNestedClassExpressions()
+  @NonNull @Override public Set<OWLDatatype> getDatatypesInSignature()
   {
-    return Collections.<@NonNull OWLClassExpression>emptySet(); // TODO implement getNestedClassExpressions
+    return signatureOfType(OWLDatatype.class);
+  }
+
+  @NonNull @Override public Set<OWLAnnotationProperty> getAnnotationPropertiesInSignature()
+  {
+    return signatureOfType(OWLAnnotationProperty.class);
+  }
+
+  // Keep OWLAPI 5's stream accessors consistent with its collection accessors.
+  @Override public Stream<OWLEntity> signature()
+  {
+    return getSignature().stream();
+  }
+
+  @Override public Stream<OWLAnonymousIndividual> anonymousIndividuals()
+  {
+    return getAnonymousIndividuals().stream();
+  }
+
+  @Override public Stream<OWLClassExpression> nestedClassExpressions()
+  {
+    return getNestedClassExpressions().stream();
+  }
+
+  @Override public Stream<OWLClass> classesInSignature()
+  {
+    return getClassesInSignature().stream();
+  }
+
+  @Override public Stream<OWLDataProperty> dataPropertiesInSignature()
+  {
+    return getDataPropertiesInSignature().stream();
+  }
+
+  @Override public Stream<OWLObjectProperty> objectPropertiesInSignature()
+  {
+    return getObjectPropertiesInSignature().stream();
+  }
+
+  @Override public Stream<OWLNamedIndividual> individualsInSignature()
+  {
+    return getIndividualsInSignature().stream();
+  }
+
+  @Override public Stream<OWLDatatype> datatypesInSignature()
+  {
+    return getDatatypesInSignature().stream();
+  }
+
+  @Override public Stream<OWLAnnotationProperty> annotationPropertiesInSignature()
+  {
+    return getAnnotationPropertiesInSignature().stream();
   }
 
   @Override public void accept(@NonNull SWRLObjectVisitor swrlObjectVisitor)
   {
-    // TODO implement accept(SWRLObjectVisitor)
+    swrlObjectVisitor.doDefault(this);
   }
 
   @Nonnull @Override public <O> O accept(@NonNull SWRLObjectVisitorEx<O> swrlObjectVisitorEx)
   {
-    return null; // TODO implement accept(SWRLObjectVisitor)
+    return swrlObjectVisitorEx.doDefault(this);
   }
 
   @Override public void accept(@NonNull OWLObjectVisitor owlObjectVisitor)
   {
-    // TODO implement accept(OWLObjectVisitor)
+    owlObjectVisitor.doDefault(this);
   }
 
   @Nonnull @Override public <O> O accept(@NonNull OWLObjectVisitorEx<O> owlObjectVisitorEx)
   {
-    return null; // TODO implement accept(owlObjectVisitor)
+    return owlObjectVisitorEx.doDefault(this);
   }
 
-  @Override public int compareTo(OWLObject o)
+  /** Compare instances of the same concrete argument class. */
+  protected abstract int compareValue(DefaultSWRLBuiltInArgument other);
+
+  @Override public final int typeIndex()
   {
-    return -1;  // TODO implement compareTo(OWLObject
+    // Distinct from native OWLAPI objects, including SWRLVariable/SWRLLiteralArgument.
+    return 7000 + SWRLBuiltInArgumentType.VALUES.indexOf(getSWRLBuiltInArgumentType());
   }
 
-  @Nonnull @Override public Set<OWLAnnotationProperty> getAnnotationPropertiesInSignature()
+  @Override public final int compareTo(OWLObject other)
   {
-    return Collections.emptySet(); // TODO getAnnotationPropertiesInSignature
+    Objects.requireNonNull(other, "other");
+    if (this == other)
+      return 0;
+    int difference = Integer.compare(typeIndex(), other.typeIndex());
+    if (difference != 0)
+      return difference;
+    difference = getClass().getName().compareTo(other.getClass().getName());
+    if (difference != 0)
+      return difference;
+    return compareValue((DefaultSWRLBuiltInArgument)other);
   }
 
   @Override public boolean isTopEntity()

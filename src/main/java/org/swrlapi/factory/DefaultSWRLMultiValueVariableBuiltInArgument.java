@@ -2,6 +2,7 @@ package org.swrlapi.factory;
 
 import org.checkerframework.checker.nullness.qual.NonNull;
 import org.semanticweb.owlapi.model.IRI;
+import org.semanticweb.owlapi.model.OWLObject;
 import org.swrlapi.builtins.arguments.SWRLBuiltInArgument;
 import org.swrlapi.builtins.arguments.SWRLBuiltInArgumentType;
 import org.swrlapi.builtins.arguments.SWRLBuiltInArgumentVisitor;
@@ -9,6 +10,7 @@ import org.swrlapi.builtins.arguments.SWRLBuiltInArgumentVisitorEx;
 import org.swrlapi.builtins.arguments.SWRLMultiValueVariableBuiltInArgument;
 
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.List;
 import java.util.Objects;
 
@@ -105,5 +107,26 @@ class DefaultSWRLMultiValueVariableBuiltInArgument extends DefaultSWRLVariableBu
     int result = super.hashCode();
     result = 31 * result + (arguments != null ? arguments.hashCode() : 0);
     return result;
+  }
+
+  @Override protected int compareValue(DefaultSWRLBuiltInArgument other)
+  {
+    int difference = super.compareValue(other);
+    if (difference != 0)
+      return difference;
+    List<SWRLBuiltInArgument> otherArguments = ((DefaultSWRLMultiValueVariableBuiltInArgument)other).arguments;
+    for (int i = 0; i < Math.min(this.arguments.size(), otherArguments.size()); i++) {
+      difference = this.arguments.get(i).compareTo(otherArguments.get(i));
+      if (difference != 0)
+        return difference;
+    }
+    return Integer.compare(this.arguments.size(), otherArguments.size());
+  }
+
+  @Override protected Collection<? extends OWLObject> getSignatureObjects()
+  {
+    List<OWLObject> objects = new ArrayList<>(super.getSignatureObjects());
+    objects.addAll(this.arguments);
+    return objects;
   }
 }
