@@ -61,8 +61,6 @@ public class SQWRLResultView extends JPanel implements SWRLAPIView
 
   @Override public void initialize()
   {
-    this.sqwrlQueryControlView.initialize();
-
     setLayout(new BorderLayout());
     JTable sqwrlQueryResultTable = new JTable(this.sqwrlQueryResultTableModel);
 
@@ -82,6 +80,12 @@ public class SQWRLResultView extends JPanel implements SWRLAPIView
 
     add(BorderLayout.CENTER, scrollPane);
     add(BorderLayout.SOUTH, buttonsPanel);
+  }
+
+  void updateResult(@NonNull SQWRLResult result)
+  {
+    this.sqwrlResult = result;
+    validate();
   }
 
   @Override public void validate()

@@ -149,7 +149,7 @@ public class DefaultSWRLRuleEngineDialogManager implements SWRLRuleEngineDialogM
 
   private void createSWRLRuleEditorDialogIfNecessary()
   {
-    if (this.swrlRuleEditorDialog != null) {
+    if (this.swrlRuleEditorDialog == null) {
       this.swrlRuleEditorDialog = new SWRLRuleEditorDialog(swrlRuleEngineModel, this);
       this.swrlRuleEditorDialog.initialize();
     }

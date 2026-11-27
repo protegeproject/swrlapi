@@ -213,9 +213,10 @@ public class SQWRLQueryControlView extends JPanel implements SWRLAPIView
 
       SQWRLResultView sqwrlResultView;
 
-      if (SQWRLQueryControlView.this.sqwrlResultViews.containsKey(queryName)) // Existing result tab found
+      if (SQWRLQueryControlView.this.sqwrlResultViews.containsKey(queryName)) { // Existing result tab found
         sqwrlResultView = SQWRLQueryControlView.this.sqwrlResultViews.get(queryName);
-      else { // Create new result tab
+        sqwrlResultView.updateResult(sqwrlResult);
+      } else { // Create new result tab
         sqwrlResultView = new SQWRLResultView(SQWRLQueryControlView.this.queryEngineModel, queryName, sqwrlResult,
           this.sqwrlQueryControlView);
         sqwrlResultView.initialize();
