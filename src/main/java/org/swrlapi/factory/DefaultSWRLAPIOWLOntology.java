@@ -107,6 +107,9 @@ import java.util.Optional;
 import java.util.Set;
 import java.util.stream.Collectors;
 
+import static org.semanticweb.owlapi.util.OWLAPIStreamUtils.asSet;
+import static org.semanticweb.owlapi.util.OWLAPIStreamUtils.asList;
+
 class DefaultSWRLAPIOWLOntology implements SWRLAPIOWLOntology, OWLOntologyChangeListener
 {
   private static final Logger log = LoggerFactory.getLogger(DefaultSWRLAPIOWLOntology.class);
@@ -291,7 +294,7 @@ class DefaultSWRLAPIOWLOntology implements SWRLAPIOWLOntology, OWLOntologyChange
     this.owlapiRules.clear();
     this.sqwrlQueries.clear();
 
-    for (SWRLRule owlapiRule : getOWLOntology().getAxioms(AxiomType.SWRL_RULE, Imports.INCLUDED)) {
+    for (SWRLRule owlapiRule : asSet(getOWLOntology().axioms(AxiomType.SWRL_RULE, Imports.INCLUDED))) {
       Optional<@NonNull String> ruleName = getRuleName(owlapiRule);
       boolean isActive = getIsRuleEnabled(owlapiRule);
       String comment = getRuleComment(owlapiRule);
@@ -458,7 +461,7 @@ class DefaultSWRLAPIOWLOntology implements SWRLAPIOWLOntology, OWLOntologyChange
     OWLAnnotationProperty labelAnnotation = getOWLDataFactory()
       .getOWLAnnotationProperty(OWLRDFVocabulary.RDFS_LABEL.getIRI());
 
-    for (OWLAnnotation annotation : owlapiRule.getAnnotations(labelAnnotation)) {
+    for (OWLAnnotation annotation : asSet(owlapiRule.annotations(labelAnnotation))) {
       if (annotation.getValue() instanceof OWLLiteral) {
         OWLLiteral literal = (OWLLiteral)annotation.getValue();
         return Optional.of(literal.getLiteral()); //  We pick the first one
@@ -472,7 +475,7 @@ class DefaultSWRLAPIOWLOntology implements SWRLAPIOWLOntology, OWLOntologyChange
     OWLAnnotationProperty enabledAnnotationProperty = getOWLDataFactory()
       .getOWLAnnotationProperty(IRI.create("http://swrl.stanford.edu/ontologies/3.3/swrla.owl#isRuleEnabled"));
 
-    for (OWLAnnotation annotation : owlapiRule.getAnnotations(enabledAnnotationProperty)) {
+    for (OWLAnnotation annotation : asSet(owlapiRule.annotations(enabledAnnotationProperty))) {
       if (annotation.getValue() instanceof OWLLiteral) {
         OWLLiteral literal = (OWLLiteral)annotation.getValue();
         if (literal.isBoolean())
@@ -487,7 +490,7 @@ class DefaultSWRLAPIOWLOntology implements SWRLAPIOWLOntology, OWLOntologyChange
     OWLAnnotationProperty commentAnnotationProperty = getOWLDataFactory()
       .getOWLAnnotationProperty(OWLRDFVocabulary.RDFS_COMMENT.getIRI());
 
-    for (OWLAnnotation annotation : owlapiRule.getAnnotations(commentAnnotationProperty)) {
+    for (OWLAnnotation annotation : asSet(owlapiRule.annotations(commentAnnotationProperty))) {
       if (annotation.getValue() instanceof OWLLiteral) {
         OWLLiteral literal = (OWLLiteral)annotation.getValue();
         return literal.getLiteral(); // We pick the first one
@@ -608,8 +611,8 @@ class DefaultSWRLAPIOWLOntology implements SWRLAPIOWLOntology, OWLOntologyChange
   @NonNull private SWRLAPIRule convertOWLAPIRule2SWRLAPIRule(@NonNull SWRLRule owlapiRule, @NonNull String ruleName,
     @NonNull String comment, boolean isActive) throws SWRLBuiltInException
   {
-    List<@NonNull SWRLAtom> owlapiBodyAtoms = new ArrayList<>(owlapiRule.getBody());
-    List<@NonNull SWRLAtom> owlapiHeadAtoms = new ArrayList<>(owlapiRule.getHead());
+    List<@NonNull SWRLAtom> owlapiBodyAtoms = asList(owlapiRule.body().distinct());
+    List<@NonNull SWRLAtom> owlapiHeadAtoms = asList(owlapiRule.head().distinct());
     List<@NonNull SWRLAtom> swrlapiBodyAtoms = new ArrayList<>();
     List<@NonNull SWRLAtom> swrlapiHeadAtoms = new ArrayList<>();
 
@@ -621,7 +624,7 @@ class DefaultSWRLAPIOWLOntology implements SWRLAPIOWLOntology, OWLOntologyChange
           .swrlBuiltInIRI2PrefixedName(builtInIRI);
         // Even if we do not have an implementation for a built-in we must process it
         String builtInPrefixedName = knownBuiltInPrefixedName.orElseGet(() -> iri2PrefixedName(builtInIRI));
-        List<@NonNull SWRLDArgument> swrlDArguments = builtInAtom.getArguments();
+        List<@NonNull SWRLDArgument> swrlDArguments = asList(builtInAtom.arguments());
         List<@NonNull SWRLBuiltInArgument> swrlBuiltInArguments = convertSWRLDArguments2SWRLBuiltInArguments(
           swrlDArguments);
         SWRLBuiltInAtom swrlapiBuiltInAtom = getSWRLAPIOWLDataFactory()
@@ -636,7 +639,7 @@ class DefaultSWRLAPIOWLOntology implements SWRLAPIOWLOntology, OWLOntologyChange
         SWRLBuiltInAtom builtInAtom = (SWRLBuiltInAtom)atom;
         IRI builtInIRI = builtInAtom.getPredicate();
         String builtInPrefixedName = iri2PrefixedName(builtInIRI);
-        List<@NonNull SWRLDArgument> swrlDArguments = builtInAtom.getArguments();
+        List<@NonNull SWRLDArgument> swrlDArguments = asList(builtInAtom.arguments());
         List<@NonNull SWRLBuiltInArgument> swrlBuiltInArguments = convertSWRLDArguments2SWRLBuiltInArguments(
           swrlDArguments);
         SWRLBuiltInAtom swrlapiBuiltInAtom = getSWRLAPIOWLDataFactory()
@@ -883,15 +886,15 @@ class DefaultSWRLAPIOWLOntology implements SWRLAPIOWLOntology, OWLOntologyChange
     processOWLDisjointClassesAxioms();
     this.assertedOWLAxioms.addAll(getOWLSubPropertyChainOfAxioms());
     this.assertedOWLAxioms.addAll(getOWLHasKeyAxioms());
-    this.assertedOWLAxioms.addAll(getOWLOntology().getAxioms(AxiomType.NEGATIVE_OBJECT_PROPERTY_ASSERTION, Imports.INCLUDED));
-    this.assertedOWLAxioms.addAll(getOWLOntology().getAxioms(AxiomType.NEGATIVE_DATA_PROPERTY_ASSERTION, Imports.INCLUDED));
+    this.assertedOWLAxioms.addAll(asSet(getOWLOntology().axioms(AxiomType.NEGATIVE_OBJECT_PROPERTY_ASSERTION, Imports.INCLUDED)));
+    this.assertedOWLAxioms.addAll(asSet(getOWLOntology().axioms(AxiomType.NEGATIVE_DATA_PROPERTY_ASSERTION, Imports.INCLUDED)));
   }
 
   private void processOWLDisjointClassesAxioms()
   {
     Set<OWLDisjointClassesAxiom> axioms = getOWLDisjointClassesAxioms();
     for (OWLDisjointClassesAxiom axiom : axioms)
-      for (OWLClassExpression expression : axiom.getClassExpressions())
+      for (OWLClassExpression expression : asSet(axiom.classExpressions()))
         generateOWLClassDeclarationAxiomIfNecessary(expression);
     this.assertedOWLAxioms.addAll(axioms);
   }
@@ -973,7 +976,7 @@ class DefaultSWRLAPIOWLOntology implements SWRLAPIOWLOntology, OWLOntologyChange
   {
     Set<@NonNull OWLSameIndividualAxiom> axioms = getOWLSameIndividualAxioms();
     for (OWLSameIndividualAxiom axiom : axioms) {
-      axiom.getIndividuals().forEach(this::generateOWLIndividualDeclarationAxiomIfNecessary);
+      axiom.individuals().distinct().forEachOrdered(this::generateOWLIndividualDeclarationAxiomIfNecessary);
     }
     this.assertedOWLAxioms.addAll(axioms);
   }
@@ -982,7 +985,7 @@ class DefaultSWRLAPIOWLOntology implements SWRLAPIOWLOntology, OWLOntologyChange
   {
     Set<@NonNull OWLDifferentIndividualsAxiom> axioms = getOWLDifferentIndividualsAxioms();
     for (OWLDifferentIndividualsAxiom axiom : axioms) {
-      axiom.getIndividuals().forEach(this::generateOWLIndividualDeclarationAxiomIfNecessary);
+      axiom.individuals().distinct().forEachOrdered(this::generateOWLIndividualDeclarationAxiomIfNecessary);
     }
     this.assertedOWLAxioms.addAll(axioms);
   }
@@ -1001,7 +1004,7 @@ class DefaultSWRLAPIOWLOntology implements SWRLAPIOWLOntology, OWLOntologyChange
   {
     Set<@NonNull OWLEquivalentClassesAxiom> axioms = getOWLEquivalentClassesAxioms();
     for (OWLEquivalentClassesAxiom axiom : axioms) {
-      axiom.getNamedClasses().forEach(this::generateOWLClassDeclarationAxiom);
+      axiom.namedClasses().distinct().forEachOrdered(this::generateOWLClassDeclarationAxiom);
     }
     this.assertedOWLAxioms.addAll(axioms);
   }
@@ -1125,7 +1128,7 @@ class DefaultSWRLAPIOWLOntology implements SWRLAPIOWLOntology, OWLOntologyChange
   {
     Set<@NonNull OWLEquivalentObjectPropertiesAxiom> axioms = getOWLEquivalentObjectPropertiesAxioms();
     for (OWLEquivalentObjectPropertiesAxiom axiom : axioms) {
-      axiom.getProperties().forEach(this::generateOWLObjectPropertyDeclarationAxiomIfNecessary);
+      axiom.properties().distinct().forEachOrdered(this::generateOWLObjectPropertyDeclarationAxiomIfNecessary);
     }
     this.assertedOWLAxioms.addAll(axioms);
   }
@@ -1134,7 +1137,7 @@ class DefaultSWRLAPIOWLOntology implements SWRLAPIOWLOntology, OWLOntologyChange
   {
     Set<@NonNull OWLEquivalentDataPropertiesAxiom> axioms = getOWLEquivalentDataPropertiesAxioms();
     for (OWLEquivalentDataPropertiesAxiom axiom : axioms) {
-      axiom.getProperties().forEach(this::generateOWLDataPropertyDeclarationAxiomIfNecessary);
+      axiom.properties().distinct().forEachOrdered(this::generateOWLDataPropertyDeclarationAxiomIfNecessary);
     }
     this.assertedOWLAxioms.addAll(axioms);
   }
@@ -1153,7 +1156,7 @@ class DefaultSWRLAPIOWLOntology implements SWRLAPIOWLOntology, OWLOntologyChange
   {
     Set<@NonNull OWLDisjointObjectPropertiesAxiom> axioms = getOWLDisjointObjectPropertiesAxioms();
     for (OWLDisjointObjectPropertiesAxiom axiom : axioms) {
-      axiom.getProperties().forEach(this::generateOWLObjectPropertyDeclarationAxiomIfNecessary);
+      axiom.properties().distinct().forEachOrdered(this::generateOWLObjectPropertyDeclarationAxiomIfNecessary);
     }
     this.assertedOWLAxioms.addAll(axioms);
   }
@@ -1162,7 +1165,7 @@ class DefaultSWRLAPIOWLOntology implements SWRLAPIOWLOntology, OWLOntologyChange
   {
     Set<@NonNull OWLDisjointDataPropertiesAxiom> axioms = getOWLDisjointDataPropertiesAxioms();
     for (OWLDisjointDataPropertiesAxiom axiom : axioms) {
-      axiom.getProperties().forEach(this::generateOWLDataPropertyDeclarationAxiomIfNecessary);
+      axiom.properties().distinct().forEachOrdered(this::generateOWLDataPropertyDeclarationAxiomIfNecessary);
     }
     this.assertedOWLAxioms.addAll(axioms);
   }
@@ -1222,217 +1225,217 @@ class DefaultSWRLAPIOWLOntology implements SWRLAPIOWLOntology, OWLOntologyChange
 
   @NonNull private Set<@NonNull OWLSameIndividualAxiom> getOWLSameIndividualAxioms()
   {
-    return getOWLOntology().getAxioms(AxiomType.SAME_INDIVIDUAL, Imports.INCLUDED);
+    return asSet(getOWLOntology().axioms(AxiomType.SAME_INDIVIDUAL, Imports.INCLUDED));
   }
 
   @NonNull private Set<@NonNull OWLDifferentIndividualsAxiom> getOWLDifferentIndividualsAxioms()
   {
-    return getOWLOntology().getAxioms(AxiomType.DIFFERENT_INDIVIDUALS, Imports.INCLUDED);
+    return asSet(getOWLOntology().axioms(AxiomType.DIFFERENT_INDIVIDUALS, Imports.INCLUDED));
   }
 
   @NonNull private Set<@NonNull OWLSubObjectPropertyOfAxiom> getOWLSubObjectPropertyOfAxioms()
   {
-    return getOWLOntology().getAxioms(AxiomType.SUB_OBJECT_PROPERTY, Imports.INCLUDED);
+    return asSet(getOWLOntology().axioms(AxiomType.SUB_OBJECT_PROPERTY, Imports.INCLUDED));
   }
 
   @NonNull private Set<@NonNull OWLSubDataPropertyOfAxiom> getOWLSubDataPropertyOfAxioms()
   {
-    return getOWLOntology().getAxioms(AxiomType.SUB_DATA_PROPERTY, Imports.INCLUDED);
+    return asSet(getOWLOntology().axioms(AxiomType.SUB_DATA_PROPERTY, Imports.INCLUDED));
   }
 
   @NonNull private Set<@NonNull OWLEquivalentClassesAxiom> getOWLEquivalentClassesAxioms()
   {
-    return getOWLOntology().getAxioms(AxiomType.EQUIVALENT_CLASSES, Imports.INCLUDED);
+    return asSet(getOWLOntology().axioms(AxiomType.EQUIVALENT_CLASSES, Imports.INCLUDED));
   }
 
   @NonNull private Set<@NonNull OWLClassAssertionAxiom> getOWLClassAssertionAxioms()
   {
-    return getOWLOntology().getAxioms(AxiomType.CLASS_ASSERTION, Imports.INCLUDED);
+    return asSet(getOWLOntology().axioms(AxiomType.CLASS_ASSERTION, Imports.INCLUDED));
   }
 
   @NonNull private Set<@NonNull OWLObjectPropertyAssertionAxiom> getOWLObjectPropertyAssertionAxioms()
   {
-    return getOWLOntology().getAxioms(AxiomType.OBJECT_PROPERTY_ASSERTION, Imports.INCLUDED);
+    return asSet(getOWLOntology().axioms(AxiomType.OBJECT_PROPERTY_ASSERTION, Imports.INCLUDED));
   }
 
   @NonNull private Set<@NonNull OWLDataPropertyAssertionAxiom> getOWLDataPropertyAssertionAxioms()
   {
-    return getOWLOntology().getAxioms(AxiomType.DATA_PROPERTY_ASSERTION, Imports.INCLUDED);
+    return asSet(getOWLOntology().axioms(AxiomType.DATA_PROPERTY_ASSERTION, Imports.INCLUDED));
   }
 
   @NonNull private Set<@NonNull OWLSubClassOfAxiom> getOWLSubClassOfAxioms()
   {
-    return getOWLOntology().getAxioms(AxiomType.SUBCLASS_OF, Imports.INCLUDED);
+    return asSet(getOWLOntology().axioms(AxiomType.SUBCLASS_OF, Imports.INCLUDED));
   }
 
   @NonNull private Set<@NonNull OWLDisjointClassesAxiom> getOWLDisjointClassesAxioms()
   {
-    return getOWLOntology().getAxioms(AxiomType.DISJOINT_CLASSES, Imports.INCLUDED);
+    return asSet(getOWLOntology().axioms(AxiomType.DISJOINT_CLASSES, Imports.INCLUDED));
   }
 
   @NonNull private Set<@NonNull OWLEquivalentDataPropertiesAxiom> getOWLEquivalentDataPropertiesAxioms()
   {
-    return getOWLOntology().getAxioms(AxiomType.EQUIVALENT_DATA_PROPERTIES, Imports.INCLUDED);
+    return asSet(getOWLOntology().axioms(AxiomType.EQUIVALENT_DATA_PROPERTIES, Imports.INCLUDED));
   }
 
   @NonNull private Set<@NonNull OWLEquivalentObjectPropertiesAxiom> getOWLEquivalentObjectPropertiesAxioms()
   {
-    return getOWLOntology().getAxioms(AxiomType.EQUIVALENT_OBJECT_PROPERTIES, Imports.INCLUDED);
+    return asSet(getOWLOntology().axioms(AxiomType.EQUIVALENT_OBJECT_PROPERTIES, Imports.INCLUDED));
   }
 
   @NonNull private Set<@NonNull OWLDisjointDataPropertiesAxiom> getOWLDisjointDataPropertiesAxioms()
   {
-    return getOWLOntology().getAxioms(AxiomType.DISJOINT_DATA_PROPERTIES, Imports.INCLUDED);
+    return asSet(getOWLOntology().axioms(AxiomType.DISJOINT_DATA_PROPERTIES, Imports.INCLUDED));
   }
 
   @NonNull private Set<@NonNull OWLDisjointObjectPropertiesAxiom> getOWLDisjointObjectPropertiesAxioms()
   {
-    return getOWLOntology().getAxioms(AxiomType.DISJOINT_OBJECT_PROPERTIES, Imports.INCLUDED);
+    return asSet(getOWLOntology().axioms(AxiomType.DISJOINT_OBJECT_PROPERTIES, Imports.INCLUDED));
   }
 
   @NonNull private Set<@NonNull OWLObjectPropertyDomainAxiom> getOWLObjectPropertyDomainAxioms()
   {
-    return getOWLOntology().getAxioms(AxiomType.OBJECT_PROPERTY_DOMAIN, Imports.INCLUDED);
+    return asSet(getOWLOntology().axioms(AxiomType.OBJECT_PROPERTY_DOMAIN, Imports.INCLUDED));
   }
 
   @NonNull private Set<@NonNull OWLDataPropertyDomainAxiom> getOWLDataPropertyDomainAxioms()
   {
-    return getOWLOntology().getAxioms(AxiomType.DATA_PROPERTY_DOMAIN, Imports.INCLUDED);
+    return asSet(getOWLOntology().axioms(AxiomType.DATA_PROPERTY_DOMAIN, Imports.INCLUDED));
   }
 
   @NonNull private Set<@NonNull OWLObjectPropertyRangeAxiom> getOWLObjectPropertyRangeAxioms()
   {
-    return getOWLOntology().getAxioms(AxiomType.OBJECT_PROPERTY_RANGE, Imports.INCLUDED);
+    return asSet(getOWLOntology().axioms(AxiomType.OBJECT_PROPERTY_RANGE, Imports.INCLUDED));
   }
 
   @NonNull private Set<@NonNull OWLDataPropertyRangeAxiom> getOWLDataPropertyRangeAxioms()
   {
-    return getOWLOntology().getAxioms(AxiomType.DATA_PROPERTY_RANGE, Imports.INCLUDED);
+    return asSet(getOWLOntology().axioms(AxiomType.DATA_PROPERTY_RANGE, Imports.INCLUDED));
   }
 
   @NonNull private Set<@NonNull OWLFunctionalObjectPropertyAxiom> getOWLFunctionalObjectPropertyAxioms()
   {
-    return getOWLOntology().getAxioms(AxiomType.FUNCTIONAL_OBJECT_PROPERTY, Imports.INCLUDED);
+    return asSet(getOWLOntology().axioms(AxiomType.FUNCTIONAL_OBJECT_PROPERTY, Imports.INCLUDED));
   }
 
   @NonNull private Set<@NonNull OWLFunctionalDataPropertyAxiom> getOWLFunctionalDataPropertyAxioms()
   {
-    return getOWLOntology().getAxioms(AxiomType.FUNCTIONAL_DATA_PROPERTY, Imports.INCLUDED);
+    return asSet(getOWLOntology().axioms(AxiomType.FUNCTIONAL_DATA_PROPERTY, Imports.INCLUDED));
   }
 
   @NonNull private Set<@NonNull OWLIrreflexiveObjectPropertyAxiom> getOWLIrreflexiveObjectPropertyAxioms()
   {
-    return getOWLOntology().getAxioms(AxiomType.IRREFLEXIVE_OBJECT_PROPERTY, Imports.INCLUDED);
+    return asSet(getOWLOntology().axioms(AxiomType.IRREFLEXIVE_OBJECT_PROPERTY, Imports.INCLUDED));
   }
 
   @NonNull private Set<@NonNull OWLInverseFunctionalObjectPropertyAxiom> getOWLInverseFunctionalObjectPropertyAxioms()
   {
-    return getOWLOntology().getAxioms(AxiomType.INVERSE_FUNCTIONAL_OBJECT_PROPERTY, Imports.INCLUDED);
+    return asSet(getOWLOntology().axioms(AxiomType.INVERSE_FUNCTIONAL_OBJECT_PROPERTY, Imports.INCLUDED));
   }
 
   @NonNull private Set<@NonNull OWLTransitiveObjectPropertyAxiom> getOWLTransitiveObjectPropertyAxioms()
   {
-    return getOWLOntology().getAxioms(AxiomType.TRANSITIVE_OBJECT_PROPERTY, Imports.INCLUDED);
+    return asSet(getOWLOntology().axioms(AxiomType.TRANSITIVE_OBJECT_PROPERTY, Imports.INCLUDED));
   }
 
   @NonNull private Set<@NonNull OWLSymmetricObjectPropertyAxiom> getOWLSymmetricObjectPropertyAxioms()
   {
-    return getOWLOntology().getAxioms(AxiomType.SYMMETRIC_OBJECT_PROPERTY, Imports.INCLUDED);
+    return asSet(getOWLOntology().axioms(AxiomType.SYMMETRIC_OBJECT_PROPERTY, Imports.INCLUDED));
   }
 
   @NonNull private Set<@NonNull OWLAsymmetricObjectPropertyAxiom> getOWLAsymmetricObjectPropertyAxioms()
   {
-    return getOWLOntology().getAxioms(AxiomType.ASYMMETRIC_OBJECT_PROPERTY, Imports.INCLUDED);
+    return asSet(getOWLOntology().axioms(AxiomType.ASYMMETRIC_OBJECT_PROPERTY, Imports.INCLUDED));
   }
 
   @NonNull private Set<@NonNull OWLInverseObjectPropertiesAxiom> getOWLInverseObjectPropertiesAxioms()
   {
-    return getOWLOntology().getAxioms(AxiomType.INVERSE_OBJECT_PROPERTIES, Imports.INCLUDED);
+    return asSet(getOWLOntology().axioms(AxiomType.INVERSE_OBJECT_PROPERTIES, Imports.INCLUDED));
   }
 
   @NonNull private Set<@NonNull OWLNegativeDataPropertyAssertionAxiom> getOWLNegativeDataPropertyAssertionAxioms()
   {
-    return getOWLOntology().getAxioms(AxiomType.NEGATIVE_DATA_PROPERTY_ASSERTION, Imports.INCLUDED);
+    return asSet(getOWLOntology().axioms(AxiomType.NEGATIVE_DATA_PROPERTY_ASSERTION, Imports.INCLUDED));
   }
 
   @NonNull private Set<@NonNull OWLNegativeObjectPropertyAssertionAxiom> getOWLNegativeObjectPropertyAssertionAxioms()
   {
-    return getOWLOntology().getAxioms(AxiomType.NEGATIVE_OBJECT_PROPERTY_ASSERTION, Imports.INCLUDED);
+    return asSet(getOWLOntology().axioms(AxiomType.NEGATIVE_OBJECT_PROPERTY_ASSERTION, Imports.INCLUDED));
   }
 
   @NonNull private Set<@NonNull OWLReflexiveObjectPropertyAxiom> getOWLReflexiveObjectPropertyAxioms()
   {
-    return getOWLOntology().getAxioms(AxiomType.REFLEXIVE_OBJECT_PROPERTY, Imports.INCLUDED);
+    return asSet(getOWLOntology().axioms(AxiomType.REFLEXIVE_OBJECT_PROPERTY, Imports.INCLUDED));
   }
 
   @NonNull private Set<@NonNull OWLDisjointUnionAxiom> getOWLDisjointUnionAxioms()
   {
-    return getOWLOntology().getAxioms(AxiomType.DISJOINT_UNION, Imports.INCLUDED);
+    return asSet(getOWLOntology().axioms(AxiomType.DISJOINT_UNION, Imports.INCLUDED));
   }
 
   @NonNull private Set<@NonNull OWLAnnotationAssertionAxiom> getOWLAnnotationAssertionAxioms()
   {
-    return getOWLOntology().getAxioms(AxiomType.ANNOTATION_ASSERTION, Imports.INCLUDED);
+    return asSet(getOWLOntology().axioms(AxiomType.ANNOTATION_ASSERTION, Imports.INCLUDED));
   }
 
   @NonNull private Set<@NonNull OWLSubPropertyChainOfAxiom> getOWLSubPropertyChainOfAxioms()
   {
-    return getOWLOntology().getAxioms(AxiomType.SUB_PROPERTY_CHAIN_OF, Imports.INCLUDED);
+    return asSet(getOWLOntology().axioms(AxiomType.SUB_PROPERTY_CHAIN_OF, Imports.INCLUDED));
   }
 
   @NonNull private Set<@NonNull OWLHasKeyAxiom> getOWLHasKeyAxioms()
   {
-    return getOWLOntology().getAxioms(AxiomType.HAS_KEY, Imports.INCLUDED);
+    return asSet(getOWLOntology().axioms(AxiomType.HAS_KEY, Imports.INCLUDED));
   }
 
   @NonNull @SuppressWarnings("unused") private Set<@NonNull OWLDatatypeDefinitionAxiom> getOWLDatatypeDefinitionAxioms()
   {
-    return getOWLOntology().getAxioms(AxiomType.DATATYPE_DEFINITION, Imports.INCLUDED);
+    return asSet(getOWLOntology().axioms(AxiomType.DATATYPE_DEFINITION, Imports.INCLUDED));
   }
 
   @NonNull @SuppressWarnings("unused") private Set<@NonNull OWLAnnotationPropertyRangeAxiom> getOWLAnnotationPropertyRangeAxioms()
   {
-    return getOWLOntology().getAxioms(AxiomType.ANNOTATION_PROPERTY_RANGE, Imports.INCLUDED);
+    return asSet(getOWLOntology().axioms(AxiomType.ANNOTATION_PROPERTY_RANGE, Imports.INCLUDED));
   }
 
   @NonNull @SuppressWarnings("unused") private Set<@NonNull OWLAnnotationPropertyDomainAxiom> getOWLAnnotationPropertyDomainAxioms()
   {
-    return getOWLOntology().getAxioms(AxiomType.ANNOTATION_PROPERTY_DOMAIN, Imports.INCLUDED);
+    return asSet(getOWLOntology().axioms(AxiomType.ANNOTATION_PROPERTY_DOMAIN, Imports.INCLUDED));
   }
 
   @NonNull @SuppressWarnings("unused") private Set<@NonNull OWLSubAnnotationPropertyOfAxiom> getOWLSubAnnotationPropertyOfAxioms()
   {
-    return getOWLOntology().getAxioms(AxiomType.SUB_ANNOTATION_PROPERTY_OF, Imports.INCLUDED);
+    return asSet(getOWLOntology().axioms(AxiomType.SUB_ANNOTATION_PROPERTY_OF, Imports.INCLUDED));
   }
 
   @NonNull private Set<@NonNull OWLDeclarationAxiom> getOWLClassDeclarationAxioms()
   {
-    return getOWLOntology().getAxioms(AxiomType.DECLARATION, Imports.INCLUDED).stream()
+    return getOWLOntology().axioms(AxiomType.DECLARATION, Imports.INCLUDED)
       .filter(owlDeclarationAxiom -> owlDeclarationAxiom.getEntity().isOWLClass()).collect(Collectors.toSet());
   }
 
   @NonNull private Set<@NonNull OWLDeclarationAxiom> getOWLIndividualDeclarationAxioms()
   {
-    return getOWLOntology().getAxioms(AxiomType.DECLARATION, Imports.INCLUDED).stream()
+    return getOWLOntology().axioms(AxiomType.DECLARATION, Imports.INCLUDED)
       .filter(owlDeclarationAxiom -> owlDeclarationAxiom.getEntity().isOWLNamedIndividual())
       .collect(Collectors.toSet());
   }
 
   @NonNull private Set<@NonNull OWLDeclarationAxiom> getOWLObjectPropertyDeclarationAxioms()
   {
-    return getOWLOntology().getAxioms(AxiomType.DECLARATION, Imports.INCLUDED).stream()
+    return getOWLOntology().axioms(AxiomType.DECLARATION, Imports.INCLUDED)
       .filter(owlDeclarationAxiom -> owlDeclarationAxiom.getEntity().isOWLObjectProperty()).collect(Collectors.toSet());
   }
 
   @NonNull private Set<@NonNull OWLDeclarationAxiom> getOWLDataPropertyDeclarationAxioms()
   {
-    return getOWLOntology().getAxioms(AxiomType.DECLARATION, Imports.INCLUDED).stream()
+    return getOWLOntology().axioms(AxiomType.DECLARATION, Imports.INCLUDED)
       .filter(owlDeclarationAxiom -> owlDeclarationAxiom.getEntity().isOWLDataProperty()).collect(Collectors.toSet());
   }
 
   @NonNull private Set<@NonNull OWLDeclarationAxiom> getOWLAnnotationPropertyDeclarationAxioms()
   {
-    return getOWLOntology().getAxioms(AxiomType.DECLARATION, Imports.INCLUDED).stream()
+    return getOWLOntology().axioms(AxiomType.DECLARATION, Imports.INCLUDED)
       .filter(owlDeclarationAxiom -> owlDeclarationAxiom.getEntity().isOWLAnnotationProperty())
       .collect(Collectors.toSet());
   }

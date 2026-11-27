@@ -262,6 +262,67 @@ public class SWRLBuiltInArgumentContractTest
     assertEquals(a.getDatatypesInSignature(), a.datatypesInSignature().collect(Collectors.toSet()));
     assertEquals(a.getAnnotationPropertiesInSignature(), a.annotationPropertiesInSignature().collect(Collectors.toSet()));
   }
+
+  @Test public void signatureStreamsCaptureBindingsBeforeTerminalOperations() throws Exception
+  {
+    SWRLMultiValueVariableBuiltInArgument multi = af.getMultiValueVariableBuiltInArgument(iri,
+      Arrays.asList(af.getClassBuiltInArgument(cls), af.getObjectPropertyBuiltInArgument(op),
+        af.getClassBuiltInArgument(cls)));
+    java.util.stream.Stream<OWLEntity> signature = multi.signature();
+    java.util.stream.Stream<OWLClass> classes = multi.classesInSignature();
+    multi.setArguments(Collections.singletonList(af.getAnnotationPropertyBuiltInArgument(ap)));
+
+    assertEquals(Arrays.asList(cls, op), signature.collect(Collectors.toList()));
+    assertEquals(Collections.singletonList(cls), classes.collect(Collectors.toList()));
+    assertEquals(Collections.singletonList(ap), multi.signature().collect(Collectors.toList()));
+  }
+
+  @Test public void wrappedSignatureRetainsTheCollectionAccessorsEncounterOrder()
+  {
+    OWLClassExpression expression = new uk.ac.manchester.cs.owl.owlapi.OWLObjectSomeValuesFromImpl(op, cls) {
+      @Override public java.util.stream.Stream<OWLEntity> signature()
+      {
+        return java.util.stream.Stream.of(cls, op);
+      }
+
+      @Override public java.util.stream.Stream<OWLEntity> unsortedSignature()
+      {
+        return java.util.stream.Stream.of(op, cls);
+      }
+    };
+    SWRLBuiltInArgument argument = af.getClassExpressionBuiltInArgument(expression);
+    assertEquals(Arrays.asList(op, cls), new ArrayList<>(expression.getSignature()));
+    assertEquals(Arrays.asList(op, cls), new ArrayList<>(argument.getSignature()));
+    assertEquals(Arrays.asList(op, cls), argument.signature().collect(Collectors.toList()));
+  }
+
+  @Test public void cyclicBindingStreamsAreFiniteIndependentSnapshots() throws Exception
+  {
+    SWRLMultiValueVariableBuiltInArgument multi = af.getMultiValueVariableBuiltInArgument(iri);
+    SWRLVariableBuiltInArgument variable = af.getUnboundVariableBuiltInArgument(iri);
+    variable.setBuiltInResult(multi);
+    multi.addArgument(variable);
+    multi.addArgument(af.getClassBuiltInArgument(cls));
+    java.util.stream.Stream<OWLEntity> snapshot = variable.signature();
+    multi.addArgument(af.getObjectPropertyBuiltInArgument(op));
+
+    assertEquals(Collections.singletonList(cls), snapshot.collect(Collectors.toList()));
+    assertEquals(Arrays.asList(cls, op), variable.signature().collect(Collectors.toList()));
+  }
+
+  @Test public void signatureStreamCreationRetainsEagerFailures()
+  {
+    SWRLBuiltInArgument broken = new DefaultSWRLClassExpressionBuiltInArgument(cls) {
+      @Override protected Collection<? extends OWLObject> getSignatureObjects()
+      {
+        throw new IllegalStateException("invalid binding");
+      }
+    };
+    assertThrows(IllegalStateException.class, broken::signature);
+    assertThrows(IllegalStateException.class, broken::classesInSignature);
+    assertThrows(IllegalStateException.class, () -> broken.containsEntityInSignature(null));
+    assertThrows(NullPointerException.class, () -> af.getClassBuiltInArgument(cls).containsEntityInSignature(null));
+  }
   @Test public void durationArgumentsKeepAConsistentTotalOrder() {
     List<SWRLBuiltInArgument> values = new ArrayList<>();
     OWLDatatype duration = df.getOWLDatatype(IRI.create("http://www.w3.org/2001/XMLSchema#duration"));

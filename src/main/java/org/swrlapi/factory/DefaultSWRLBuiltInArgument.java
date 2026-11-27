@@ -48,6 +48,8 @@ import java.util.function.Function;
 import java.util.stream.Stream;
 import javax.annotation.Nonnull;
 
+import static org.semanticweb.owlapi.util.OWLAPIStreamUtils.asSet;
+
 abstract class DefaultSWRLBuiltInArgument implements SWRLBuiltInArgument
 {
   private static final long serialVersionUID = 1L;
@@ -169,7 +171,7 @@ abstract class DefaultSWRLBuiltInArgument implements SWRLBuiltInArgument
 
   // Bindings are mutable and may refer back to a variable. Do not cache results or
   // use value-based equality to detect cycles in the binding graph.
-  private <T> Set<T> collectSignatureObjects(Function<OWLObject, Set<T>> extractor)
+  private <T> Set<T> collectSignatureObjects(Function<OWLObject, Stream<T>> extractor)
   {
     Set<T> result = new LinkedHashSet<>();
     Set<OWLObject> visited = Collections.newSetFromMap(new IdentityHashMap<>());
@@ -182,38 +184,35 @@ abstract class DefaultSWRLBuiltInArgument implements SWRLBuiltInArgument
       if (object instanceof DefaultSWRLBuiltInArgument)
         pending.addAll(((DefaultSWRLBuiltInArgument)object).getSignatureObjects());
       else
-        result.addAll(extractor.apply(object));
+        extractor.apply(object).forEachOrdered(result::add);
     }
     return result;
   }
 
   private <T extends OWLEntity> Set<T> signatureOfType(Class<T> type)
   {
-    Set<T> result = new LinkedHashSet<>();
-    for (OWLEntity entity : getSignature())
-      if (type.isInstance(entity))
-        result.add(type.cast(entity));
-    return result;
+    return signature().filter(type::isInstance).map(type::cast)
+      .collect(java.util.stream.Collectors.toCollection(LinkedHashSet::new));
   }
 
   @Override public boolean containsEntityInSignature(@NonNull OWLEntity owlEntity)
   {
-    return getSignature().contains(Objects.requireNonNull(owlEntity));
+    return asSet(signature()).contains(Objects.requireNonNull(owlEntity));
   }
 
   @NonNull @Override public Set<OWLEntity> getSignature()
   {
-    return collectSignatureObjects(OWLObject::getSignature);
+    return collectSignatureObjects(OWLObject::unsortedSignature);
   }
 
   @NonNull @Override public Set<OWLAnonymousIndividual> getAnonymousIndividuals()
   {
-    return collectSignatureObjects(OWLObject::getAnonymousIndividuals);
+    return collectSignatureObjects(OWLObject::anonymousIndividuals);
   }
 
   @NonNull @Override public Set<OWLClassExpression> getNestedClassExpressions()
   {
-    return collectSignatureObjects(OWLObject::getNestedClassExpressions);
+    return collectSignatureObjects(OWLObject::nestedClassExpressions);
   }
 
   @NonNull @Override public Set<OWLClass> getClassesInSignature()
@@ -246,7 +245,8 @@ abstract class DefaultSWRLBuiltInArgument implements SWRLBuiltInArgument
     return signatureOfType(OWLAnnotationProperty.class);
   }
 
-  // Keep OWLAPI 5's stream accessors consistent with its collection accessors.
+  // Capture mutable bindings eagerly, including traversal failures, before returning a stream.
+  // Keep the collection methods as dispatch points for overrides and detached mutable results.
   @Override public Stream<OWLEntity> signature()
   {
     return getSignature().stream();

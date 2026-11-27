@@ -56,6 +56,9 @@ import org.swrlapi.sqwrl.SQWRLQueryRenderer;
 import java.util.Iterator;
 import java.util.Optional;
 
+import static org.semanticweb.owlapi.util.OWLAPIStreamUtils.asSet;
+import static org.semanticweb.owlapi.util.OWLAPIStreamUtils.asList;
+
 /**
  * Default implementation of a renderer for {@link org.swrlapi.core.SWRLAPIRule} and
  * {@link org.swrlapi.sqwrl.SQWRLQuery} objects.
@@ -79,11 +82,11 @@ class DefaultSWRLRuleAndQueryRenderer implements SWRLRuleRenderer, SQWRLQueryRen
   {
     StringBuilder sb = new StringBuilder();
 
-    sb.append(renderBodyAtoms(rule.getBody().iterator()));
+    sb.append(renderBodyAtoms(asSet(rule.body()).iterator()));
 
     sb.append(" " + SWRLParser.IMP_COMBINATION + " ");
 
-    sb.append(renderHeadAtoms(rule.getHead().iterator()));
+    sb.append(renderHeadAtoms(asSet(rule.head()).iterator()));
 
     return sb.toString();
   }
@@ -217,7 +220,7 @@ class DefaultSWRLRuleAndQueryRenderer implements SWRLRuleRenderer, SQWRLQueryRen
     sb.append(builtInPrefixedName).append("(");
 
     boolean isFirst = true;
-    for (SWRLDArgument argument : builtInAtom.getArguments()) {
+    for (SWRLDArgument argument : asList(builtInAtom.arguments())) {
       if (!isFirst)
         sb.append(", ");
       sb.append(argument.accept(this));

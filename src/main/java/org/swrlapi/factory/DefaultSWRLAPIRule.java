@@ -20,6 +20,7 @@ import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Objects;
 import java.util.Set;
+import static org.semanticweb.owlapi.util.OWLAPIStreamUtils.asList;
 
 public class DefaultSWRLAPIRule extends SWRLRuleImpl implements SWRLAPIRule
 {
@@ -225,7 +226,7 @@ public class DefaultSWRLAPIRule extends SWRLRuleImpl implements SWRLAPIRule
   {
     Set<@NonNull IRI> referencedVariableIRIs = new HashSet<>();
 
-    for (SWRLArgument argument : atom.getAllArguments()) {
+    for (SWRLArgument argument : asList(atom.allArguments())) {
       if (argument instanceof SWRLVariable) {
         SWRLVariable variable = (SWRLVariable)argument;
         referencedVariableIRIs.add(variable.getIRI());

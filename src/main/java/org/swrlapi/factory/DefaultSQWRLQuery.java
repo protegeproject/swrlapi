@@ -30,6 +30,7 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
 import java.util.stream.Collectors;
+import static org.semanticweb.owlapi.util.OWLAPIStreamUtils.asList;
 
 class DefaultSQWRLQuery implements SQWRLQuery
 {
@@ -591,7 +592,7 @@ class DefaultSQWRLQuery implements SQWRLQuery
       List<@NonNull SWRLBuiltInArgument> builtInArguments = builtInAtom.getBuiltInArguments();
       List<@NonNull SWRLBuiltInArgument> groupArguments = builtInArguments.subList(1, builtInArguments.size());
 
-      if (builtInAtom.getArguments().size() < 2) {
+      if (asList(builtInAtom.arguments()).size() < 2) {
         throw new SQWRLException("groupBy must have at least two arguments");
       }
       if (!collectionNames.contains(collectionName)) {
@@ -916,7 +917,7 @@ class DefaultSQWRLQuery implements SQWRLQuery
   {
     Set<@NonNull String> referencedVariableNames = new HashSet<>();
 
-    for (SWRLArgument argument : atom.getAllArguments()) {
+    for (SWRLArgument argument : asList(atom.allArguments())) {
       if (atom instanceof SWRLBuiltInAtom) {
         if (argument instanceof SWRLVariableBuiltInArgument) {
           SWRLVariableBuiltInArgument variableBuiltInArgument = (SWRLVariableBuiltInArgument)argument;

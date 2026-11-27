@@ -17,6 +17,8 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Optional;
 
+import static org.semanticweb.owlapi.util.OWLAPIStreamUtils.asSet;
+
 /**
  * @see org.swrlapi.ui.dialog.SWRLRuleEditorDialog
  */
@@ -31,7 +33,7 @@ class DefaultSWRLAutoCompleter implements SWRLAutoCompleter
     IRIResolver iriResolver = swrlapiowlOntology.getIRIResolver();
     this.renderings = new ArrayList<>();
 
-    for (OWLEntity owlEntity : swrlapiowlOntology.getOWLOntology().getSignature(Imports.INCLUDED)) {
+    for (OWLEntity owlEntity : asSet(swrlapiowlOntology.getOWLOntology().signature(Imports.INCLUDED))) {
       //log.info("iri " + owlEntity.getIRI() + ", shortForm " + prefixManager.iri2ShortForm(owlEntity.getIRI()));
       Optional<@NonNull String> shortForm = iriResolver.iri2ShortForm(owlEntity.getIRI());
       if (shortForm.isPresent()) {

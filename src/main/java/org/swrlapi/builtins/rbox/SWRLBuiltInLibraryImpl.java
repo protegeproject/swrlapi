@@ -33,6 +33,9 @@ import java.util.Map;
 import java.util.Set;
 import java.util.stream.Collectors;
 
+import static org.semanticweb.owlapi.util.OWLAPIStreamUtils.asSet;
+import static org.semanticweb.owlapi.util.OWLAPIStreamUtils.asList;
+
 /**
  * Implementation library for SWRL RBox built-ins
  */
@@ -58,8 +61,8 @@ public class SWRLBuiltInLibraryImpl extends AbstractSWRLBuiltInLibrary
   {
     checkNumberOfArgumentsEqualTo(1, arguments.size());
 
-    Set<OWLTransitiveObjectPropertyAxiom> axioms = getBuiltInBridge().getOWLOntology()
-      .getAxioms(AxiomType.TRANSITIVE_OBJECT_PROPERTY, Imports.INCLUDED);
+    Set<OWLTransitiveObjectPropertyAxiom> axioms = asSet(getBuiltInBridge().getOWLOntology()
+      .axioms(AxiomType.TRANSITIVE_OBJECT_PROPERTY, Imports.INCLUDED));
 
     if (axioms.isEmpty())
       return false;
@@ -90,8 +93,8 @@ public class SWRLBuiltInLibraryImpl extends AbstractSWRLBuiltInLibrary
   {
     checkNumberOfArgumentsEqualTo(1, arguments.size());
 
-    Set<OWLSymmetricObjectPropertyAxiom> axioms = getBuiltInBridge().getOWLOntology()
-      .getAxioms(AxiomType.SYMMETRIC_OBJECT_PROPERTY, Imports.INCLUDED);
+    Set<OWLSymmetricObjectPropertyAxiom> axioms = asSet(getBuiltInBridge().getOWLOntology()
+      .axioms(AxiomType.SYMMETRIC_OBJECT_PROPERTY, Imports.INCLUDED));
 
     if (axioms.isEmpty())
       return false;
@@ -122,8 +125,8 @@ public class SWRLBuiltInLibraryImpl extends AbstractSWRLBuiltInLibrary
   {
     checkNumberOfArgumentsEqualTo(1, arguments.size());
 
-    Set<OWLAsymmetricObjectPropertyAxiom> axioms = getBuiltInBridge().getOWLOntology()
-      .getAxioms(AxiomType.ASYMMETRIC_OBJECT_PROPERTY, Imports.INCLUDED);
+    Set<OWLAsymmetricObjectPropertyAxiom> axioms = asSet(getBuiltInBridge().getOWLOntology()
+      .axioms(AxiomType.ASYMMETRIC_OBJECT_PROPERTY, Imports.INCLUDED));
 
     if (axioms.isEmpty())
       return false;
@@ -154,8 +157,8 @@ public class SWRLBuiltInLibraryImpl extends AbstractSWRLBuiltInLibrary
   {
     checkNumberOfArgumentsEqualTo(1, arguments.size());
 
-    Set<OWLReflexiveObjectPropertyAxiom> axioms = getBuiltInBridge().getOWLOntology()
-      .getAxioms(AxiomType.REFLEXIVE_OBJECT_PROPERTY, Imports.INCLUDED);
+    Set<OWLReflexiveObjectPropertyAxiom> axioms = asSet(getBuiltInBridge().getOWLOntology()
+      .axioms(AxiomType.REFLEXIVE_OBJECT_PROPERTY, Imports.INCLUDED));
 
     if (axioms.isEmpty())
       return false;
@@ -186,8 +189,8 @@ public class SWRLBuiltInLibraryImpl extends AbstractSWRLBuiltInLibrary
   {
     checkNumberOfArgumentsEqualTo(1, arguments.size());
 
-    Set<OWLIrreflexiveObjectPropertyAxiom> axioms = getBuiltInBridge().getOWLOntology()
-      .getAxioms(AxiomType.IRREFLEXIVE_OBJECT_PROPERTY, Imports.INCLUDED);
+    Set<OWLIrreflexiveObjectPropertyAxiom> axioms = asSet(getBuiltInBridge().getOWLOntology()
+      .axioms(AxiomType.IRREFLEXIVE_OBJECT_PROPERTY, Imports.INCLUDED));
 
     if (axioms.isEmpty())
       return false;
@@ -219,7 +222,7 @@ public class SWRLBuiltInLibraryImpl extends AbstractSWRLBuiltInLibrary
     checkNumberOfArgumentsEqualTo(2, arguments.size());
 
     Set<OWLInverseObjectPropertiesAxiom> axioms = getBuiltInBridge().getOWLOntology()
-      .getAxioms(AxiomType.INVERSE_OBJECT_PROPERTIES, Imports.INCLUDED).stream()
+      .axioms(AxiomType.INVERSE_OBJECT_PROPERTIES, Imports.INCLUDED)
       .flatMap(a -> a.asPairwiseAxioms().stream()).collect(Collectors.toSet());
 
     if (axioms.isEmpty())
@@ -256,7 +259,7 @@ public class SWRLBuiltInLibraryImpl extends AbstractSWRLBuiltInLibrary
     checkNumberOfArgumentsEqualTo(2, arguments.size());
 
     Set<OWLDisjointObjectPropertiesAxiom> axioms = getBuiltInBridge().getOWLOntology()
-      .getAxioms(AxiomType.DISJOINT_OBJECT_PROPERTIES, Imports.INCLUDED).stream()
+      .axioms(AxiomType.DISJOINT_OBJECT_PROPERTIES, Imports.INCLUDED)
       .flatMap(a -> a.asPairwiseAxioms().stream()).collect(Collectors.toSet());
 
     if (axioms.isEmpty())
@@ -268,7 +271,7 @@ public class SWRLBuiltInLibraryImpl extends AbstractSWRLBuiltInLibrary
         arguments);
 
       for (OWLDisjointObjectPropertiesAxiom axiom : axioms) {
-        List<OWLObjectPropertyExpression> properties = new ArrayList<>(axiom.getProperties());
+        List<OWLObjectPropertyExpression> properties = asList(axiom.properties().distinct());
         OWLObjectPropertyExpression candidateValue1 = properties.get(0);
         OWLObjectPropertyExpression candidateValue2 = properties.get(1);
 
@@ -294,7 +297,7 @@ public class SWRLBuiltInLibraryImpl extends AbstractSWRLBuiltInLibrary
     checkNumberOfArgumentsEqualTo(2, arguments.size());
 
     Set<OWLDisjointDataPropertiesAxiom> axioms = getBuiltInBridge().getOWLOntology()
-      .getAxioms(AxiomType.DISJOINT_DATA_PROPERTIES, Imports.INCLUDED).stream()
+      .axioms(AxiomType.DISJOINT_DATA_PROPERTIES, Imports.INCLUDED)
       .flatMap(a -> a.asPairwiseAxioms().stream()).collect(Collectors.toSet());
 
     if (axioms.isEmpty())
@@ -306,7 +309,7 @@ public class SWRLBuiltInLibraryImpl extends AbstractSWRLBuiltInLibrary
         arguments);
 
       for (OWLDisjointDataPropertiesAxiom axiom : axioms) {
-        List<OWLDataPropertyExpression> properties = new ArrayList<>(axiom.getProperties());
+        List<OWLDataPropertyExpression> properties = asList(axiom.properties().distinct());
         OWLDataPropertyExpression candidateValue1 = properties.get(0);
         OWLDataPropertyExpression candidateValue2 = properties.get(1);
 
@@ -331,8 +334,8 @@ public class SWRLBuiltInLibraryImpl extends AbstractSWRLBuiltInLibrary
   {
     checkNumberOfArgumentsEqualTo(2, arguments.size());
 
-    Set<OWLSubObjectPropertyOfAxiom> axioms = getBuiltInBridge().getOWLOntology()
-      .getAxioms(AxiomType.SUB_OBJECT_PROPERTY, Imports.INCLUDED);
+    Set<OWLSubObjectPropertyOfAxiom> axioms = asSet(getBuiltInBridge().getOWLOntology()
+      .axioms(AxiomType.SUB_OBJECT_PROPERTY, Imports.INCLUDED));
 
     if (axioms.isEmpty())
       return false;
@@ -367,8 +370,8 @@ public class SWRLBuiltInLibraryImpl extends AbstractSWRLBuiltInLibrary
   {
     checkNumberOfArgumentsEqualTo(2, arguments.size());
 
-    Set<OWLSubDataPropertyOfAxiom> axioms = getBuiltInBridge().getOWLOntology()
-      .getAxioms(AxiomType.SUB_DATA_PROPERTY, Imports.INCLUDED);
+    Set<OWLSubDataPropertyOfAxiom> axioms = asSet(getBuiltInBridge().getOWLOntology()
+      .axioms(AxiomType.SUB_DATA_PROPERTY, Imports.INCLUDED));
 
     if (axioms.isEmpty())
       return false;
@@ -404,7 +407,7 @@ public class SWRLBuiltInLibraryImpl extends AbstractSWRLBuiltInLibrary
     checkNumberOfArgumentsEqualTo(2, arguments.size());
 
     Set<OWLEquivalentObjectPropertiesAxiom> axioms = getBuiltInBridge().getOWLOntology()
-      .getAxioms(AxiomType.EQUIVALENT_OBJECT_PROPERTIES, Imports.INCLUDED).stream()
+      .axioms(AxiomType.EQUIVALENT_OBJECT_PROPERTIES, Imports.INCLUDED)
       .flatMap(a -> a.asPairwiseAxioms().stream()).collect(Collectors.toSet());
 
     if (axioms.isEmpty())
@@ -416,7 +419,7 @@ public class SWRLBuiltInLibraryImpl extends AbstractSWRLBuiltInLibrary
         arguments);
 
       for (OWLEquivalentObjectPropertiesAxiom axiom : axioms) {
-        List<OWLObjectPropertyExpression> properties = new ArrayList<>(axiom.getProperties());
+        List<OWLObjectPropertyExpression> properties = asList(axiom.properties().distinct());
         OWLObjectPropertyExpression candidateValue1 = properties.get(0);
         OWLObjectPropertyExpression candidateValue2 = properties.get(1);
 
@@ -442,7 +445,7 @@ public class SWRLBuiltInLibraryImpl extends AbstractSWRLBuiltInLibrary
     checkNumberOfArgumentsEqualTo(2, arguments.size());
 
     Set<OWLEquivalentDataPropertiesAxiom> axioms = getBuiltInBridge().getOWLOntology()
-      .getAxioms(AxiomType.EQUIVALENT_DATA_PROPERTIES, Imports.INCLUDED).stream()
+      .axioms(AxiomType.EQUIVALENT_DATA_PROPERTIES, Imports.INCLUDED)
       .flatMap(a -> a.asPairwiseAxioms().stream()).collect(Collectors.toSet());
 
     if (axioms.isEmpty())
@@ -454,7 +457,7 @@ public class SWRLBuiltInLibraryImpl extends AbstractSWRLBuiltInLibrary
         arguments);
 
       for (OWLEquivalentDataPropertiesAxiom axiom : axioms) {
-        List<OWLDataPropertyExpression> properties = new ArrayList<>(axiom.getProperties());
+        List<OWLDataPropertyExpression> properties = asList(axiom.properties().distinct());
         OWLDataPropertyExpression candidateValue1 = properties.get(0);
         OWLDataPropertyExpression candidateValue2 = properties.get(1);
 

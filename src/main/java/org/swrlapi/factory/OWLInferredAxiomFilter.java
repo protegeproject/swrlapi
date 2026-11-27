@@ -161,7 +161,7 @@ public class OWLInferredAxiomFilter implements OWLAxiomVisitorEx<Boolean>
 
   @NonNull @Override public Boolean visit(@NonNull OWLEquivalentObjectPropertiesAxiom axiom)
   {
-    return axiom.getProperties().size() == 1 || (axiom.getProperties().size() == 2 && axiom.getProperties().stream()
+    return axiom.properties().distinct().count() == 1 || (axiom.properties().distinct().count() == 2 && axiom.properties()
       .anyMatch(p -> p.isOWLTopObjectProperty()));
   }
 
@@ -173,7 +173,7 @@ public class OWLInferredAxiomFilter implements OWLAxiomVisitorEx<Boolean>
 
   @NonNull @Override public Boolean visit(@NonNull OWLDifferentIndividualsAxiom axiom)
   {
-    return axiom.getIndividuals().size() == 1;
+    return axiom.individuals().distinct().count() == 1;
   }
 
   @NonNull @Override public Boolean visit(@NonNull OWLDisjointDataPropertiesAxiom owlDisjointDataPropertiesAxiom)
@@ -261,7 +261,7 @@ public class OWLInferredAxiomFilter implements OWLAxiomVisitorEx<Boolean>
 
   @NonNull @Override public Boolean visit(@NonNull OWLEquivalentDataPropertiesAxiom axiom)
   {
-    return axiom.getProperties().size() == 1 || (axiom.getProperties().size() == 2 && axiom.getProperties().stream()
+    return axiom.properties().distinct().count() == 1 || (axiom.properties().distinct().count() == 2 && axiom.properties()
       .anyMatch(p -> p.isOWLTopDataProperty()));
   }
 
@@ -272,7 +272,7 @@ public class OWLInferredAxiomFilter implements OWLAxiomVisitorEx<Boolean>
 
   @NonNull @Override public Boolean visit(@NonNull OWLEquivalentClassesAxiom axiom)
   {
-    return axiom.getClassExpressions().size() == 1 || axiom.containsOWLThing();
+    return axiom.classExpressions().distinct().count() == 1 || axiom.containsOWLThing();
   }
 
   @NonNull @Override public Boolean visit(@NonNull OWLDataPropertyAssertionAxiom axiom)
@@ -336,7 +336,7 @@ public class OWLInferredAxiomFilter implements OWLAxiomVisitorEx<Boolean>
 
   @NonNull @Override public Boolean visit(@NonNull OWLSameIndividualAxiom axiom)
   {
-    return axiom.getIndividuals().size() <= 1;
+    return axiom.individuals().distinct().count() <= 1;
   }
 
   @NonNull @Override public Boolean visit(@NonNull OWLSubPropertyChainOfAxiom owlSubPropertyChainOfAxiom)
