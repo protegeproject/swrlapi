@@ -68,6 +68,48 @@ public class SWRLBuiltInLibraryManager
     loadInternalSWRLBuiltInLibraries(preCannedSWRLBuiltInLibraryPrefixes);
   }
 
+  /**
+   * Registers an already instantiated library before rules using it are imported.
+   * Prefixes and namespaces must be unique; registration never replaces an existing library.
+   * All declared methods are validated before any registration becomes visible.
+   *
+   * @param library the contributed library
+   * @throws IllegalArgumentException if its identity or declared methods are invalid or collide
+   */
+  public void registerSWRLBuiltInLibrary(@NonNull SWRLBuiltInLibrary library)
+  {
+    java.util.Objects.requireNonNull(library, "library");
+    String prefix = library.getPrefix();
+    String namespace = library.getNamespace();
+    Set<String> names = new HashSet<>(library.getBuiltInNames());
+    if (prefix == null || prefix.isEmpty() || prefix.contains(":") || !prefix.equals(prefix.trim())
+      || namespace == null || namespace.isEmpty() || names.isEmpty())
+      throw new IllegalArgumentException("Invalid built-in library identity or empty method set");
+    if (this.swrlBuiltInLibraryImplementations.containsKey(prefix))
+      throw new IllegalArgumentException("Built-in library prefix already registered: " + prefix);
+    for (SWRLBuiltInLibrary existing : this.swrlBuiltInLibraryImplementations.values())
+      if (namespace.equals(existing.getNamespace()))
+        throw new IllegalArgumentException("Built-in library namespace already registered: " + namespace);
+    Map<String, Method> methods = new HashMap<>();
+    for (String name : names) {
+      if (name == null || name.isEmpty())
+        throw new IllegalArgumentException("Empty built-in name in library " + prefix);
+      IRI iri = IRI.create(namespace, name);
+      if (this.swrlBuiltInIRI2PrefixedName.containsKey(iri))
+        throw new IllegalArgumentException("Built-in IRI already registered: " + iri);
+      try {
+        Method method = library.getClass().getMethod(name, List.class);
+        checkSWRLBuiltInMethodSignature("registration", prefix, name, method);
+        methods.put(prefix + ":" + name, method);
+      } catch (NoSuchMethodException | SWRLBuiltInException e) {
+        throw new IllegalArgumentException("Invalid built-in method " + prefix + ":" + name, e);
+      }
+    }
+    registerSWRLBuiltIns(prefix, namespace, names);
+    this.swrlBuiltInLibraryImplementations.put(prefix, library);
+    this.swrlBuiltInMethods.putAll(methods);
+  }
+
   public void loadExternalSWRLBuiltInLibraries(@NonNull File swrlBuiltInLibraryDirectory)
   {
     if (swrlBuiltInLibraryDirectory.exists() && swrlBuiltInLibraryDirectory.isDirectory()) {

@@ -6,6 +6,7 @@ import org.swrlapi.bridge.SWRLBridge;
 import org.swrlapi.bridge.TargetSWRLRuleEngine;
 import org.swrlapi.bridge.TargetSWRLRuleEngineCreator;
 import org.swrlapi.core.IRIResolver;
+import org.swrlapi.builtins.SWRLBuiltInLibraryManager;
 import org.swrlapi.core.SWRLAPIOWLOntology;
 import org.swrlapi.core.SWRLRuleEngine;
 import org.swrlapi.core.SWRLRuleEngineManager;
@@ -51,6 +52,7 @@ public class DefaultSWRLRuleAndQueryEngineFactory implements SWRLRuleAndQueryEng
     if (this.ruleEngineManager.isRuleEngineRegistered(ruleEngineName)) {
       try {
         SWRLAPIOWLOntology swrlapiOWLOntology = SWRLAPIInternalFactory.createSWRLAPIOntology(ontology, iriResolver);
+        configureBuiltInLibraries(swrlapiOWLOntology.getSWRLBuiltInLibraryManager(), iriResolver);
         OWL2RLPersistenceLayer owl2RLPersistenceLayer = SWRLAPIInternalFactory.createOWL2RLPersistenceLayer(ontology);
         SWRLBridge bridge = SWRLAPIInternalFactory.createSWRLBridge(swrlapiOWLOntology, owl2RLPersistenceLayer);
         Optional<TargetSWRLRuleEngineCreator> targetSWRLRuleEngineCreator = this.ruleEngineManager
@@ -90,6 +92,7 @@ public class DefaultSWRLRuleAndQueryEngineFactory implements SWRLRuleAndQueryEng
     if (this.ruleEngineManager.isRuleEngineRegistered(queryEngineName)) {
       try {
         SWRLAPIOWLOntology swrlapiOWLOntology = SWRLAPIInternalFactory.createSWRLAPIOntology(ontology, iriResolver);
+        configureBuiltInLibraries(swrlapiOWLOntology.getSWRLBuiltInLibraryManager(), iriResolver);
         OWL2RLPersistenceLayer owl2RLPersistenceLayer = SWRLAPIInternalFactory.createOWL2RLPersistenceLayer(ontology);
         SWRLBridge bridge = SWRLAPIInternalFactory.createSWRLBridge(swrlapiOWLOntology, owl2RLPersistenceLayer);
         Optional<TargetSWRLRuleEngineCreator> targetSWRLRuleEngineCreator = this.ruleEngineManager
@@ -112,6 +115,11 @@ public class DefaultSWRLRuleAndQueryEngineFactory implements SWRLRuleAndQueryEng
       }
     } else
       throw new InvalidSWRLRuleEngineNameException(queryEngineName);
+  }
+
+  /** Configures contributed libraries before the initial ontology import in either engine. */
+  protected void configureBuiltInLibraries(@NonNull SWRLBuiltInLibraryManager manager, @NonNull IRIResolver iriResolver)
+  {
   }
 
   @Override public void tryToRegisterADefaultSWRLRuleEngine()
