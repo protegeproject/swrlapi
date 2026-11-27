@@ -117,8 +117,8 @@
           <instructions>
             <Bundle-SymbolicName>${project.artifactId}</Bundle-SymbolicName>
             <Include-Resource>{maven-resources}</Include-Resource>
+            <!-- OWLAPI package versions differ from its artifact version; let bnd infer each range. -->
             <Import-Package>
-              org.semanticweb.owlapi.*;version="[${owlapi.version},6.0.0)",
               *
             </Import-Package>
             <Export-Package>
