@@ -51,15 +51,17 @@ public class SWRLBuiltInLibraryManager
   private static final Set<String> preCannedSWRLBuiltInLibraryPrefixes = new HashSet<>(
     Arrays.asList(preCannedSWRLBuiltInLibraryPrefixNames));
 
-  @NonNull private final Map<@NonNull IRI, @NonNull String> swrlBuiltInIRI2PrefixedName = new HashMap<>();
-  @NonNull private final Map<@NonNull String, @NonNull IRI> swrlBuiltInPrefixedName2IRI = new HashMap<>();
+  private final @NonNull Map<@NonNull IRI, @NonNull String> swrlBuiltInIRI2PrefixedName = new HashMap<>();
+  private final @NonNull Map<@NonNull String, @NonNull IRI> swrlBuiltInPrefixedName2IRI = new HashMap<>();
 
   // Map of built-in library prefix name to SWRLBuiltInLibrary instance
-  @NonNull private final Map<@NonNull String, @NonNull SWRLBuiltInLibrary> swrlBuiltInLibraryImplementations;
+  private final @NonNull Map<@NonNull String, @NonNull SWRLBuiltInLibrary> swrlBuiltInLibraryImplementations;
 
   // Map of prefix:methodName to method implementation
-  @NonNull private final Map<@NonNull String, @NonNull Method> swrlBuiltInMethods;
+  private final @NonNull Map<@NonNull String, @NonNull Method> swrlBuiltInMethods;
 
+  // Internal registration only uses the initialized maps and does not retain the manager.
+  @SuppressWarnings("nullness:method.invocation")
   public SWRLBuiltInLibraryManager()
   {
     this.swrlBuiltInLibraryImplementations = new HashMap<>();
@@ -114,6 +116,8 @@ public class SWRLBuiltInLibraryManager
   {
     if (swrlBuiltInLibraryDirectory.exists() && swrlBuiltInLibraryDirectory.isDirectory()) {
       File[] swrlBuiltInLibrarySubDirectories = swrlBuiltInLibraryDirectory.listFiles();
+      if (swrlBuiltInLibrarySubDirectories == null)
+        throw new IllegalArgumentException("Cannot list built-in library directory: " + swrlBuiltInLibraryDirectory);
       for (File builtInLibrarySubDirectory : swrlBuiltInLibrarySubDirectories) {
         if (builtInLibrarySubDirectory.isDirectory()) {
           File swrlBuiltInLibrarySubDirectory = builtInLibrarySubDirectory;
@@ -152,7 +156,8 @@ public class SWRLBuiltInLibraryManager
   private void loadInternalSWRLBuiltInLibraries(Set<@NonNull String> swrlBuiltInLibraryPrefixes)
   {
     for (String swrlBuiltInLibraryPrefix : swrlBuiltInLibraryPrefixes) {
-      SWRLBuiltInLibrary swrlBuiltInLibrary = instantiateSWRLBuiltInLibraryImplementation(swrlBuiltInLibraryPrefix, SWRLBuiltInLibraryManager.class.getClassLoader());
+      SWRLBuiltInLibrary swrlBuiltInLibrary = instantiateSWRLBuiltInLibraryImplementation(swrlBuiltInLibraryPrefix, Optional.ofNullable(SWRLBuiltInLibraryManager.class.getClassLoader())
+        .orElseThrow(() -> new IllegalStateException("Missing built-in library class loader")));
 
       registerSWRLBuiltIns(swrlBuiltInLibrary.getPrefix(), swrlBuiltInLibrary.getNamespace(),
         swrlBuiltInLibrary.getBuiltInNames());
@@ -186,7 +191,7 @@ public class SWRLBuiltInLibraryManager
       return Optional.empty();
   }
 
-  @NonNull public Set<@NonNull IRI> getSWRLBuiltInIRIs()
+  public @NonNull Set<@NonNull IRI> getSWRLBuiltInIRIs()
   {
     return Collections.unmodifiableSet(swrlBuiltInIRI2PrefixedName.keySet());
   }
@@ -211,7 +216,7 @@ public class SWRLBuiltInLibraryManager
    * @return The result of the built-in
    * @throws SWRLBuiltInException If an exception occurs during invocation
    */
-  @NonNull public List<@NonNull List<@NonNull SWRLBuiltInArgument>> invokeSWRLBuiltIn(@NonNull SWRLBuiltInBridge bridge,
+  public @NonNull List<@NonNull List<@NonNull SWRLBuiltInArgument>> invokeSWRLBuiltIn(@NonNull SWRLBuiltInBridge bridge,
     @NonNull String ruleName, @NonNull String builtInMethodPrefixedName, int builtInIndex, boolean isInConsequent,
     @NonNull List<@NonNull SWRLBuiltInArgument> arguments) throws SWRLBuiltInException
   {
@@ -253,7 +258,7 @@ public class SWRLBuiltInLibraryManager
     }
   }
 
-  @NonNull private SWRLBuiltInLibrary getSWRLBuiltInLibraryImplementation(@NonNull String prefix)
+  private @NonNull SWRLBuiltInLibrary getSWRLBuiltInLibraryImplementation(@NonNull String prefix)
     throws SWRLBuiltInLibraryException
   {
     if (this.swrlBuiltInLibraryImplementations.containsKey(prefix)) // Find the cached implementation
@@ -286,7 +291,7 @@ public class SWRLBuiltInLibraryManager
    * indicating that there is more than one pattern. If the result has more than one multi-argument, each multi-argument
    * must have the same number of elements.
    */
-  @NonNull private Set<@NonNull List<@NonNull SWRLBuiltInArgument>> generateBuiltInArgumentPattern(
+  private @NonNull Set<@NonNull List<@NonNull SWRLBuiltInArgument>> generateBuiltInArgumentPattern(
     @NonNull String ruleName, @NonNull String builtInName, int builtInIndex,
     @NonNull List<@NonNull SWRLBuiltInArgument> arguments) throws SWRLBuiltInException
   {
@@ -326,7 +331,7 @@ public class SWRLBuiltInLibraryManager
     return pattern;
   }
 
-  @NonNull private SWRLMultiValueVariableBuiltInArgument getArgumentAsASWRLMultiValueBuiltInArgument(
+  private @NonNull SWRLMultiValueVariableBuiltInArgument getArgumentAsASWRLMultiValueBuiltInArgument(
     @NonNull List<@NonNull SWRLBuiltInArgument> arguments, int argumentIndex) throws SWRLBuiltInException
   {
     if (arguments.get(argumentIndex) instanceof SWRLMultiValueVariableBuiltInArgument)
@@ -336,7 +341,7 @@ public class SWRLBuiltInLibraryManager
   }
 
   // Find indices of multi-arguments (if any) in a list of arguments.
-  @NonNull private List<@NonNull Integer> getMultiValueBuiltInArgumentIndexes(
+  private @NonNull List<@NonNull Integer> getMultiValueBuiltInArgumentIndexes(
     @NonNull List<@NonNull SWRLBuiltInArgument> arguments)
   {
     List<@NonNull Integer> result = new ArrayList<>();
@@ -348,7 +353,7 @@ public class SWRLBuiltInLibraryManager
     return result;
   }
 
-  @NonNull private List<@NonNull SWRLBuiltInArgument> generateArgumentsPattern(
+  private @NonNull List<@NonNull SWRLBuiltInArgument> generateArgumentsPattern(
     @NonNull List<@NonNull SWRLBuiltInArgument> arguments, int multiValueBuiltInArgumentArgumentIndex)
   {
     List<@NonNull SWRLBuiltInArgument> result = new ArrayList<>();
@@ -364,7 +369,7 @@ public class SWRLBuiltInLibraryManager
     return result;
   }
 
-  @NonNull private Method resolveSWRLBuiltInMethod(@NonNull String ruleName, @NonNull SWRLBuiltInLibrary library,
+  private @NonNull Method resolveSWRLBuiltInMethod(@NonNull String ruleName, @NonNull SWRLBuiltInLibrary library,
     @NonNull String prefix, @NonNull String builtInMethodName) throws UnresolvedSWRLBuiltInMethodException
   {
     String key = prefix + ":" + builtInMethodName;
@@ -387,7 +392,7 @@ public class SWRLBuiltInLibraryManager
     }
   }
 
-  @NonNull private SWRLBuiltInLibrary instantiateSWRLBuiltInLibraryImplementation(
+  private @NonNull SWRLBuiltInLibrary instantiateSWRLBuiltInLibraryImplementation(
     @NonNull String swrlBuiltInLibraryPrefix, ClassLoader classLoader) throws SWRLBuiltInLibraryException
   {
     Class<?> swrlBuiltInLibraryImplementationClass;
@@ -453,7 +458,7 @@ public class SWRLBuiltInLibraryManager
     return false;
   }
 
-  @NonNull private Optional<String> extractSWRLBuiltInLibraryPrefixFromClassName(
+  private @NonNull Optional<String> extractSWRLBuiltInLibraryPrefixFromClassName(
     @NonNull String swrlBuiltInLibraryImplementationClassName)
   {
     if (swrlBuiltInLibraryImplementationClassName.length() > (SWRLBuiltInLibraryPackageBaseName.length()
@@ -490,7 +495,7 @@ public class SWRLBuiltInLibraryManager
     this.swrlBuiltInPrefixedName2IRI.put(builtInPrefixedName, builtInIRI);
   }
 
-  @NonNull private String getPrefixFromPrefixedName(@NonNull String builtInPrefixedName)
+  private @NonNull String getPrefixFromPrefixedName(@NonNull String builtInPrefixedName)
   {
     int hashIndex = builtInPrefixedName.indexOf(':');
 
@@ -500,7 +505,7 @@ public class SWRLBuiltInLibraryManager
       return ""; // No prefix - try the base built-ins package. Ordinarily, built-ins should not be located here.
   }
 
-  @NonNull private String getSWRLBuiltInLibraryImplementationClassName(@NonNull String prefix)
+  private @NonNull String getSWRLBuiltInLibraryImplementationClassName(@NonNull String prefix)
   {
     if (prefix.length() == 0)
       return SWRLBuiltInLibraryPackageBaseName + SWRLBuiltInLibraryImplementationClassName;
@@ -509,7 +514,7 @@ public class SWRLBuiltInLibraryManager
     }
   }
 
-  @NonNull private String getBuiltInMethodNameFromPrefixedName(@NonNull String builtInPrefixedName)
+  private @NonNull String getBuiltInMethodNameFromPrefixedName(@NonNull String builtInPrefixedName)
   {
     if (!builtInPrefixedName.contains(":"))
       return builtInPrefixedName;
@@ -517,7 +522,7 @@ public class SWRLBuiltInLibraryManager
       return builtInPrefixedName.substring(builtInPrefixedName.indexOf(":") + 1, builtInPrefixedName.length());
   }
 
-  @NonNull private String getClassNameFromEntry(@NonNull ZipEntry entry)
+  private @NonNull String getClassNameFromEntry(@NonNull ZipEntry entry)
   {
     StringBuilder className = new StringBuilder();
     for (String part : entry.getName().split("/")) {

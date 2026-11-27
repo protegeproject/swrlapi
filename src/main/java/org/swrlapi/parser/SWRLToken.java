@@ -12,8 +12,8 @@ import org.checkerframework.dataflow.qual.SideEffectFree;
  */
 class SWRLToken
 {
-  @NonNull private final SWRLTokenType tokenType;
-  @NonNull private final String value;
+  private final @NonNull SWRLTokenType tokenType;
+  private final @NonNull String value;
 
   public SWRLToken(@NonNull SWRLTokenType tokenType, @NonNull String value)
   {
@@ -21,12 +21,12 @@ class SWRLToken
     this.value = value;
   }
 
-  @NonNull public SWRLTokenType getTokenType()
+  public @NonNull SWRLTokenType getTokenType()
   {
     return this.tokenType;
   }
 
-  @NonNull public String getValue()
+  public @NonNull String getValue()
   {
     return this.value;
   }
@@ -116,7 +116,7 @@ class SWRLToken
     return this.tokenType == SWRLTokenType.END_OF_INPUT;
   }
 
-  @NonNull @SideEffectFree @Override public String toString()
+  @SideEffectFree @Override public @NonNull String toString()
   {
     return "[" + this.tokenType.getName() + " with value '" + this.value + "']";
   }
@@ -128,14 +128,14 @@ class SWRLToken
     "->"), RING("."), LPAREN("("), RPAREN(")"), COMMA(","), QUESTION("?"), AND("AND"), OR("OR"), NOT(
     "NOT"), END_OF_INPUT("end");
 
-    @NonNull private final String name;
+    private final @NonNull String name;
 
     SWRLTokenType(@NonNull String name)
     {
       this.name = name;
     }
 
-    @NonNull public String getName()
+    public @NonNull String getName()
     {
       return this.name;
     }

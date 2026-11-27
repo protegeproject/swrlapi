@@ -1,5 +1,6 @@
 package org.swrlapi.factory;
 
+import org.checkerframework.checker.nullness.qual.Nullable;
 import org.checkerframework.checker.nullness.qual.NonNull;
 import org.semanticweb.owlapi.model.OWLDataPropertyExpression;
 import org.semanticweb.owlapi.model.OWLObject;
@@ -25,22 +26,22 @@ class DefaultSWRLDataPropertyExpressionBuiltInArgument extends DefaultSWRLBuiltI
     this.propertyExpression = propertyExpression;
   }
 
-  @NonNull @Override public SWRLBuiltInArgumentType<?> getSWRLBuiltInArgumentType()
+  @Override public @NonNull SWRLBuiltInArgumentType<?> getSWRLBuiltInArgumentType()
   {
     return SWRLBuiltInArgumentType.DATA_PROPERTY_EXPRESSION;
   }
 
-  @NonNull @Override public OWLDataPropertyExpression getOWLDataPropertyExpression()
+  @Override public @NonNull OWLDataPropertyExpression getOWLDataPropertyExpression()
   {
     return this.propertyExpression;
   }
 
-  @NonNull @Override public <@NonNull T> T accept(@NonNull SWRLBuiltInArgumentVisitorEx<@NonNull T> visitor)
+  @Override public @NonNull <@NonNull T> T accept(@NonNull SWRLBuiltInArgumentVisitorEx<@NonNull T> visitor)
   {
     return visitor.visit(this);
   }
 
-  @NonNull @Override public SWRLDataPropertyExpressionBuiltInArgument asSWRLDataPropertyExpressionBuiltInArgument()
+  @Override public @NonNull SWRLDataPropertyExpressionBuiltInArgument asSWRLDataPropertyExpressionBuiltInArgument()
     throws SWRLBuiltInException
   {
     return this;
@@ -76,7 +77,7 @@ class DefaultSWRLDataPropertyExpressionBuiltInArgument extends DefaultSWRLBuiltI
     return this.propertyExpression.compareTo(((DefaultSWRLDataPropertyExpressionBuiltInArgument)other).propertyExpression);
   }
 
-  @Override public boolean equals(Object other)
+  @Override public boolean equals(@Nullable Object other)
   {
     return this == other || other != null && getClass() == other.getClass()
       && this.propertyExpression.equals(((DefaultSWRLDataPropertyExpressionBuiltInArgument)other).propertyExpression);

@@ -15,8 +15,8 @@ public class SQWRLQueryExecutionView extends JTabbedPane implements SWRLAPIView
 {
   private static final long serialVersionUID = 1L;
 
-  @NonNull private final SQWRLQueryEngineModel queryEngineModel;
-  @NonNull private final SQWRLQuerySelector querySelector;
+  private final @NonNull SQWRLQueryEngineModel queryEngineModel;
+  private final @NonNull SQWRLQuerySelector querySelector;
 
   public SQWRLQueryExecutionView(@NonNull SQWRLQueryEngineModel queryEngineModel,
     @NonNull SQWRLQuerySelector querySelector) throws SWRLAPIException

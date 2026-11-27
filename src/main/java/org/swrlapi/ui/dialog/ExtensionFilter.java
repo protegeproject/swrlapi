@@ -17,8 +17,8 @@ import java.util.List;
  */
 public class ExtensionFilter extends FileFilter
 {
-  @NonNull private final List<@NonNull String> _extensions;
-  @NonNull private final String _description;
+  private final @NonNull List<@NonNull String> _extensions;
+  private final @NonNull String _description;
 
   public ExtensionFilter(@NonNull Iterator<@NonNull String> extensions, @NonNull String description)
   {
@@ -53,7 +53,7 @@ public class ExtensionFilter extends FileFilter
     }
   }
 
-  @NonNull @Override public String getDescription()
+  @Override public @NonNull String getDescription()
   {
     String text;
     String es = "";

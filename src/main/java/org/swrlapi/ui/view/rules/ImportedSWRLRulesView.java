@@ -16,9 +16,9 @@ public class ImportedSWRLRulesView extends JPanel implements SWRLAPIView
 {
   private static final long serialVersionUID = 1L;
 
-  @NonNull private final SWRLRuleEngineModel swrlRuleEngineModel;
-  @NonNull private final SWRLRulesTableModel swrlRulesTableModel;
-  @NonNull private final JTable swrlRulesTable;
+  private final @NonNull SWRLRuleEngineModel swrlRuleEngineModel;
+  private final @NonNull SWRLRulesTableModel swrlRulesTableModel;
+  private final @NonNull JTable swrlRulesTable;
 
   public ImportedSWRLRulesView(@NonNull SWRLRuleEngineModel ruleEngineModel)
   {
@@ -49,12 +49,12 @@ public class ImportedSWRLRulesView extends JPanel implements SWRLAPIView
     validate();
   }
 
-  @NonNull private SWRLRuleEngine getSWRLRuleEngine()
+  private @NonNull SWRLRuleEngine getSWRLRuleEngine()
   {
     return this.swrlRuleEngineModel.getSWRLRuleEngine();
   }
 
-  @NonNull private SWRLRuleRenderer createSWRLRuleRenderer()
+  private @NonNull SWRLRuleRenderer createSWRLRuleRenderer()
   {
     return this.swrlRuleEngineModel.createSWRLRuleRenderer();
   }
@@ -75,8 +75,8 @@ public class ImportedSWRLRulesView extends JPanel implements SWRLAPIView
       return 1;
     }
 
-    @NonNull @Override
-    public Object getValueAt(int row, int column)
+    @Override public
+    @NonNull Object getValueAt(int row, int column)
     {
       if (row < 0 || row >= getRowCount())
         return "<OUT OF BOUNDS>";

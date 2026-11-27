@@ -1,5 +1,6 @@
 package org.swrlapi.factory;
 
+import org.checkerframework.checker.nullness.qual.EnsuresNonNull;
 import org.checkerframework.checker.nullness.qual.MonotonicNonNull;
 import org.checkerframework.checker.nullness.qual.NonNull;
 import org.checkerframework.checker.nullness.qual.Nullable;
@@ -14,10 +15,12 @@ import java.io.File;
 
 public class DefaultSWRLRuleEngineDialogManager implements SWRLRuleEngineDialogManager
 {
-  @NonNull private final SWRLRuleEngineModel swrlRuleEngineModel;
-  @MonotonicNonNull private SWRLRuleEditorDialog swrlRuleEditorDialog;
-  @MonotonicNonNull private File lastDirectory = null;
+  private final @NonNull SWRLRuleEngineModel swrlRuleEngineModel;
+  private @MonotonicNonNull SWRLRuleEditorDialog swrlRuleEditorDialog;
+  private @Nullable File lastDirectory = null;
 
+  // The dialog retains its manager for event callbacks after construction and initialization.
+  @SuppressWarnings("nullness:argument")
   public DefaultSWRLRuleEngineDialogManager(@NonNull SWRLRuleEngineModel swrlRuleEngineModel)
   {
     this.swrlRuleEngineModel = swrlRuleEngineModel;
@@ -25,7 +28,7 @@ public class DefaultSWRLRuleEngineDialogManager implements SWRLRuleEngineDialogM
     this.swrlRuleEditorDialog.initialize();
   }
 
-  @NonNull @Override public JDialog getSWRLRuleEditorDialog(@NonNull Component parent)
+  @Override public @NonNull JDialog getSWRLRuleEditorDialog(@NonNull Component parent)
   {
     createSWRLRuleEditorDialogIfNecessary();
     this.swrlRuleEditorDialog.setLocationRelativeTo(parent);
@@ -34,7 +37,7 @@ public class DefaultSWRLRuleEngineDialogManager implements SWRLRuleEngineDialogM
     return this.swrlRuleEditorDialog;
   }
 
-  @NonNull @Override public JDialog getSWRLRuleEditorDialog(@NonNull Component parent, @NonNull String ruleName,
+  @Override public @NonNull JDialog getSWRLRuleEditorDialog(@NonNull Component parent, @NonNull String ruleName,
     @NonNull String ruleText, @NonNull String comment)
   {
     createSWRLRuleEditorDialogIfNecessary();
@@ -75,14 +78,14 @@ public class DefaultSWRLRuleEngineDialogManager implements SWRLRuleEngineDialogM
     JOptionPane.showMessageDialog(parent, message, title, JOptionPane.INFORMATION_MESSAGE);
   }
 
-  @NonNull @Override public JFileChooser createFileChooser(@NonNull String title, @NonNull String fileDescription,
+  @Override public @NonNull JFileChooser createFileChooser(@NonNull String title, @NonNull String fileDescription,
     @Nullable String fileExtension)
   {
     JFileChooser chooser = new JFileChooser(this.lastDirectory)
     {
       private static final long serialVersionUID = 1L;
 
-      @Override public int showDialog(Component c, String s)
+      @Override public int showDialog(@Nullable Component c, @Nullable String s)
       {
         int rval = super.showDialog(c, s);
         if (rval == APPROVE_OPTION) {
@@ -101,14 +104,14 @@ public class DefaultSWRLRuleEngineDialogManager implements SWRLRuleEngineDialogM
     return chooser;
   }
 
-  @NonNull @Override public JFileChooser createSaveFileChooser(@NonNull String title, @NonNull String fileDescription,
+  @Override public @NonNull JFileChooser createSaveFileChooser(@NonNull String title, @NonNull String fileDescription,
     @Nullable String fileExtension, final boolean overwrite)
   {
     JFileChooser chooser = new JFileChooser(this.lastDirectory)
     {
       private static final long serialVersionUID = 1L;
 
-      @Override public int showDialog(Component c, String s)
+      @Override public int showDialog(@Nullable Component c, @Nullable String s)
       {
         int rval = super.showDialog(c, s);
         if (rval == APPROVE_OPTION) {
@@ -125,7 +128,7 @@ public class DefaultSWRLRuleEngineDialogManager implements SWRLRuleEngineDialogM
 
         File f = getSelectedFile();
 
-        if (f.exists()) {
+        if (f != null && f.exists()) {
           String msg = "The file '" + f.getName() + "' already exists!\nDo you want to replace it?";
           String title = getDialogTitle();
           int option = JOptionPane
@@ -147,6 +150,7 @@ public class DefaultSWRLRuleEngineDialogManager implements SWRLRuleEngineDialogM
     return chooser;
   }
 
+  @EnsuresNonNull("swrlRuleEditorDialog")
   private void createSWRLRuleEditorDialogIfNecessary()
   {
     if (this.swrlRuleEditorDialog == null) {

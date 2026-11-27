@@ -14,9 +14,9 @@ public class QuitAction implements ActionListener
 
   private static final String MESSAGE = "Do you really want to quit?";
 
-  @NonNull private final Component parent;
-  @NonNull private final FileBackedOntologyModel ontologyModel;
-  @NonNull private final SWRLRuleEngineDialogManager dialogManager;
+  private final @NonNull Component parent;
+  private final @NonNull FileBackedOntologyModel ontologyModel;
+  private final @NonNull SWRLRuleEngineDialogManager dialogManager;
 
   public QuitAction(@NonNull Component parent, @NonNull FileBackedOntologyModel ontologyModel,
     @NonNull SWRLRuleEngineDialogManager dialogManager)

@@ -20,7 +20,7 @@ import java.util.Optional;
  */
 public class SWRLAPIFactory
 {
-  @NonNull private static final SWRLRuleAndQueryEngineFactory swrlRuleAndQueryEngineFactory;
+  private static final @NonNull SWRLRuleAndQueryEngineFactory swrlRuleAndQueryEngineFactory;
 
   static {
     swrlRuleAndQueryEngineFactory = SWRLAPIInternalFactory.getSWRLRuleAndQueryEngineFactory();
@@ -31,7 +31,7 @@ public class SWRLAPIFactory
    * @return A SWRL rule engine
    * @throws SWRLRuleEngineException If an error occurs during rule engine creation
    */
-  @NonNull public static SWRLRuleEngine createSWRLRuleEngine(@NonNull OWLOntology ontology)
+  public static @NonNull SWRLRuleEngine createSWRLRuleEngine(@NonNull OWLOntology ontology)
     throws SWRLRuleEngineException
   {
     IRIResolver iriResolver = createIRIResolver();
@@ -43,7 +43,7 @@ public class SWRLAPIFactory
    * @return A SWRL rule engine
    * @throws SWRLRuleEngineException If an error occurs during rule engine creation
    */
-  @NonNull public static SWRLRuleEngine createSWRLRuleEngine(@NonNull OWLOntology ontology,
+  public static @NonNull SWRLRuleEngine createSWRLRuleEngine(@NonNull OWLOntology ontology,
     @NonNull IRIResolver iriResolver) throws SWRLRuleEngineException
   {
     return swrlRuleAndQueryEngineFactory.createSWRLRuleEngine(ontology, iriResolver);
@@ -54,7 +54,7 @@ public class SWRLAPIFactory
    * @return A SQWRL query engine
    * @throws SWRLRuleEngineException If an error occurs during query engine creation
    */
-  @NonNull public static SQWRLQueryEngine createSQWRLQueryEngine(@NonNull OWLOntology ontology)
+  public static @NonNull SQWRLQueryEngine createSQWRLQueryEngine(@NonNull OWLOntology ontology)
     throws SWRLRuleEngineException
   {
     IRIResolver iriResolver = createIRIResolver();
@@ -67,7 +67,7 @@ public class SWRLAPIFactory
    * @return A SQWRL query engine
    * @throws SWRLRuleEngineException If an error occurs during query engine creation
    */
-  @NonNull public static SQWRLQueryEngine createSQWRLQueryEngine(@NonNull OWLOntology ontology,
+  public static @NonNull SQWRLQueryEngine createSQWRLQueryEngine(@NonNull OWLOntology ontology,
     @NonNull IRIResolver iriResolver) throws SWRLRuleEngineException
   {
     return swrlRuleAndQueryEngineFactory.createSQWRLQueryEngine(ontology, iriResolver);
@@ -76,7 +76,7 @@ public class SWRLAPIFactory
   /**
    * @return An IRI resolver
    */
-  @NonNull public static IRIResolver createIRIResolver()
+  public static @NonNull IRIResolver createIRIResolver()
   {
     return new DefaultIRIResolver();
   }
@@ -85,7 +85,7 @@ public class SWRLAPIFactory
    * @param defaultPrefix Default prefix
    * @return An IRI resolver
    */
-  @NonNull public static IRIResolver createIRIResolver(String defaultPrefix)
+  public static @NonNull IRIResolver createIRIResolver(String defaultPrefix)
   {
     return new DefaultIRIResolver(defaultPrefix);
   }
@@ -134,7 +134,7 @@ public class SWRLAPIFactory
    * @param ontology An OWL ontology
    * @return A SQWRL query engine model
    */
-  @NonNull public static SQWRLQueryEngineModel createSQWRLQueryEngineModel(@NonNull OWLOntology ontology)
+  public static @NonNull SQWRLQueryEngineModel createSQWRLQueryEngineModel(@NonNull OWLOntology ontology)
   {
     SQWRLQueryEngine queryEngine = SWRLAPIFactory.createSQWRLQueryEngine(ontology);
 

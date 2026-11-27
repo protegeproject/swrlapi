@@ -14,8 +14,8 @@ public class InferredOWLAxiomsView extends JPanel implements SWRLAPIView
 {
   private static final long serialVersionUID = 1L;
 
-  @NonNull private final SWRLRuleEngineModel ruleEngineModel;
-  @NonNull private final InferredAxiomsTableModel inferredAxiomsTableModel;
+  private final @NonNull SWRLRuleEngineModel ruleEngineModel;
+  private final @NonNull InferredAxiomsTableModel inferredAxiomsTableModel;
 
   public InferredOWLAxiomsView(@NonNull SWRLRuleEngineModel ruleEngineModel)
   {
@@ -44,7 +44,7 @@ public class InferredOWLAxiomsView extends JPanel implements SWRLAPIView
     validate();
   }
 
-  @NonNull private SWRLRuleEngine getSWRLRuleEngine()
+  private @NonNull SWRLRuleEngine getSWRLRuleEngine()
   {
     return this.ruleEngineModel.getSWRLRuleEngine();
   }

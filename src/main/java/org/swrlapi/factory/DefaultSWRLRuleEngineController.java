@@ -7,7 +7,7 @@ import org.swrlapi.ui.model.SWRLRuleEngineModel;
 public class DefaultSWRLRuleEngineController implements SWRLRuleEngineController
 {
   // private final SWRLAPIApplicationView applicationView;
-  @NonNull private final SWRLRuleEngineModel ruleEngineModel;
+  private final @NonNull SWRLRuleEngineModel ruleEngineModel;
 
   public DefaultSWRLRuleEngineController(@NonNull SWRLRuleEngineModel ruleEngineModel)
   {
@@ -22,8 +22,8 @@ public class DefaultSWRLRuleEngineController implements SWRLRuleEngineController
   /**
    * @return The application model associated with the controller
    */
-  @NonNull @Override
-  public SWRLRuleEngineModel getSWRLRuleEngineModel()
+  @Override public
+  @NonNull SWRLRuleEngineModel getSWRLRuleEngineModel()
   {
     return this.ruleEngineModel;
   }

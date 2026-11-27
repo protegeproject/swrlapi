@@ -54,7 +54,7 @@ abstract class DefaultSWRLBuiltInArgument implements SWRLBuiltInArgument
 {
   private static final long serialVersionUID = 1L;
 
-  @Nullable private String boundVariableName = null;
+  private @Nullable String boundVariableName = null;
 
   @Override public boolean isVariable()
   {
@@ -63,12 +63,12 @@ abstract class DefaultSWRLBuiltInArgument implements SWRLBuiltInArgument
       getSWRLBuiltInArgumentType() == SWRLBuiltInArgumentType.COLLECTION_VARIABLE;
   }
 
-  @NonNull @Override public SWRLVariableBuiltInArgument asVariable()
+  @Override public @NonNull SWRLVariableBuiltInArgument asVariable()
   {
     throw new SWRLAPIException("Not a SWRLVariableBuiltInArgument");
   }
 
-  @NonNull @Override public SWRLMultiValueVariableBuiltInArgument asMultiValueVariable()
+  @Override public @NonNull SWRLMultiValueVariableBuiltInArgument asMultiValueVariable()
   {
     throw new SWRLAPIException("Not a SWRLMultiVariableBuiltInArgument");
   }
@@ -78,7 +78,7 @@ abstract class DefaultSWRLBuiltInArgument implements SWRLBuiltInArgument
     return this.boundVariableName != null;
   }
 
-  @NonNull @Override public Optional<@NonNull String> getBoundVariableName()
+  @Override public @NonNull Optional<@NonNull String> getBoundVariableName()
   {
     if (this.boundVariableName != null)
       return Optional.of(this.boundVariableName);
@@ -91,75 +91,75 @@ abstract class DefaultSWRLBuiltInArgument implements SWRLBuiltInArgument
     this.boundVariableName = boundVariableName;
   }
 
-  @NonNull @Override public SQWRLCollectionVariableBuiltInArgument asCollectionVariable() throws SWRLBuiltInException
+  @Override public @NonNull SQWRLCollectionVariableBuiltInArgument asCollectionVariable() throws SWRLBuiltInException
   {
     throw new SWRLBuiltInException(
       getClass().getName() + " is not an " + SQWRLCollectionVariableBuiltInArgument.class.getName());
   }
 
-  @NonNull @Override public SWRLLiteralBuiltInArgument asSWRLLiteralBuiltInArgument() throws SWRLBuiltInException
+  @Override public @NonNull SWRLLiteralBuiltInArgument asSWRLLiteralBuiltInArgument() throws SWRLBuiltInException
   {
     throw new SWRLBuiltInException(getClass().getName() + " is not an " + SWRLLiteralBuiltInArgument.class.getName());
   }
 
-  @NonNull @Override public SWRLNamedBuiltInArgument asSWRLNamedBuiltInArgument() throws SWRLBuiltInException
+  @Override public @NonNull SWRLNamedBuiltInArgument asSWRLNamedBuiltInArgument() throws SWRLBuiltInException
   {
     throw new SWRLBuiltInException(getClass().getName() + " is not an " + SWRLNamedBuiltInArgument.class.getName());
   }
 
-  @NonNull @Override public SWRLNamedIndividualBuiltInArgument asSWRLNamedIndividualBuiltInArgument()
+  @Override public @NonNull SWRLNamedIndividualBuiltInArgument asSWRLNamedIndividualBuiltInArgument()
     throws SWRLBuiltInException
   {
     throw new SWRLBuiltInException(
       getClass().getName() + " is not an " + SWRLNamedIndividualBuiltInArgument.class.getName());
   }
 
-  @NonNull @Override public SWRLClassBuiltInArgument asSWRLClassBuiltInArgument() throws SWRLBuiltInException
+  @Override public @NonNull SWRLClassBuiltInArgument asSWRLClassBuiltInArgument() throws SWRLBuiltInException
   {
     throw new SWRLBuiltInException(getClass().getName() + " is not an " + SWRLClassBuiltInArgument.class.getName());
   }
 
-  @NonNull @Override public SWRLClassExpressionBuiltInArgument asSWRLClassExpressionBuiltInArgument()
+  @Override public @NonNull SWRLClassExpressionBuiltInArgument asSWRLClassExpressionBuiltInArgument()
     throws SWRLBuiltInException
   {
     throw new SWRLBuiltInException(
       getClass().getName() + " is not an " + SWRLClassExpressionBuiltInArgument.class.getName());
   }
 
-  @NonNull @Override public SWRLObjectPropertyBuiltInArgument asSWRLObjectPropertyBuiltInArgument()
+  @Override public @NonNull SWRLObjectPropertyBuiltInArgument asSWRLObjectPropertyBuiltInArgument()
     throws SWRLBuiltInException
   {
     throw new SWRLBuiltInException(
       getClass().getName() + " is not an " + SWRLObjectPropertyBuiltInArgument.class.getName());
   }
 
-  @NonNull @Override public SWRLObjectPropertyExpressionBuiltInArgument asSWRLObjectPropertyExpressionBuiltInArgument()
+  @Override public @NonNull SWRLObjectPropertyExpressionBuiltInArgument asSWRLObjectPropertyExpressionBuiltInArgument()
     throws SWRLBuiltInException
   {
     throw new SWRLBuiltInException(
       getClass().getName() + " is not an " + SWRLObjectPropertyExpressionBuiltInArgument.class.getName());
   }
 
-  @NonNull @Override public SWRLDataPropertyBuiltInArgument asSWRLDataPropertyBuiltInArgument()
+  @Override public @NonNull SWRLDataPropertyBuiltInArgument asSWRLDataPropertyBuiltInArgument()
     throws SWRLBuiltInException
   {
     throw new SWRLBuiltInException(
       getClass().getName() + " is not an " + SWRLDataPropertyBuiltInArgument.class.getName());
   }
 
-  @NonNull @Override public SWRLDataPropertyExpressionBuiltInArgument asSWRLDataPropertyExpressionBuiltInArgument()
+  @Override public @NonNull SWRLDataPropertyExpressionBuiltInArgument asSWRLDataPropertyExpressionBuiltInArgument()
     throws SWRLBuiltInException
   {
     throw new SWRLBuiltInException(
       getClass().getName() + " is not an " + SWRLDataPropertyExpressionBuiltInArgument.class.getName());
   }
 
-  @NonNull @Override public SWRLDatatypeBuiltInArgument asSWRLDatatypeBuiltInArgument() throws SWRLBuiltInException
+  @Override public @NonNull SWRLDatatypeBuiltInArgument asSWRLDatatypeBuiltInArgument() throws SWRLBuiltInException
   {
     throw new SWRLBuiltInException(getClass().getName() + " is not an " + SWRLDatatypeBuiltInArgument.class.getName());
   }
 
-  @NonNull @Override public SWRLAnnotationPropertyBuiltInArgument asSWRLAnnotationPropertyBuiltInArgument()
+  @Override public @NonNull SWRLAnnotationPropertyBuiltInArgument asSWRLAnnotationPropertyBuiltInArgument()
     throws SWRLBuiltInException
   {
     throw new SWRLBuiltInException(
@@ -191,7 +191,7 @@ abstract class DefaultSWRLBuiltInArgument implements SWRLBuiltInArgument
 
   private <T extends OWLEntity> Set<T> signatureOfType(Class<T> type)
   {
-    return signature().filter(type::isInstance).map(type::cast)
+    return signature().filter(type::isInstance).map(value -> Objects.requireNonNull(type.cast(value)))
       .collect(java.util.stream.Collectors.toCollection(LinkedHashSet::new));
   }
 
@@ -200,47 +200,47 @@ abstract class DefaultSWRLBuiltInArgument implements SWRLBuiltInArgument
     return asSet(signature()).contains(Objects.requireNonNull(owlEntity));
   }
 
-  @NonNull @Override public Set<OWLEntity> getSignature()
+  @Override public @NonNull Set<OWLEntity> getSignature()
   {
     return collectSignatureObjects(OWLObject::unsortedSignature);
   }
 
-  @NonNull @Override public Set<OWLAnonymousIndividual> getAnonymousIndividuals()
+  @Override public @NonNull Set<OWLAnonymousIndividual> getAnonymousIndividuals()
   {
     return collectSignatureObjects(OWLObject::anonymousIndividuals);
   }
 
-  @NonNull @Override public Set<OWLClassExpression> getNestedClassExpressions()
+  @Override public @NonNull Set<OWLClassExpression> getNestedClassExpressions()
   {
     return collectSignatureObjects(OWLObject::nestedClassExpressions);
   }
 
-  @NonNull @Override public Set<OWLClass> getClassesInSignature()
+  @Override public @NonNull Set<OWLClass> getClassesInSignature()
   {
     return signatureOfType(OWLClass.class);
   }
 
-  @NonNull @Override public Set<OWLDataProperty> getDataPropertiesInSignature()
+  @Override public @NonNull Set<OWLDataProperty> getDataPropertiesInSignature()
   {
     return signatureOfType(OWLDataProperty.class);
   }
 
-  @NonNull @Override public Set<OWLObjectProperty> getObjectPropertiesInSignature()
+  @Override public @NonNull Set<OWLObjectProperty> getObjectPropertiesInSignature()
   {
     return signatureOfType(OWLObjectProperty.class);
   }
 
-  @NonNull @Override public Set<OWLNamedIndividual> getIndividualsInSignature()
+  @Override public @NonNull Set<OWLNamedIndividual> getIndividualsInSignature()
   {
     return signatureOfType(OWLNamedIndividual.class);
   }
 
-  @NonNull @Override public Set<OWLDatatype> getDatatypesInSignature()
+  @Override public @NonNull Set<OWLDatatype> getDatatypesInSignature()
   {
     return signatureOfType(OWLDatatype.class);
   }
 
-  @NonNull @Override public Set<OWLAnnotationProperty> getAnnotationPropertiesInSignature()
+  @Override public @NonNull Set<OWLAnnotationProperty> getAnnotationPropertiesInSignature()
   {
     return signatureOfType(OWLAnnotationProperty.class);
   }
@@ -297,7 +297,7 @@ abstract class DefaultSWRLBuiltInArgument implements SWRLBuiltInArgument
     swrlObjectVisitor.doDefault(this);
   }
 
-  @Nonnull @Override public <O> O accept(@NonNull SWRLObjectVisitorEx<O> swrlObjectVisitorEx)
+  @Override public <O> O accept(@NonNull SWRLObjectVisitorEx<O> swrlObjectVisitorEx)
   {
     return swrlObjectVisitorEx.doDefault(this);
   }
@@ -307,7 +307,7 @@ abstract class DefaultSWRLBuiltInArgument implements SWRLBuiltInArgument
     owlObjectVisitor.doDefault(this);
   }
 
-  @Nonnull @Override public <O> O accept(@NonNull OWLObjectVisitorEx<O> owlObjectVisitorEx)
+  @Override public <O> O accept(@NonNull OWLObjectVisitorEx<O> owlObjectVisitorEx)
   {
     return owlObjectVisitorEx.doDefault(this);
   }

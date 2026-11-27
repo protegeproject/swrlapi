@@ -12,8 +12,10 @@ import java.util.StringTokenizer;
  */
 abstract class DatetimeStringProcessor
 {
-  private final ThreadLocal<@NonNull SimpleDateFormat> dateFormat = new ThreadLocal<>();
-  @NonNull private final String delimiters;
+  // The private supplier initializes a non-null value for every thread.
+  @SuppressWarnings("nullness:type.argument")
+  private final ThreadLocal<@NonNull SimpleDateFormat> dateFormat;
+  private final @NonNull String delimiters;
 
   // The number of tokens (including delimiters) necessary to strip a datetime to the specified granularity
   private final int[] gTokenIndex;
@@ -31,20 +33,21 @@ abstract class DatetimeStringProcessor
   DatetimeStringProcessor(@NonNull SimpleDateFormat dateFormat, @NonNull String delimiters, int[] gTokenIndex,
     String[] datetimeRoundDownPadding, String[] datetimeRoundUpPadding)
   {
-    this.dateFormat.set(dateFormat);
+    SimpleDateFormat prototype = (SimpleDateFormat)dateFormat.clone();
+    this.dateFormat = ThreadLocal.withInitial(() -> (SimpleDateFormat)prototype.clone());
     this.delimiters = delimiters;
     this.gTokenIndex = gTokenIndex.clone();
     this.datetimeRoundUpPadding = datetimeRoundUpPadding.clone();
     this.datetimeRoundDownPadding = datetimeRoundDownPadding.clone();
   }
 
-  @NonNull protected abstract String constructDatetimeStringFromMillisecondsFrom1970Count(long milliseconds);
+  protected abstract @NonNull String constructDatetimeStringFromMillisecondsFrom1970Count(long milliseconds);
 
   /**
    * Take a granule count (from the beginning of calendar time, i.e., January 1st 1 C.E) at any granularity and convert
    * it to a datetime string.
    */
-  @NonNull public String granuleCount2DatetimeString(long granuleCount, int granularity) throws TemporalException
+  public @NonNull String granuleCount2DatetimeString(long granuleCount, int granularity) throws TemporalException
   {
     Temporal.checkGranularity(granularity);
 
@@ -62,7 +65,7 @@ abstract class DatetimeStringProcessor
    * Converting the JDBC datetime '1988-02-03 10:10:11.433' to a granularity of MONTHS will produce '1988-02-01
    * 00:00:00.000'.
    */
-  @NonNull public String expressDatetimeStringAtGranularity(@NonNull String datetimeString, int granularity,
+  public @NonNull String expressDatetimeStringAtGranularity(@NonNull String datetimeString, int granularity,
     boolean roundUp) throws TemporalException
   {
     String localDatetimeString = stripDatetimeString(datetimeString, granularity); // Also checks granularity for
@@ -71,7 +74,7 @@ abstract class DatetimeStringProcessor
     return padDatetimeString(localDatetimeString, roundUp);
   }
 
-  @NonNull public String expressDatetimeStringAtGranularity(@NonNull String datetimeString, int granularity)
+  public @NonNull String expressDatetimeStringAtGranularity(@NonNull String datetimeString, int granularity)
     throws TemporalException
   {
     return expressDatetimeStringAtGranularity(datetimeString, granularity, false);
@@ -92,7 +95,7 @@ abstract class DatetimeStringProcessor
    * '1988-02-01T00:00:00.000' when rounded down at any granularity finer than 'days'; the JDBC datetime '1988-1-1
    * 12:10' is converted to '1988-1-1 12:59:59.999' when rounded up at a granularity of hours.
    */
-  @NonNull public String normalizeDatetimeString(@NonNull String datetimeString, int granularity, boolean roundUp)
+  public @NonNull String normalizeDatetimeString(@NonNull String datetimeString, int granularity, boolean roundUp)
     throws TemporalException
   {
     String localDatetimeString = stripDatetimeString(datetimeString.trim(), granularity);
@@ -103,12 +106,12 @@ abstract class DatetimeStringProcessor
     return normalizedDatetimeString;
   }
 
-  @NonNull public String normalizeDatetimeString(@NonNull String datetime, int granularity) throws TemporalException
+  public @NonNull String normalizeDatetimeString(@NonNull String datetime, int granularity) throws TemporalException
   {
     return normalizeDatetimeString(datetime, granularity, false);
   }
 
-  @NonNull public String normalizeDatetimeString(@NonNull String datetime) throws TemporalException
+  public @NonNull String normalizeDatetimeString(@NonNull String datetime) throws TemporalException
   {
     return normalizeDatetimeString(datetime, Temporal.FINEST, false);
   }
@@ -118,7 +121,7 @@ abstract class DatetimeStringProcessor
    * e.g., the JDBC datetime '1988-10-10 12' becomes '1988-10-10 12:59:59:999' when rounded up and '1988-10-10
    * 12:00:00.000' when rounded down.
    */
-  @NonNull private String padDatetimeString(@NonNull String datetimeString, boolean roundUp) throws TemporalException
+  private @NonNull String padDatetimeString(@NonNull String datetimeString, boolean roundUp) throws TemporalException
   {
     StringTokenizer tokenizer = new StringTokenizer(datetimeString.trim(),
       this.delimiters); // Do not count delimiters as tokens.
@@ -153,7 +156,7 @@ abstract class DatetimeStringProcessor
    * that is coarser than the requested granularity, then we just return the original datetime string, e.g, '1999-02-01'
    * expressed with a granularity of MINUTES is '1999-02-01'.
    */
-  @NonNull public String stripDatetimeString(@NonNull String datetimeString, int granularity) throws TemporalException
+  public @NonNull String stripDatetimeString(@NonNull String datetimeString, int granularity) throws TemporalException
   {
     String strippedDatetimeString = "";
 

@@ -49,8 +49,8 @@ public class SWRLRuleEngineMenuManager
 
   private static class SWRLRuleEngineMenuListener implements MenuListener
   {
-    @NonNull private final FileBackedSWRLRuleEngineModel ruleEngineModel;
-    @NonNull private final JMenuItem saveItem;
+    private final @NonNull FileBackedSWRLRuleEngineModel ruleEngineModel;
+    private final @NonNull JMenuItem saveItem;
 
     public SWRLRuleEngineMenuListener(@NonNull FileBackedSWRLRuleEngineModel ruleEngineModel,
         @NonNull JMenuItem saveItem)

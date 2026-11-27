@@ -81,18 +81,18 @@ public abstract class AbstractSWRLBuiltInLibrary
   implements SWRLBuiltInLibrary, SWRLBuiltInInputArgumentHandler, SWRLBuiltInResultArgumentHandler,
   SWRLBuiltInArgumentCreator
 {
-  @NonNull private final String prefix;
-  @NonNull private final String namespace;
-  @NonNull private final Set<@NonNull String> builtInNames;
+  private final @NonNull String prefix;
+  private final @NonNull String namespace;
+  private final @NonNull Set<@NonNull String> builtInNames;
 
   // Bridge, rule prefix, built-in index, and head or body location within rule of built-in currently invoking its
   // associated Java implementation. The invokingRuleName, invokingBuiltInIndex, and isInConsequent variables are valid
   // only when a built-in currently being invoked so should only be retrieved through their associated accessor methods
   // from within a built-in; the invokingBridge method is valid only in built-ins and in the reset method.
-  @Nullable private SWRLBuiltInBridge invokingBridge;
-  @NonNull private String invokingRuleName = "";
-  @NonNull private Long invocationPatternID;
-  @NonNull private Map<@NonNull String, @NonNull Long> invocationPatternMap;
+  private @Nullable SWRLBuiltInBridge invokingBridge;
+  private @NonNull String invokingRuleName = "";
+  private @NonNull Long invocationPatternID;
+  private @NonNull Map<@NonNull String, @NonNull Long> invocationPatternMap;
 
   private int invokingBuiltInIndex = -1;
   private boolean isInConsequent = false;
@@ -108,27 +108,27 @@ public abstract class AbstractSWRLBuiltInLibrary
     this.invocationPatternMap = new HashMap<>();
   }
 
-  @NonNull public String getPrefix()
+  public @NonNull String getPrefix()
   {
     return this.prefix;
   }
 
-  @NonNull public String getNamespace()
+  public @NonNull String getNamespace()
   {
     return this.namespace;
   }
 
-  @NonNull public Set<@NonNull String> getBuiltInNames()
+  public @NonNull Set<@NonNull String> getBuiltInNames()
   {
     return new HashSet<>(this.builtInNames);
   }
 
-  @NonNull public Set<@NonNull IRI> getBuiltInIRIs()
+  public @NonNull Set<@NonNull IRI> getBuiltInIRIs()
   {
     return this.builtInNames.stream().map(s -> IRI.create(namespace + s)).collect(Collectors.toSet());
   }
 
-  @NonNull @Override public SWRLBuiltInBridge getBuiltInBridge() throws SWRLBuiltInLibraryException
+  @Override public @NonNull SWRLBuiltInBridge getBuiltInBridge() throws SWRLBuiltInLibraryException
   {
     if (this.invokingBridge == null)
       throw new SWRLBuiltInLibraryException(
@@ -137,7 +137,7 @@ public abstract class AbstractSWRLBuiltInLibrary
     return this.invokingBridge;
   }
 
-  @NonNull @Override public String getInvokingRuleName() throws SWRLBuiltInLibraryException
+  @Override public @NonNull String getInvokingRuleName() throws SWRLBuiltInLibraryException
   {
     synchronized (this) {
       if (this.invokingRuleName.length() == 0)
@@ -193,12 +193,13 @@ public abstract class AbstractSWRLBuiltInLibrary
     synchronized (this) {
       this.invokingBridge = bridge;
 
-      reset();
-
-      this.invocationPatternID = 0L;
-      this.invocationPatternMap = new HashMap<>();
-
-      this.invokingBridge = null;
+      try {
+        reset();
+        this.invocationPatternID = 0L;
+        this.invocationPatternMap = new HashMap<>();
+      } finally {
+        this.invokingBridge = null;
+      }
     }
   }
 
@@ -225,7 +226,7 @@ public abstract class AbstractSWRLBuiltInLibrary
             "exception thrown by built-in " + builtInName + " in rule " + ruleName + ": " + targetException
               .getMessage(), targetException);
         } else if (targetException instanceof RuntimeException) { // A runtime exception was thrown by the built-in.
-          throw new SWRLBuiltInMethodRuntimeException(ruleName, builtInName, targetException.getMessage(),
+          throw new SWRLBuiltInMethodRuntimeException(ruleName, builtInName, java.util.Objects.toString(targetException.getMessage(), ""),
             targetException);
         } else
           throw new SWRLBuiltInException(
@@ -234,13 +235,16 @@ public abstract class AbstractSWRLBuiltInLibrary
         throw new SWRLBuiltInLibraryException(
           "internal built-in library exception when invoking built-in " + builtInName + " in rule " + ruleName + ": "
             + e.getMessage(), e);
+      } finally {
+        this.invokingBridge = null;
+        this.invokingRuleName = "";
+        this.invokingBuiltInIndex = -1;
+        this.isInConsequent = false;
       }
-      this.invokingBridge = null;
-      this.invokingRuleName = "";
-      this.invokingBuiltInIndex = -1;
-      this.isInConsequent = false;
     }
 
+    if (result == null)
+      throw new SWRLBuiltInException("built-in " + builtInName + " returned null instead of a boolean");
     return result;
   }
 
@@ -288,7 +292,7 @@ public abstract class AbstractSWRLBuiltInLibrary
       checkThatArgumentIsALiteral(argumentNumber, arguments);
   }
 
-  @NonNull public String getLiteralArgumentDatatypeName(int argumentNumber,
+  public @NonNull String getLiteralArgumentDatatypeName(int argumentNumber,
     @NonNull List<@NonNull SWRLBuiltInArgument> arguments) throws SWRLBuiltInException
   {
     checkThatArgumentIsALiteral(argumentNumber, arguments);
@@ -609,7 +613,7 @@ public abstract class AbstractSWRLBuiltInLibrary
     }
   }
 
-  @NonNull @Override public IRI getArgumentAsANamedIndividualIRI(int argumentNumber,
+  @Override public @NonNull IRI getArgumentAsANamedIndividualIRI(int argumentNumber,
     @NonNull List<@NonNull SWRLBuiltInArgument> arguments) throws SWRLBuiltInException
   {
     checkThatArgumentIsANamedIndividual(argumentNumber, arguments);
@@ -617,7 +621,7 @@ public abstract class AbstractSWRLBuiltInLibrary
     return ((SWRLNamedIndividualBuiltInArgument)arguments.get(argumentNumber)).getIRI();
   }
 
-  @NonNull @Override public SWRLNamedIndividualBuiltInArgument getArgumentAsANamedIndividual(int argumentNumber,
+  @Override public @NonNull SWRLNamedIndividualBuiltInArgument getArgumentAsANamedIndividual(int argumentNumber,
     @NonNull List<@NonNull SWRLBuiltInArgument> arguments) throws SWRLBuiltInException
   {
     checkThatArgumentIsANamedIndividual(argumentNumber, arguments);
@@ -625,7 +629,7 @@ public abstract class AbstractSWRLBuiltInLibrary
     return arguments.get(argumentNumber).asSWRLNamedIndividualBuiltInArgument();
   }
 
-  @NonNull @Override public IRI getArgumentAsAClassIRI(int argumentNumber,
+  @Override public @NonNull IRI getArgumentAsAClassIRI(int argumentNumber,
     @NonNull List<@NonNull SWRLBuiltInArgument> arguments) throws SWRLBuiltInException
   {
     checkThatArgumentIsAClass(argumentNumber, arguments);
@@ -633,7 +637,7 @@ public abstract class AbstractSWRLBuiltInLibrary
     return ((SWRLClassBuiltInArgument)arguments.get(argumentNumber)).getIRI();
   }
 
-  @NonNull @Override public SWRLClassBuiltInArgument getArgumentAsAClass(int argumentNumber,
+  @Override public @NonNull SWRLClassBuiltInArgument getArgumentAsAClass(int argumentNumber,
     @NonNull List<@NonNull SWRLBuiltInArgument> arguments) throws SWRLBuiltInException
   {
     checkThatArgumentIsAClass(argumentNumber, arguments);
@@ -641,7 +645,7 @@ public abstract class AbstractSWRLBuiltInLibrary
     return (SWRLClassBuiltInArgument)arguments.get(argumentNumber);
   }
 
-  @NonNull @Override public SWRLClassExpressionBuiltInArgument getArgumentAsAClassExpression(int argumentNumber,
+  @Override public @NonNull SWRLClassExpressionBuiltInArgument getArgumentAsAClassExpression(int argumentNumber,
     @NonNull List<@NonNull SWRLBuiltInArgument> arguments) throws SWRLBuiltInException
   {
     checkThatArgumentIsAClassExpression(argumentNumber, arguments);
@@ -649,7 +653,7 @@ public abstract class AbstractSWRLBuiltInLibrary
     return arguments.get(argumentNumber).asSWRLClassExpressionBuiltInArgument();
   }
 
-  @NonNull public SWRLPropertyBuiltInArgument getArgumentAsAProperty(int argumentNumber,
+  public @NonNull SWRLPropertyBuiltInArgument getArgumentAsAProperty(int argumentNumber,
     @NonNull List<@NonNull SWRLBuiltInArgument> arguments) throws SWRLBuiltInException
   {
     checkThatArgumentIsAProperty(argumentNumber, arguments);
@@ -657,7 +661,7 @@ public abstract class AbstractSWRLBuiltInLibrary
     return (SWRLPropertyBuiltInArgument)arguments.get(argumentNumber);
   }
 
-  @NonNull @Override public SWRLObjectPropertyBuiltInArgument getArgumentAsAnObjectProperty(int argumentNumber,
+  @Override public @NonNull SWRLObjectPropertyBuiltInArgument getArgumentAsAnObjectProperty(int argumentNumber,
     @NonNull List<@NonNull SWRLBuiltInArgument> arguments) throws SWRLBuiltInException
   {
     checkThatArgumentIsAnObjectProperty(argumentNumber, arguments);
@@ -665,7 +669,7 @@ public abstract class AbstractSWRLBuiltInLibrary
     return (SWRLObjectPropertyBuiltInArgument)arguments.get(argumentNumber);
   }
 
-  @NonNull @Override public SWRLObjectPropertyExpressionBuiltInArgument getArgumentAsAnObjectPropertyExpression(
+  @Override public @NonNull SWRLObjectPropertyExpressionBuiltInArgument getArgumentAsAnObjectPropertyExpression(
     int argumentNumber, @NonNull List<@NonNull SWRLBuiltInArgument> arguments) throws SWRLBuiltInException
   {
     checkThatArgumentIsAnObjectPropertyExpression(argumentNumber, arguments);
@@ -673,7 +677,7 @@ public abstract class AbstractSWRLBuiltInLibrary
     return arguments.get(argumentNumber).asSWRLObjectPropertyExpressionBuiltInArgument();
   }
 
-  @NonNull @Override public SWRLDataPropertyBuiltInArgument getArgumentAsADataProperty(int argumentNumber,
+  @Override public @NonNull SWRLDataPropertyBuiltInArgument getArgumentAsADataProperty(int argumentNumber,
     @NonNull List<@NonNull SWRLBuiltInArgument> arguments) throws SWRLBuiltInException
   {
     checkThatArgumentIsADataProperty(argumentNumber, arguments);
@@ -681,7 +685,7 @@ public abstract class AbstractSWRLBuiltInLibrary
     return (SWRLDataPropertyBuiltInArgument)arguments.get(argumentNumber);
   }
 
-  @NonNull @Override public SWRLDataPropertyExpressionBuiltInArgument getArgumentAsADataPropertyExpression(
+  @Override public @NonNull SWRLDataPropertyExpressionBuiltInArgument getArgumentAsADataPropertyExpression(
     int argumentNumber, @NonNull List<@NonNull SWRLBuiltInArgument> arguments) throws SWRLBuiltInException
   {
     checkThatArgumentIsADataPropertyExpression(argumentNumber, arguments);
@@ -689,7 +693,7 @@ public abstract class AbstractSWRLBuiltInLibrary
     return arguments.get(argumentNumber).asSWRLDataPropertyExpressionBuiltInArgument();
   }
 
-  @NonNull @Override public SWRLAnnotationPropertyBuiltInArgument getArgumentAsAnAnnotationProperty(int argumentNumber,
+  @Override public @NonNull SWRLAnnotationPropertyBuiltInArgument getArgumentAsAnAnnotationProperty(int argumentNumber,
     @NonNull List<@NonNull SWRLBuiltInArgument> arguments) throws SWRLBuiltInException
   {
     checkThatArgumentIsAnAnnotationProperty(argumentNumber, arguments);
@@ -697,7 +701,7 @@ public abstract class AbstractSWRLBuiltInLibrary
     return (SWRLAnnotationPropertyBuiltInArgument)arguments.get(argumentNumber);
   }
 
-  @NonNull @Override public SWRLDatatypeBuiltInArgument getArgumentAsADatatype(int argumentNumber,
+  @Override public @NonNull SWRLDatatypeBuiltInArgument getArgumentAsADatatype(int argumentNumber,
     @NonNull List<@NonNull SWRLBuiltInArgument> arguments) throws SWRLBuiltInException
   {
     checkThatArgumentIsADatatype(argumentNumber, arguments);
@@ -705,7 +709,7 @@ public abstract class AbstractSWRLBuiltInLibrary
     return (SWRLDatatypeBuiltInArgument)arguments.get(argumentNumber);
   }
 
-  @NonNull @Override public IRI getArgumentAsAnIRI(int argumentNumber,
+  @Override public @NonNull IRI getArgumentAsAnIRI(int argumentNumber,
     @NonNull List<@NonNull SWRLBuiltInArgument> arguments) throws SWRLBuiltInException
   {
     checkThatArgumentIsAClassPropertyOrNamedIndividual(argumentNumber, arguments);
@@ -721,7 +725,7 @@ public abstract class AbstractSWRLBuiltInLibrary
         "internal error: unknown argument type " + arguments.get(argumentNumber).getClass());
   }
 
-  @NonNull @Override public IRI getArgumentAsAPropertyIRI(int argumentNumber,
+  @Override public @NonNull IRI getArgumentAsAPropertyIRI(int argumentNumber,
     @NonNull List<@NonNull SWRLBuiltInArgument> arguments) throws SWRLBuiltInException
   {
     checkThatArgumentIsAProperty(argumentNumber, arguments);
@@ -841,13 +845,13 @@ public abstract class AbstractSWRLBuiltInLibrary
 
   // xsd:integer
 
-  @NonNull @Override public BigInteger getArgumentAsAnInteger(int argumentNumber,
+  @Override public @NonNull BigInteger getArgumentAsAnInteger(int argumentNumber,
     @NonNull List<@NonNull SWRLBuiltInArgument> arguments) throws SWRLBuiltInException
   {
     return getArgumentAsALiteral(argumentNumber, arguments).getInteger(); // Will throw exception if invalid.
   }
 
-  @NonNull @Override public BigInteger getArgumentAsAnInteger(@NonNull SWRLBuiltInArgument argument)
+  @Override public @NonNull BigInteger getArgumentAsAnInteger(@NonNull SWRLBuiltInArgument argument)
     throws SWRLBuiltInException
   {
     return getArgumentAsALiteral(argument).getInteger();  // Will throw exception if invalid
@@ -873,14 +877,14 @@ public abstract class AbstractSWRLBuiltInLibrary
 
   // xsd:decimal
 
-  @NonNull @Override public BigDecimal getArgumentAsADecimal(int argumentNumber,
+  @Override public @NonNull BigDecimal getArgumentAsADecimal(int argumentNumber,
     @NonNull List<@NonNull SWRLBuiltInArgument> arguments) throws SWRLBuiltInException
   {
     return getArgumentAsALiteral(argumentNumber, arguments).getDecimal();
     // Will throw exception if invalid.
   }
 
-  @NonNull @Override public BigDecimal getArgumentAsADecimal(@NonNull SWRLBuiltInArgument argument)
+  @Override public @NonNull BigDecimal getArgumentAsADecimal(@NonNull SWRLBuiltInArgument argument)
     throws SWRLBuiltInException
   {
     return getArgumentAsALiteral(argument).getDecimal();
@@ -1068,7 +1072,7 @@ public abstract class AbstractSWRLBuiltInLibrary
         makeInvalidArgumentTypeMessage(arguments.get(argumentNumber), "class expression"));
   }
 
-  @NonNull @Override public OWLLiteral getArgumentAsAnOWLLiteral(int argumentNumber,
+  @Override public @NonNull OWLLiteral getArgumentAsAnOWLLiteral(int argumentNumber,
     @NonNull List<@NonNull SWRLBuiltInArgument> arguments) throws SWRLBuiltInException
   {
     checkThatArgumentIsALiteral(argumentNumber, arguments);
@@ -1078,7 +1082,7 @@ public abstract class AbstractSWRLBuiltInLibrary
     return argument.getLiteral();
   }
 
-  @NonNull @Override public OWLLiteral getArgumentAsAnOWLLiteral(@NonNull SWRLBuiltInArgument argument)
+  @Override public @NonNull OWLLiteral getArgumentAsAnOWLLiteral(@NonNull SWRLBuiltInArgument argument)
     throws SWRLBuiltInException
   {
     if (!(argument instanceof SWRLLiteralBuiltInArgument))
@@ -1224,7 +1228,7 @@ public abstract class AbstractSWRLBuiltInLibrary
     return isArgumentALiteral(argumentNumber, arguments) && getArgumentAsALiteral(argumentNumber, arguments).isString();
   }
 
-  @NonNull @Override public String getArgumentAsAString(int argumentNumber,
+  @Override public @NonNull String getArgumentAsAString(int argumentNumber,
     @NonNull List<@NonNull SWRLBuiltInArgument> arguments) throws SWRLBuiltInException
   {
     isArgumentAString(argumentNumber, arguments);
@@ -1232,7 +1236,7 @@ public abstract class AbstractSWRLBuiltInLibrary
     return getArgumentAsALiteral(argumentNumber, arguments).getString();
   }
 
-  @NonNull @Override public String getLiteralArgumentAsAString(int argumentNumber,
+  @Override public @NonNull String getLiteralArgumentAsAString(int argumentNumber,
     @NonNull List<@NonNull SWRLBuiltInArgument> arguments) throws SWRLBuiltInException
   {
     isArgumentALiteral(argumentNumber, arguments);
@@ -1240,7 +1244,7 @@ public abstract class AbstractSWRLBuiltInLibrary
     return getArgumentAsALiteral(argumentNumber, arguments).getString();
   }
 
-  @NonNull @Override public String representArgumentAsAString(int argumentNumber,
+  @Override public @NonNull String representArgumentAsAString(int argumentNumber,
     @NonNull List<@NonNull SWRLBuiltInArgument> arguments) throws SWRLBuiltInException
   {
     return "\"" + getArgumentAsALiteral(argumentNumber, arguments).getValue() + "\"^^" + getArgumentAsALiteral(
@@ -1263,7 +1267,7 @@ public abstract class AbstractSWRLBuiltInLibrary
     return isArgumentALiteral(argumentNumber, arguments) && getArgumentAsALiteral(argumentNumber, arguments).isTime();
   }
 
-  @Override @NonNull public XSDTime getArgumentAsATime(int argumentNumber,
+  @Override public @NonNull XSDTime getArgumentAsATime(int argumentNumber,
     @NonNull List<@NonNull SWRLBuiltInArgument> arguments) throws SWRLBuiltInException
   {
     checkThatArgumentIsATime(argumentNumber, arguments);
@@ -1287,7 +1291,7 @@ public abstract class AbstractSWRLBuiltInLibrary
     return isArgumentALiteral(argumentNumber, arguments) && getArgumentAsALiteral(argumentNumber, arguments).isDate();
   }
 
-  @NonNull @Override public XSDDate getArgumentAsADate(int argumentNumber,
+  @Override public @NonNull XSDDate getArgumentAsADate(int argumentNumber,
     @NonNull List<@NonNull SWRLBuiltInArgument> arguments) throws SWRLBuiltInException
   {
     checkThatArgumentIsADate(argumentNumber, arguments);
@@ -1312,7 +1316,7 @@ public abstract class AbstractSWRLBuiltInLibrary
       .isDateTime();
   }
 
-  @NonNull @Override public XSDDateTime getArgumentAsADateTime(int argumentNumber,
+  @Override public @NonNull XSDDateTime getArgumentAsADateTime(int argumentNumber,
     @NonNull List<@NonNull SWRLBuiltInArgument> arguments) throws SWRLBuiltInException
   {
     checkThatArgumentIsADateTime(argumentNumber, arguments);
@@ -1337,7 +1341,7 @@ public abstract class AbstractSWRLBuiltInLibrary
       .isDuration();
   }
 
-  @NonNull @Override public XSDDuration getArgumentAsADuration(int argumentNumber,
+  @Override public @NonNull XSDDuration getArgumentAsADuration(int argumentNumber,
     @NonNull List<@NonNull SWRLBuiltInArgument> arguments) throws SWRLBuiltInException
   {
     checkThatArgumentIsADuration(argumentNumber, arguments);
@@ -1510,7 +1514,7 @@ public abstract class AbstractSWRLBuiltInLibrary
     }
   }
 
-  @NonNull @Override public List<@NonNull SWRLBuiltInArgument> cloneArguments(
+  @Override public @NonNull List<@NonNull SWRLBuiltInArgument> cloneArguments(
     @NonNull List<@NonNull SWRLBuiltInArgument> arguments)
   {
     return new ArrayList<>(arguments);
@@ -1653,151 +1657,151 @@ public abstract class AbstractSWRLBuiltInLibrary
     return processResultArgument(arguments, resultArgumentNumber, createLiteralBuiltInArgument(resultArgument));
   }
 
-  @NonNull @Override public SWRLClassBuiltInArgument createClassBuiltInArgument(OWLClass cls)
+  @Override public @NonNull SWRLClassBuiltInArgument createClassBuiltInArgument(OWLClass cls)
   {
     return getSWRLBuiltInArgumentFactory().getClassBuiltInArgument(cls);
   }
 
-  @NonNull @Override public SWRLClassExpressionBuiltInArgument createClassExpressionBuiltInArgument(
+  @Override public @NonNull SWRLClassExpressionBuiltInArgument createClassExpressionBuiltInArgument(
     OWLClassExpression ce)
   {
     return getSWRLBuiltInArgumentFactory().getClassExpressionBuiltInArgument(ce);
   }
 
-  @NonNull @Override public SWRLNamedIndividualBuiltInArgument createNamedIndividualBuiltInArgument(
+  @Override public @NonNull SWRLNamedIndividualBuiltInArgument createNamedIndividualBuiltInArgument(
     OWLNamedIndividual individual)
   {
     return getSWRLBuiltInArgumentFactory().getNamedIndividualBuiltInArgument(individual);
   }
 
-  @NonNull @Override public SWRLObjectPropertyBuiltInArgument createObjectPropertyBuiltInArgument(
+  @Override public @NonNull SWRLObjectPropertyBuiltInArgument createObjectPropertyBuiltInArgument(
     OWLObjectProperty property)
   {
     return getSWRLBuiltInArgumentFactory().getObjectPropertyBuiltInArgument(property);
   }
 
-  @NonNull @Override public SWRLObjectPropertyExpressionBuiltInArgument createObjectPropertyExpressionBuiltInArgument(
+  @Override public @NonNull SWRLObjectPropertyExpressionBuiltInArgument createObjectPropertyExpressionBuiltInArgument(
     @NonNull OWLObjectPropertyExpression pe)
   {
     return getSWRLBuiltInArgumentFactory().getObjectPropertyExpressionBuiltInArgument(pe);
   }
 
-  @NonNull @Override public SWRLDataPropertyBuiltInArgument createDataPropertyBuiltInArgument(
+  @Override public @NonNull SWRLDataPropertyBuiltInArgument createDataPropertyBuiltInArgument(
     @NonNull OWLDataProperty property)
   {
     return getSWRLBuiltInArgumentFactory().getDataPropertyBuiltInArgument(property);
   }
 
-  @NonNull @Override public SWRLDataPropertyExpressionBuiltInArgument createDataPropertyExpressionBuiltInArgument(
+  @Override public @NonNull SWRLDataPropertyExpressionBuiltInArgument createDataPropertyExpressionBuiltInArgument(
     @NonNull OWLDataPropertyExpression pe)
   {
     return getSWRLBuiltInArgumentFactory().getDataPropertyExpressionBuiltInArgument(pe);
   }
 
-  @NonNull @Override public SWRLAnnotationPropertyBuiltInArgument createAnnotationPropertyBuiltInArgument(
+  @Override public @NonNull SWRLAnnotationPropertyBuiltInArgument createAnnotationPropertyBuiltInArgument(
     @NonNull OWLAnnotationProperty property)
   {
     return getSWRLBuiltInArgumentFactory().getAnnotationPropertyBuiltInArgument(property);
   }
 
-  @NonNull @Override public SWRLDatatypeBuiltInArgument createDatatypeBuiltInArgument(@NonNull OWLDatatype datatype)
+  @Override public @NonNull SWRLDatatypeBuiltInArgument createDatatypeBuiltInArgument(@NonNull OWLDatatype datatype)
   {
     return getSWRLBuiltInArgumentFactory().getDatatypeBuiltInArgument(datatype);
   }
 
-  @Override @NonNull public SWRLLiteralBuiltInArgument createLiteralBuiltInArgument(@NonNull OWLLiteral literal)
+  @Override public @NonNull SWRLLiteralBuiltInArgument createLiteralBuiltInArgument(@NonNull OWLLiteral literal)
   {
     return getSWRLBuiltInArgumentFactory().getLiteralBuiltInArgument(literal);
   }
 
-  @NonNull @Override public SWRLLiteralBuiltInArgument createLiteralBuiltInArgument(@NonNull String s)
+  @Override public @NonNull SWRLLiteralBuiltInArgument createLiteralBuiltInArgument(@NonNull String s)
   {
     return getSWRLBuiltInArgumentFactory().getLiteralBuiltInArgument(s);
   }
 
-  @NonNull @Override public SWRLLiteralBuiltInArgument createLiteralBuiltInArgument(boolean b)
+  @Override public @NonNull SWRLLiteralBuiltInArgument createLiteralBuiltInArgument(boolean b)
   {
     return getSWRLBuiltInArgumentFactory().getLiteralBuiltInArgument(b);
   }
 
-  @NonNull @Override public SWRLLiteralBuiltInArgument createLiteralBuiltInArgument(byte b)
+  @Override public @NonNull SWRLLiteralBuiltInArgument createLiteralBuiltInArgument(byte b)
   {
     return getSWRLBuiltInArgumentFactory().getLiteralBuiltInArgument(b);
   }
 
-  @NonNull @Override public SWRLLiteralBuiltInArgument createLiteralBuiltInArgument(short s)
+  @Override public @NonNull SWRLLiteralBuiltInArgument createLiteralBuiltInArgument(short s)
   {
     return getSWRLBuiltInArgumentFactory().getLiteralBuiltInArgument(s);
   }
 
-  @NonNull @Override public SWRLLiteralBuiltInArgument createLiteralBuiltInArgument(int i)
+  @Override public @NonNull SWRLLiteralBuiltInArgument createLiteralBuiltInArgument(int i)
   {
     return getSWRLBuiltInArgumentFactory().getLiteralBuiltInArgument(i);
   }
 
-  @NonNull @Override public SWRLLiteralBuiltInArgument createLiteralBuiltInArgument(long l)
+  @Override public @NonNull SWRLLiteralBuiltInArgument createLiteralBuiltInArgument(long l)
   {
     return getSWRLBuiltInArgumentFactory().getLiteralBuiltInArgument(l);
   }
 
-  @NonNull @Override public SWRLLiteralBuiltInArgument createLiteralBuiltInArgument(float f)
+  @Override public @NonNull SWRLLiteralBuiltInArgument createLiteralBuiltInArgument(float f)
   {
     return getSWRLBuiltInArgumentFactory().getLiteralBuiltInArgument(f);
   }
 
-  @NonNull @Override public SWRLLiteralBuiltInArgument createLiteralBuiltInArgument(double d)
+  @Override public @NonNull SWRLLiteralBuiltInArgument createLiteralBuiltInArgument(double d)
   {
     return getSWRLBuiltInArgumentFactory().getLiteralBuiltInArgument(d);
   }
 
-  @NonNull @Override public SWRLLiteralBuiltInArgument createLiteralBuiltInArgument(BigDecimal d)
+  @Override public @NonNull SWRLLiteralBuiltInArgument createLiteralBuiltInArgument(BigDecimal d)
   {
     return getSWRLBuiltInArgumentFactory().getLiteralBuiltInArgument(d);
   }
 
-  @NonNull @Override public SWRLLiteralBuiltInArgument createLiteralBuiltInArgument(BigInteger d)
+  @Override public @NonNull SWRLLiteralBuiltInArgument createLiteralBuiltInArgument(BigInteger d)
   {
     return getSWRLBuiltInArgumentFactory().getLiteralBuiltInArgument(d);
   }
 
-  @NonNull @Override public SWRLLiteralBuiltInArgument createLiteralBuiltInArgument(XSDDate date)
+  @Override public @NonNull SWRLLiteralBuiltInArgument createLiteralBuiltInArgument(XSDDate date)
   {
     return getSWRLBuiltInArgumentFactory().getLiteralBuiltInArgument(date);
   }
 
-  @NonNull @Override public SWRLLiteralBuiltInArgument createLiteralBuiltInArgument(XSDTime time)
+  @Override public @NonNull SWRLLiteralBuiltInArgument createLiteralBuiltInArgument(XSDTime time)
   {
     return getSWRLBuiltInArgumentFactory().getLiteralBuiltInArgument(time);
   }
 
-  @NonNull @Override public SWRLLiteralBuiltInArgument createLiteralBuiltInArgument(XSDDateTime dateTime)
+  @Override public @NonNull SWRLLiteralBuiltInArgument createLiteralBuiltInArgument(XSDDateTime dateTime)
   {
     return getSWRLBuiltInArgumentFactory().getLiteralBuiltInArgument(dateTime);
   }
 
-  @NonNull @Override public SWRLLiteralBuiltInArgument createLiteralBuiltInArgument(XSDDuration duration)
+  @Override public @NonNull SWRLLiteralBuiltInArgument createLiteralBuiltInArgument(XSDDuration duration)
   {
     return getSWRLBuiltInArgumentFactory().getLiteralBuiltInArgument(duration);
   }
 
-  @NonNull @Override public SWRLLiteralBuiltInArgument createLiteralBuiltInArgument(URI uri)
+  @Override public @NonNull SWRLLiteralBuiltInArgument createLiteralBuiltInArgument(URI uri)
   {
     return getSWRLBuiltInArgumentFactory().getLiteralBuiltInArgument(uri);
   }
 
-  @NonNull @Override public SWRLMultiValueVariableBuiltInArgument createSWRLMultiValueVariableBuiltInArgument(
+  @Override public @NonNull SWRLMultiValueVariableBuiltInArgument createSWRLMultiValueVariableBuiltInArgument(
     IRI variableIRI)
   {
     return getSWRLBuiltInArgumentFactory().getMultiValueVariableBuiltInArgument(variableIRI);
   }
 
-  @NonNull @Override public SWRLMultiValueVariableBuiltInArgument createSWRLMultiValueVariableBuiltInArgument(
+  @Override public @NonNull SWRLMultiValueVariableBuiltInArgument createSWRLMultiValueVariableBuiltInArgument(
     IRI variableIRI, List<@NonNull SWRLBuiltInArgument> arguments)
   {
     return getSWRLBuiltInArgumentFactory().getMultiValueVariableBuiltInArgument(variableIRI, arguments);
   }
 
-  @NonNull @Override public SQWRLCollectionVariableBuiltInArgument createSQWRLCollectionVariableBuiltInArgument(
+  @Override public @NonNull SQWRLCollectionVariableBuiltInArgument createSQWRLCollectionVariableBuiltInArgument(
     @NonNull IRI variableIRI, @NonNull String queryName, @NonNull String collectionName,
     @NonNull String collectionGroupID)
   {
@@ -1805,7 +1809,7 @@ public abstract class AbstractSWRLBuiltInLibrary
       .getSQWRLCollectionVariableBuiltInArgument(variableIRI, queryName, collectionName, collectionGroupID);
   }
 
-  @NonNull @Override public Map<@NonNull Integer, @NonNull SWRLMultiValueVariableBuiltInArgument> createOutputMultiValueArguments(
+  @Override public @NonNull Map<@NonNull Integer, @NonNull SWRLMultiValueVariableBuiltInArgument> createOutputMultiValueArguments(
     @NonNull List<@NonNull SWRLBuiltInArgument> arguments) throws SWRLBuiltInException
   {
     Map<@NonNull Integer, @NonNull SWRLMultiValueVariableBuiltInArgument> outputMultiValueArguments = new HashMap<>();
@@ -1819,7 +1823,7 @@ public abstract class AbstractSWRLBuiltInLibrary
     return outputMultiValueArguments;
   }
 
-  @NonNull @Override public Map<@NonNull Integer, @NonNull OWLObject> getInputArgumentValues(
+  @Override public @NonNull Map<@NonNull Integer, @NonNull OWLObject> getInputArgumentValues(
     @NonNull List<@NonNull SWRLBuiltInArgument> arguments, @NonNull SWRLBuiltInArgumentType<?>... builtInArgumentTypes)
     throws SWRLBuiltInException
   {
@@ -1898,7 +1902,7 @@ public abstract class AbstractSWRLBuiltInLibrary
     }
   }
 
-  @NonNull private OWLLiteral createLeastNarrowNumericOWLLiteral(double value,
+  private @NonNull OWLLiteral createLeastNarrowNumericOWLLiteral(double value,
     @NonNull List<@NonNull SWRLBuiltInArgument> boundInputNumericArguments) throws SWRLBuiltInException
   { // TODO Check for overflow
     if (isWidestNumericArgumentAByte(boundInputNumericArguments))
@@ -1915,7 +1919,7 @@ public abstract class AbstractSWRLBuiltInLibrary
       return getOWLLiteralFactory().getOWLLiteral(value);
   }
 
-  @NonNull private OWLLiteral createLeastNarrowNumericOWLLiteral(BigDecimal value,
+  private @NonNull OWLLiteral createLeastNarrowNumericOWLLiteral(BigDecimal value,
     @NonNull List<@NonNull SWRLBuiltInArgument> boundInputNumericArguments) throws SWRLBuiltInException
   { // TODO Check for overflow
     if (isWidestNumericArgumentAByte(boundInputNumericArguments))
@@ -1936,7 +1940,7 @@ public abstract class AbstractSWRLBuiltInLibrary
       return getOWLLiteralFactory().getOWLLiteral(value);
   }
 
-  @NonNull private Literal getArgumentAsALiteral(int argumentNumber,
+  private @NonNull Literal getArgumentAsALiteral(int argumentNumber,
     @NonNull List<@NonNull SWRLBuiltInArgument> arguments) throws SWRLBuiltInException
   {
     checkThatArgumentIsALiteral(argumentNumber, arguments);
@@ -1946,7 +1950,7 @@ public abstract class AbstractSWRLBuiltInLibrary
     return getLiteralFactory().getLiteral(argument.getLiteral());
   }
 
-  @NonNull private Literal getArgumentAsALiteral(SWRLBuiltInArgument argument) throws SWRLBuiltInException
+  private @NonNull Literal getArgumentAsALiteral(SWRLBuiltInArgument argument) throws SWRLBuiltInException
   {
     if (!(argument instanceof SWRLLiteralBuiltInArgument))
       throw new InvalidSWRLBuiltInArgumentException(makeInvalidArgumentTypeMessage(argument, "data value"));
@@ -1956,7 +1960,7 @@ public abstract class AbstractSWRLBuiltInLibrary
     return getLiteralFactory().getLiteral(a.getLiteral());
   }
 
-  @NonNull @Override public String makeInvalidArgumentTypeMessage(@NonNull SWRLBuiltInArgument argument,
+  @Override public @NonNull String makeInvalidArgumentTypeMessage(@NonNull SWRLBuiltInArgument argument,
     @NonNull String expectedTypeName) throws SWRLBuiltInException
   {
     String message = "expecting " + expectedTypeName + ", got ";
@@ -1995,7 +1999,7 @@ public abstract class AbstractSWRLBuiltInLibrary
    * @return A unique pattern for the invocation
    * @throws SWRLBuiltInException If the parameters are invalid or if there is an error during pattern generation
    */
-  @NonNull protected String createInvocationPattern(@NonNull SWRLBuiltInBridge bridge, @NonNull String ruleName,
+  protected @NonNull String createInvocationPattern(@NonNull SWRLBuiltInBridge bridge, @NonNull String ruleName,
     int builtInIndex, boolean inConsequent, @NonNull List<@NonNull SWRLBuiltInArgument> arguments)
     throws SWRLBuiltInException
   {
@@ -2016,7 +2020,7 @@ public abstract class AbstractSWRLBuiltInLibrary
     return result;
   }
 
-  @NonNull @Override public SWRLLiteralBuiltInArgument createLeastNarrowNumericLiteralBuiltInArgument(double value,
+  @Override public @NonNull SWRLLiteralBuiltInArgument createLeastNarrowNumericLiteralBuiltInArgument(double value,
     @NonNull List<@NonNull SWRLBuiltInArgument> boundInputNumericArguments) throws SWRLBuiltInException
   {
     OWLLiteral literal = createLeastNarrowNumericOWLLiteral(value, boundInputNumericArguments);
@@ -2024,7 +2028,7 @@ public abstract class AbstractSWRLBuiltInLibrary
     return getSWRLBuiltInArgumentFactory().getLiteralBuiltInArgument(literal);
   }
 
-  @NonNull @Override public SWRLLiteralBuiltInArgument createLeastNarrowNumericLiteralBuiltInArgument(
+  @Override public @NonNull SWRLLiteralBuiltInArgument createLeastNarrowNumericLiteralBuiltInArgument(
     @NonNull BigDecimal value, @NonNull List<@NonNull SWRLBuiltInArgument> boundInputNumericArguments)
     throws SWRLBuiltInException
   {
@@ -2033,7 +2037,7 @@ public abstract class AbstractSWRLBuiltInLibrary
     return getSWRLBuiltInArgumentFactory().getLiteralBuiltInArgument(literal);
   }
 
-  @NonNull protected OWLNamedIndividual injectOWLNamedIndividualOfClass(@NonNull OWLClass cls)
+  protected @NonNull OWLNamedIndividual injectOWLNamedIndividualOfClass(@NonNull OWLClass cls)
   {
     OWLNamedIndividual individual = getSWRLAPIOWLDataFactory().getInjectedOWLNamedIndividual();
     OWLDeclarationAxiom declarationAxiom = getSWRLAPIOWLDataFactory().getOWLIndividualDeclarationAxiom(individual);
@@ -2044,27 +2048,27 @@ public abstract class AbstractSWRLBuiltInLibrary
     return individual;
   }
 
-  @NonNull protected SWRLAPIOWLDataFactory getSWRLAPIOWLDataFactory() throws SWRLBuiltInLibraryException
+  protected @NonNull SWRLAPIOWLDataFactory getSWRLAPIOWLDataFactory() throws SWRLBuiltInLibraryException
   {
     return getBuiltInBridge().getSWRLAPIOWLDataFactory();
   }
 
-  @NonNull protected SQWRLResultValueFactory getSQWRLResultValueFactory() throws SWRLBuiltInLibraryException
+  protected @NonNull SQWRLResultValueFactory getSQWRLResultValueFactory() throws SWRLBuiltInLibraryException
   {
     return getSWRLAPIOWLDataFactory().getSQWRLResultValueFactory();
   }
 
-  @NonNull private LiteralFactory getLiteralFactory() throws SWRLBuiltInLibraryException
+  private @NonNull LiteralFactory getLiteralFactory() throws SWRLBuiltInLibraryException
   {
     return getSWRLAPIOWLDataFactory().getLiteralFactory();
   }
 
-  @NonNull private OWLLiteralFactory getOWLLiteralFactory() throws SWRLBuiltInLibraryException
+  private @NonNull OWLLiteralFactory getOWLLiteralFactory() throws SWRLBuiltInLibraryException
   {
     return getSWRLAPIOWLDataFactory().getOWLLiteralFactory();
   }
 
-  @NonNull private SWRLBuiltInArgumentFactory getSWRLBuiltInArgumentFactory() throws SWRLBuiltInLibraryException
+  private @NonNull SWRLBuiltInArgumentFactory getSWRLBuiltInArgumentFactory() throws SWRLBuiltInLibraryException
   {
     return getSWRLAPIOWLDataFactory().getSWRLBuiltInArgumentFactory();
   }

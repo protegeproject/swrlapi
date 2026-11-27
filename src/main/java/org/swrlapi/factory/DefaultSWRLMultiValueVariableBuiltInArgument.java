@@ -1,5 +1,6 @@
 package org.swrlapi.factory;
 
+import org.checkerframework.checker.nullness.qual.Nullable;
 import org.checkerframework.checker.nullness.qual.NonNull;
 import org.semanticweb.owlapi.model.IRI;
 import org.semanticweb.owlapi.model.OWLObject;
@@ -22,7 +23,7 @@ class DefaultSWRLMultiValueVariableBuiltInArgument extends DefaultSWRLVariableBu
 {
   private static final long serialVersionUID = 1L;
 
-  @NonNull private List<@NonNull SWRLBuiltInArgument> arguments;
+  private @NonNull List<@NonNull SWRLBuiltInArgument> arguments;
 
   public DefaultSWRLMultiValueVariableBuiltInArgument(@NonNull IRI variableIRI)
   {
@@ -37,12 +38,12 @@ class DefaultSWRLMultiValueVariableBuiltInArgument extends DefaultSWRLVariableBu
     this.arguments = arguments;
   }
 
-  @NonNull @Override public SWRLBuiltInArgumentType<?> getSWRLBuiltInArgumentType()
+  @Override public @NonNull SWRLBuiltInArgumentType<?> getSWRLBuiltInArgumentType()
   {
     return SWRLBuiltInArgumentType.MULTI_VALUE_VARIABLE;
   }
 
-  @NonNull @Override public SWRLMultiValueVariableBuiltInArgument asMultiValueVariable()
+  @Override public @NonNull SWRLMultiValueVariableBuiltInArgument asMultiValueVariable()
   {
     return this;
   }
@@ -57,7 +58,7 @@ class DefaultSWRLMultiValueVariableBuiltInArgument extends DefaultSWRLVariableBu
     this.arguments = arguments;
   }
 
-  @NonNull @Override public List<@NonNull SWRLBuiltInArgument> getArguments()
+  @Override public @NonNull List<@NonNull SWRLBuiltInArgument> getArguments()
   {
     return this.arguments;
   }
@@ -77,7 +78,7 @@ class DefaultSWRLMultiValueVariableBuiltInArgument extends DefaultSWRLVariableBu
     return this.arguments.size() == 0;
   }
 
-  @NonNull @Override public <@NonNull T> T accept(@NonNull SWRLBuiltInArgumentVisitorEx<@NonNull T> visitor)
+  @Override public @NonNull <@NonNull T> T accept(@NonNull SWRLBuiltInArgumentVisitorEx<@NonNull T> visitor)
   {
     return visitor.visit(this);
   }
@@ -87,7 +88,7 @@ class DefaultSWRLMultiValueVariableBuiltInArgument extends DefaultSWRLVariableBu
     visitor.visit(this);
   }
 
-  @Override public boolean equals(Object o)
+  @Override public boolean equals(@Nullable Object o)
   {
     if (this == o)
       return true;

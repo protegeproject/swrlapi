@@ -109,13 +109,13 @@ public interface Literal
 
   @NonNull BigInteger getPositiveInteger() throws LiteralException;
 
-  @NonNull long getUnsignedLong() throws LiteralException;
+  long getUnsignedLong() throws LiteralException;
 
-  @NonNull long getUnsignedInt() throws LiteralException;
+  long getUnsignedInt() throws LiteralException;
 
-  @NonNull int getUnsignedShort() throws LiteralException;
+  int getUnsignedShort() throws LiteralException;
 
-  @NonNull short getUnsignedByte() throws LiteralException;
+  short getUnsignedByte() throws LiteralException;
 
   @NonNull String getRDFPlainLiteral() throws LiteralException;
 
@@ -129,7 +129,7 @@ public interface Literal
 
   boolean isQuotableType();
 
-   @NonNull @SideEffectFree @Override String toString();
+   @SideEffectFree @Override @NonNull String toString();
 
   @NonNull String toQuotedString();
 

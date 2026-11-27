@@ -23,39 +23,39 @@ import java.util.Optional;
  */
 public abstract class TargetRuleEngineExtractorBase implements TargetRuleEngineExtractor
 {
-  @NonNull private final SWRLRuleEngineBridge bridge;
+  private final @NonNull SWRLRuleEngineBridge bridge;
 
   protected TargetRuleEngineExtractorBase(@NonNull SWRLRuleEngineBridge bridge)
   {
     this.bridge = bridge;
   }
 
-  @NonNull protected SWRLBuiltInArgumentFactory getSWRLBuiltInArgumentFactory()
+  protected @NonNull SWRLBuiltInArgumentFactory getSWRLBuiltInArgumentFactory()
   {
     return getBridge().getSWRLBuiltInArgumentFactory();
   }
 
-  @NonNull protected SWRLAPIOWLDataFactory getSWRLAPIOWLDataFactory()
+  protected @NonNull SWRLAPIOWLDataFactory getSWRLAPIOWLDataFactory()
   {
     return getBridge().getSWRLAPIOWLDataFactory();
   }
 
-  @NonNull protected OWLDataFactory getOWLDataFactory()
+  protected @NonNull OWLDataFactory getOWLDataFactory()
   {
     return getBridge().getSWRLAPIOWLDataFactory();
   }
 
-  @NonNull protected OWLDatatypeFactory getOWLDatatypeFactory()
+  protected @NonNull OWLDatatypeFactory getOWLDatatypeFactory()
   {
     return getBridge().getOWLDatatypeFactory();
   }
 
-  @NonNull protected OWLLiteralFactory getOWLLiteralFactory()
+  protected @NonNull OWLLiteralFactory getOWLLiteralFactory()
   {
     return getBridge().getOWLLiteralFactory();
   }
 
-  @NonNull protected IRI prefixedName2IRI(String prefixedName)
+  protected @NonNull IRI prefixedName2IRI(String prefixedName)
   {
     Optional<@NonNull IRI> iri = getBridge().getIRIResolver().prefixedName2IRI(prefixedName);
 
@@ -65,7 +65,7 @@ public abstract class TargetRuleEngineExtractorBase implements TargetRuleEngineE
       throw new IllegalArgumentException("could not loadExternalSWRLBuiltInLibraries IRI for prefixed name " + prefixedName);
   }
 
-  @NonNull private SWRLRuleEngineBridge getBridge()
+  private @NonNull SWRLRuleEngineBridge getBridge()
   {
     return this.bridge;
   }

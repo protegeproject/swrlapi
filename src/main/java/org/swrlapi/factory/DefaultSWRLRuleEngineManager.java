@@ -11,7 +11,7 @@ import java.util.Set;
 
 class DefaultSWRLRuleEngineManager implements SWRLRuleEngineManager
 {
-  @NonNull private final Map<@NonNull String, @NonNull TargetSWRLRuleEngineCreator> registeredSWRLRuleEngines;
+  private final @NonNull Map<@NonNull String, @NonNull TargetSWRLRuleEngineCreator> registeredSWRLRuleEngines;
 
   public DefaultSWRLRuleEngineManager()
   {
@@ -55,7 +55,9 @@ class DefaultSWRLRuleEngineManager implements SWRLRuleEngineManager
       return Optional.<@NonNull TargetSWRLRuleEngineCreator>empty();
   }
 
-  @NonNull @Override public Set<@NonNull String> getRegisteredRuleEngineNames()
+  // Map.keySet is the existing live view and cannot accept new keys through add.
+  @SuppressWarnings("keyfor:return")
+  @Override public @NonNull Set<@NonNull String> getRegisteredRuleEngineNames()
   {
     return this.registeredSWRLRuleEngines.keySet();
   }

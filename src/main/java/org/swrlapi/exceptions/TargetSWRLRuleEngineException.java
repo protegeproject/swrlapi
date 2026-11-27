@@ -1,5 +1,6 @@
 package org.swrlapi.exceptions;
 
+import org.checkerframework.checker.nullness.qual.Nullable;
 import org.checkerframework.checker.nullness.qual.NonNull;
 
 public class TargetSWRLRuleEngineException extends SWRLAPIException
@@ -16,7 +17,7 @@ public class TargetSWRLRuleEngineException extends SWRLAPIException
     super(message);
   }
 
-  public TargetSWRLRuleEngineException(@NonNull String message, @NonNull Throwable cause)
+  public TargetSWRLRuleEngineException(@NonNull String message, @Nullable Throwable cause)
   {
     super(message, cause);
   }

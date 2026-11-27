@@ -9,7 +9,7 @@ import org.semanticweb.owlapi.vocab.XSDVocabulary;
 
 public class XSDDuration extends XSDType<XSDDuration>
 {
-  @NonNull private final Duration duration;
+  private final @NonNull Duration duration;
 
   public XSDDuration(@NonNull String content)
   {

@@ -41,11 +41,11 @@ class DefaultSQWRLResultManager implements SQWRLResultManager, Serializable
 {
   private static final long serialVersionUID = 1L;
 
-  @NonNull private final SQWRLResultValueFactory sqwrlResultValueFactory;
+  private final @NonNull SQWRLResultValueFactory sqwrlResultValueFactory;
 
-  @NonNull private final List<@NonNull String> allColumnNames, columnDisplayNames;
-  @NonNull private final List<@NonNull Integer> selectedColumnIndexes, orderByColumnIndexes;
-  @NonNull private final Map<@NonNull Integer, @NonNull String> aggregateColumnIndexes; // Map of (index, function) pairs
+  private final @NonNull List<@NonNull String> allColumnNames, columnDisplayNames;
+  private final @NonNull List<@NonNull Integer> selectedColumnIndexes, orderByColumnIndexes;
+  private final @NonNull Map<@NonNull Integer, @NonNull String> aggregateColumnIndexes; // Map of (index, function) pairs
   private int numberOfColumns, currentRowDataColumnIndex;
   private boolean isConfigured, isPrepared, isRowOpen, isOrdered, isAscending, isDistinct, hasAggregates;
   private int limit = -1, nth = -1, firstN = -1, lastN = -1, sliceSize = -1;
@@ -54,9 +54,9 @@ class DefaultSQWRLResultManager implements SQWRLResultManager, Serializable
   private boolean nthLastSliceSelection = false, notNthLastSliceSelection = false;
 
   // The following variables will not be externally meaningful until prepared() is called.
-  @NonNull private List<@NonNull List<@NonNull SQWRLResultValue>> rows; // List of List of SQWRLResultValue objects.
-  @NonNull private List<@NonNull SQWRLResultValue> rowData; // List of SQWRLResultValue objects used when assembling a row.
-  @NonNull private Map<@NonNull String, @NonNull List<@NonNull SQWRLResultValue>> columnValuesMap; // Column name -> List<@NonNull SQWRLResultValue>
+  private @NonNull List<@NonNull List<@NonNull SQWRLResultValue>> rows; // List of List of SQWRLResultValue objects.
+  private @NonNull List<@NonNull SQWRLResultValue> rowData; // List of SQWRLResultValue objects used when assembling a row.
+  private @NonNull Map<@NonNull String, @NonNull List<@NonNull SQWRLResultValue>> columnValuesMap; // Column name -> List<@NonNull SQWRLResultValue>
   private int currentRowIndex;
 
   public DefaultSQWRLResultManager(@NonNull IRIResolver iriResolver)
@@ -205,7 +205,7 @@ class DefaultSQWRLResultManager implements SQWRLResultManager, Serializable
     return this.numberOfColumns;
   }
 
-  @NonNull @Override public List<@NonNull String> getColumnNames() throws SQWRLException
+  @Override public @NonNull List<@NonNull String> getColumnNames() throws SQWRLException
   {
     List<@NonNull String> result = new ArrayList<>();
 
@@ -220,7 +220,7 @@ class DefaultSQWRLResultManager implements SQWRLResultManager, Serializable
     return Collections.unmodifiableList(result);
   }
 
-  @NonNull @Override public String getColumnName(int columnIndex) throws SQWRLException
+  @Override public @NonNull String getColumnName(int columnIndex) throws SQWRLException
   {
     throwExceptionIfNotConfigured();
     checkColumnIndex(columnIndex);
@@ -264,10 +264,9 @@ class DefaultSQWRLResultManager implements SQWRLResultManager, Serializable
     if (this.currentRowDataColumnIndex == getNumberOfColumns())
       throw new SQWRLResultStateException("attempt to add data beyond the end of a row");
 
-    if (this.aggregateColumnIndexes.containsKey(this.currentRowDataColumnIndex) && (!this.aggregateColumnIndexes
-      .get(this.currentRowDataColumnIndex).equals(SQWRLResultNames.CountAggregateFunction))
-      && (!this.aggregateColumnIndexes.get(this.currentRowDataColumnIndex)
-      .equals(SQWRLResultNames.CountDistinctAggregateFunction)) && (!isNumericValue(value)))
+    String aggregateFunction = this.aggregateColumnIndexes.get(this.currentRowDataColumnIndex);
+    if (aggregateFunction != null && !aggregateFunction.equals(SQWRLResultNames.CountAggregateFunction)
+      && !aggregateFunction.equals(SQWRLResultNames.CountDistinctAggregateFunction) && !isNumericValue(value))
       throw new SQWRLException(
         "attempt to add non numeric value " + value + " to min, max, sum, or avg aggregate column "
           + this.allColumnNames.get(this.currentRowDataColumnIndex));
@@ -352,7 +351,7 @@ class DefaultSQWRLResultManager implements SQWRLResultManager, Serializable
     return this.currentRowIndex != -1 && this.currentRowIndex < getNumberOfRows();
   }
 
-  @NonNull @Override public List<@NonNull SQWRLResultValue> getRow() throws SQWRLException
+  @Override public @NonNull List<@NonNull SQWRLResultValue> getRow() throws SQWRLException
   {
     throwExceptionIfNotConfigured();
     throwExceptionIfNotPrepared();
@@ -398,7 +397,7 @@ class DefaultSQWRLResultManager implements SQWRLResultManager, Serializable
     return this.rows.get(rowIndex).get(columnIndex);
   }
 
-  @NonNull @Override public SQWRLNamedIndividualResultValue getNamedIndividual(@NonNull String columnName)
+  @Override public @NonNull SQWRLNamedIndividualResultValue getNamedIndividual(@NonNull String columnName)
     throws SQWRLException
   {
     if (!hasNamedIndividualValue(columnName))
@@ -406,31 +405,31 @@ class DefaultSQWRLResultManager implements SQWRLResultManager, Serializable
     return (SQWRLNamedIndividualResultValue)getValue(columnName);
   }
 
-  @NonNull @Override public SQWRLNamedIndividualResultValue getNamedIndividual(int columnIndex) throws SQWRLException
+  @Override public @NonNull SQWRLNamedIndividualResultValue getNamedIndividual(int columnIndex) throws SQWRLException
   {
     return getNamedIndividual(getColumnName(columnIndex));
   }
 
-  @NonNull @Override public SQWRLLiteralResultValue getLiteral(@NonNull String columnName) throws SQWRLException
+  @Override public @NonNull SQWRLLiteralResultValue getLiteral(@NonNull String columnName) throws SQWRLException
   {
     if (!hasLiteralValue(columnName))
       throw new SQWRLInvalidColumnTypeException("expecting literal type for column " + columnName);
     return (SQWRLLiteralResultValue)getValue(columnName);
   }
 
-  @NonNull @Override public SQWRLClassResultValue getClass(@NonNull String columnName) throws SQWRLException
+  @Override public @NonNull SQWRLClassResultValue getClass(@NonNull String columnName) throws SQWRLException
   {
     if (!hasClassValue(columnName))
       throw new SQWRLInvalidColumnTypeException("expecting class type for column " + columnName);
     return (SQWRLClassResultValue)getValue(columnName);
   }
 
-  @NonNull @Override public SQWRLClassResultValue getClass(int columnIndex) throws SQWRLException
+  @Override public @NonNull SQWRLClassResultValue getClass(int columnIndex) throws SQWRLException
   {
     return getClass(getColumnName(columnIndex));
   }
 
-  @NonNull @Override public SQWRLClassExpressionResultValue getClassExpression(@NonNull String columnName)
+  @Override public @NonNull SQWRLClassExpressionResultValue getClassExpression(@NonNull String columnName)
     throws SQWRLException
   {
     if (!hasClassExpressionValue(columnName))
@@ -438,17 +437,17 @@ class DefaultSQWRLResultManager implements SQWRLResultManager, Serializable
     return (SQWRLClassExpressionResultValue)getValue(columnName);
   }
 
-  @NonNull @Override public SQWRLClassExpressionResultValue getClassExpression(int columnIndex) throws SQWRLException
+  @Override public @NonNull SQWRLClassExpressionResultValue getClassExpression(int columnIndex) throws SQWRLException
   {
     return getClassExpression(getColumnName(columnIndex));
   }
 
-  @NonNull @Override public SQWRLObjectPropertyResultValue getObjectProperty(int columnIndex) throws SQWRLException
+  @Override public @NonNull SQWRLObjectPropertyResultValue getObjectProperty(int columnIndex) throws SQWRLException
   {
     return getObjectProperty(getColumnName(columnIndex));
   }
 
-  @NonNull @Override public SQWRLObjectPropertyResultValue getObjectProperty(@NonNull String columnName)
+  @Override public @NonNull SQWRLObjectPropertyResultValue getObjectProperty(@NonNull String columnName)
     throws SQWRLException
   {
     if (!hasObjectPropertyValue(columnName))
@@ -456,12 +455,12 @@ class DefaultSQWRLResultManager implements SQWRLResultManager, Serializable
     return (SQWRLObjectPropertyResultValue)getValue(columnName);
   }
 
-  @NonNull @Override public SQWRLDataPropertyResultValue getDataProperty(int columnIndex) throws SQWRLException
+  @Override public @NonNull SQWRLDataPropertyResultValue getDataProperty(int columnIndex) throws SQWRLException
   {
     return getDataProperty(getColumnName(columnIndex));
   }
 
-  @NonNull @Override public SQWRLDataPropertyResultValue getDataProperty(@NonNull String columnName)
+  @Override public @NonNull SQWRLDataPropertyResultValue getDataProperty(@NonNull String columnName)
     throws SQWRLException
   {
     if (!hasDataPropertyValue(columnName))
@@ -469,13 +468,13 @@ class DefaultSQWRLResultManager implements SQWRLResultManager, Serializable
     return (SQWRLDataPropertyResultValue)getValue(columnName);
   }
 
-  @NonNull @Override public SQWRLAnnotationPropertyResultValue getAnnotationProperty(int columnIndex)
+  @Override public @NonNull SQWRLAnnotationPropertyResultValue getAnnotationProperty(int columnIndex)
     throws SQWRLException
   {
     return getAnnotationProperty(getColumnName(columnIndex));
   }
 
-  @NonNull @Override public SQWRLAnnotationPropertyResultValue getAnnotationProperty(@NonNull String columnName)
+  @Override public @NonNull SQWRLAnnotationPropertyResultValue getAnnotationProperty(@NonNull String columnName)
     throws SQWRLException
   {
     if (!hasAnnotationPropertyValue(columnName))
@@ -483,19 +482,19 @@ class DefaultSQWRLResultManager implements SQWRLResultManager, Serializable
     return (SQWRLAnnotationPropertyResultValue)getValue(columnName);
   }
 
-  @NonNull @Override public SQWRLDataRangeResultValue getDataRange(int columnIndex) throws SQWRLException
+  @Override public @NonNull SQWRLDataRangeResultValue getDataRange(int columnIndex) throws SQWRLException
   {
     return getDataRange(getColumnName(columnIndex));
   }
 
-  @NonNull @Override public SQWRLDataRangeResultValue getDataRange(@NonNull String columnName) throws SQWRLException
+  @Override public @NonNull SQWRLDataRangeResultValue getDataRange(@NonNull String columnName) throws SQWRLException
   {
     if (!hasDataRangeValue(columnName))
       throw new SQWRLInvalidColumnTypeException("expecting OWL data range in column " + columnName);
     return (SQWRLDataRangeResultValue)getValue(columnName);
   }
 
-  @NonNull @Override public SQWRLLiteralResultValue getLiteral(int columnIndex) throws SQWRLException
+  @Override public @NonNull SQWRLLiteralResultValue getLiteral(int columnIndex) throws SQWRLException
   {
     return getLiteral(getColumnName(columnIndex));
   }
@@ -507,7 +506,8 @@ class DefaultSQWRLResultManager implements SQWRLResultManager, Serializable
 
     checkColumnName(columnName);
 
-    return this.columnValuesMap.get(columnName);
+    return Optional.ofNullable(this.columnValuesMap.get(getColumnName(getColumnIndex(columnName))))
+      .orElseThrow(() -> new IllegalStateException("missing internal map entry"));
   }
 
   @Override public List<@NonNull SQWRLResultValue> getColumn(int columnIndex) throws SQWRLException
@@ -680,7 +680,7 @@ class DefaultSQWRLResultManager implements SQWRLResultManager, Serializable
   }
 
   // nth, firstN, etc. are 1-indexed
-  @NonNull private List<@NonNull List<@NonNull SQWRLResultValue>> processSelectionOperators(
+  private @NonNull List<@NonNull List<@NonNull SQWRLResultValue>> processSelectionOperators(
     @NonNull List<@NonNull List<@NonNull SQWRLResultValue>> sourceRows)
   {
     List<@NonNull List<@NonNull SQWRLResultValue>> processedRows = new ArrayList<>();
@@ -884,7 +884,7 @@ class DefaultSQWRLResultManager implements SQWRLResultManager, Serializable
     }
   }
 
-  @NonNull @SideEffectFree @Override public String toString()
+  @SideEffectFree @Override public @NonNull String toString()
   {
     String result =
       "[numberOfColumns: " + this.numberOfColumns + ", isConfigured: " + this.isConfigured + ", isPrepared: "
@@ -973,7 +973,7 @@ class DefaultSQWRLResultManager implements SQWRLResultManager, Serializable
       throw new SQWRLInvalidRowIndexException("row index " + rowIndex + " out of bounds");
   }
 
-  private boolean containsOneOf(@NonNull List<@NonNull Integer> collection1, @NonNull Set<@NonNull Integer> collection2)
+  private boolean containsOneOf(@NonNull List<@NonNull Integer> collection1, @NonNull Set<? extends @NonNull Integer> collection2)
   {
     for (Integer i : collection2)
       if (collection1.contains(i))
@@ -988,7 +988,7 @@ class DefaultSQWRLResultManager implements SQWRLResultManager, Serializable
   }
 
   // TODO Fix - very inefficient
-  @NonNull private List<@NonNull List<@NonNull SQWRLResultValue>> distinct(
+  private @NonNull List<@NonNull List<@NonNull SQWRLResultValue>> distinct(
     @NonNull List<@NonNull List<@NonNull SQWRLResultValue>> sourceRows) throws SQWRLException
   {
     List<@NonNull List<@NonNull SQWRLResultValue>> localRows = new ArrayList<>(sourceRows);
@@ -1008,7 +1008,7 @@ class DefaultSQWRLResultManager implements SQWRLResultManager, Serializable
     return processedRows;
   }
 
-  @NonNull private List<@NonNull List<@NonNull SQWRLResultValue>> aggregate(
+  private @NonNull List<@NonNull List<@NonNull SQWRLResultValue>> aggregate(
     @NonNull List<@NonNull List<@NonNull SQWRLResultValue>> sourceRows) throws SQWRLException
   {
     List<@NonNull List<@NonNull SQWRLResultValue>> result = new ArrayList<>();
@@ -1026,10 +1026,12 @@ class DefaultSQWRLResultManager implements SQWRLResultManager, Serializable
         rowComparator); // Find row with same values for non aggregated columns
 
       if (foundRowIndex.isPresent()) { // Row with same values for non aggregated columns not yet present in result.
-        aggregateRowMap = aggregatesMap.get(foundRowIndex.get()); // Find the aggregate map
+        aggregateRowMap = Optional.ofNullable(aggregatesMap.get(foundRowIndex.get()))
+          .orElseThrow(() -> new IllegalStateException("missing internal map entry")); // Find the aggregate map
         for (Integer aggregateColumnIndex : this.aggregateColumnIndexes.keySet()) {
           value = row.get(aggregateColumnIndex); // Find value
-          values = aggregateRowMap.get(aggregateColumnIndex); // Find row map
+          values = Optional.ofNullable(aggregateRowMap.get(aggregateColumnIndex))
+            .orElseThrow(() -> new IllegalStateException("missing internal map entry")); // Find row map
           values.add(value); // Add value
         }
       } else { // We found a row that has the same values for the non aggregated columns.
@@ -1048,11 +1050,13 @@ class DefaultSQWRLResultManager implements SQWRLResultManager, Serializable
 
     int rowIndex = 0;
     for (List<@NonNull SQWRLResultValue> row : result) {
-      aggregateRowMap = aggregatesMap.get(rowIndex);
+      aggregateRowMap = Optional.ofNullable(aggregatesMap.get(rowIndex))
+        .orElseThrow(() -> new IllegalStateException("missing internal map entry"));
 
       for (Integer aggregateColumnIndex : this.aggregateColumnIndexes.keySet()) {
         String aggregateFunctionName = this.aggregateColumnIndexes.get(aggregateColumnIndex);
-        List<@NonNull SQWRLResultValue> columnValues = aggregateRowMap.get(aggregateColumnIndex);
+        List<@NonNull SQWRLResultValue> columnValues = Optional.ofNullable(aggregateRowMap.get(aggregateColumnIndex))
+          .orElseThrow(() -> new IllegalStateException("missing internal map entry"));
 
         // We have checked in addCell that only numeric data are added for sum, max, min, and avg
         if (aggregateFunctionName.equalsIgnoreCase(SQWRLResultNames.MinAggregateFunction)) {
@@ -1089,7 +1093,7 @@ class DefaultSQWRLResultManager implements SQWRLResultManager, Serializable
     return result;
   }
 
-  @NonNull private List<@NonNull List<@NonNull SQWRLResultValue>> orderBy(
+  private @NonNull List<@NonNull List<@NonNull SQWRLResultValue>> orderBy(
     @NonNull List<@NonNull List<@NonNull SQWRLResultValue>> sourceRows, boolean ascending) throws SQWRLException
   {
     List<@NonNull List<@NonNull SQWRLResultValue>> result = new ArrayList<>(sourceRows);
@@ -1105,7 +1109,7 @@ class DefaultSQWRLResultManager implements SQWRLResultManager, Serializable
     return result;
   }
 
-  @NonNull private SQWRLLiteralResultValue min(@NonNull List<@NonNull SQWRLLiteralResultValue> columnValues,
+  private @NonNull SQWRLLiteralResultValue min(@NonNull List<@NonNull SQWRLLiteralResultValue> columnValues,
     int columnIndex) throws SQWRLException
   {
     if (columnValues.isEmpty())
@@ -1132,7 +1136,7 @@ class DefaultSQWRLResultManager implements SQWRLResultManager, Serializable
     return result;
   }
 
-  @NonNull private SQWRLLiteralResultValue max(@NonNull List<@NonNull SQWRLLiteralResultValue> columnValues,
+  private @NonNull SQWRLLiteralResultValue max(@NonNull List<@NonNull SQWRLLiteralResultValue> columnValues,
     int columnIndex) throws SQWRLException
   {
     if (columnValues.isEmpty())
@@ -1158,7 +1162,7 @@ class DefaultSQWRLResultManager implements SQWRLResultManager, Serializable
     return result;
   }
 
-  @NonNull private SQWRLLiteralResultValue sum(@NonNull List<@NonNull SQWRLLiteralResultValue> columnValues,
+  private @NonNull SQWRLLiteralResultValue sum(@NonNull List<@NonNull SQWRLLiteralResultValue> columnValues,
     int columnIndex) throws SQWRLException
   {
     double sum = 0;
@@ -1182,7 +1186,7 @@ class DefaultSQWRLResultManager implements SQWRLResultManager, Serializable
     return getSQWRLResultValueFactory().createLeastNarrowNumericLiteralValue(sum, columnValues);
   }
 
-  @NonNull private SQWRLLiteralResultValue avg(@NonNull List<@NonNull SQWRLLiteralResultValue> columnValues,
+  private @NonNull SQWRLLiteralResultValue avg(@NonNull List<@NonNull SQWRLLiteralResultValue> columnValues,
     int columnIndex) throws SQWRLException
   {
     double sum = 0;
@@ -1211,7 +1215,7 @@ class DefaultSQWRLResultManager implements SQWRLResultManager, Serializable
     return getSQWRLResultValueFactory().createLeastNarrowNumericLiteralValue(avgValue, columnValues);
   }
 
-  @NonNull private SQWRLLiteralResultValue median(@NonNull List<@NonNull SQWRLLiteralResultValue> columnValues,
+  private @NonNull SQWRLLiteralResultValue median(@NonNull List<@NonNull SQWRLLiteralResultValue> columnValues,
     int columnIndex) throws SQWRLException
   {
     double[] valueArray = new double[columnValues.size()];
@@ -1240,12 +1244,12 @@ class DefaultSQWRLResultManager implements SQWRLResultManager, Serializable
     return getSQWRLResultValueFactory().createLeastNarrowNumericLiteralValue(medianValue, columnValues);
   }
 
-  @NonNull private SQWRLLiteralResultValue count(@NonNull List<@NonNull SQWRLResultValue> columnValues)
+  private @NonNull SQWRLLiteralResultValue count(@NonNull List<@NonNull SQWRLResultValue> columnValues)
   {
     return getSQWRLResultValueFactory().getLiteralValue(columnValues.size());
   }
 
-  @NonNull private SQWRLLiteralResultValue countDistinct(@NonNull List<@NonNull SQWRLResultValue> columnValues)
+  private @NonNull SQWRLLiteralResultValue countDistinct(@NonNull List<@NonNull SQWRLResultValue> columnValues)
   {
     Set<@NonNull SQWRLResultValue> distinctValues = new HashSet<>(columnValues);
 
@@ -1253,7 +1257,7 @@ class DefaultSQWRLResultManager implements SQWRLResultManager, Serializable
   }
 
   // TODO: linear search is not very efficient.
-  @NonNull private Optional<@NonNull Integer> findRowIndex(
+  private @NonNull Optional<@NonNull Integer> findRowIndex(
     @NonNull List<@NonNull List<@NonNull SQWRLResultValue>> result, @NonNull List<@NonNull SQWRLResultValue> rowToFind,
     @NonNull Comparator<List<@NonNull SQWRLResultValue>> rowComparator) throws SQWRLException
   {
@@ -1273,8 +1277,8 @@ class DefaultSQWRLResultManager implements SQWRLResultManager, Serializable
 
   private static class SQWRLResultRowComparator implements Comparator<List<@NonNull SQWRLResultValue>>
   {
-    @NonNull private final List<@NonNull Integer> orderByColumnIndexes;
-    @NonNull private final boolean ascending;
+    private final @NonNull List<@NonNull Integer> orderByColumnIndexes;
+    private final boolean ascending;
 
     public SQWRLResultRowComparator(@NonNull List<@NonNull String> allColumnNames,
       @NonNull List<@NonNull Integer> orderByColumnIndexes, boolean ascending)
@@ -1326,7 +1330,7 @@ class DefaultSQWRLResultManager implements SQWRLResultManager, Serializable
     }
   }
 
-  @NonNull private List<@NonNull SQWRLLiteralResultValue> convert2LiteralResultValues(
+  private @NonNull List<@NonNull SQWRLLiteralResultValue> convert2LiteralResultValues(
     @NonNull List<@NonNull SQWRLResultValue> columnValues, int columnIndex) throws SQWRLException
   {
     List<@NonNull SQWRLLiteralResultValue> literalValues = new ArrayList<>();

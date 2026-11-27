@@ -18,22 +18,22 @@ class DefaultSWRLNamedIndividualBuiltInArgument extends DefaultSWRLNamedBuiltInA
     super(individual);
   }
 
-  @NonNull @Override public SWRLBuiltInArgumentType<?> getSWRLBuiltInArgumentType()
+  @Override public @NonNull SWRLBuiltInArgumentType<?> getSWRLBuiltInArgumentType()
   {
     return SWRLBuiltInArgumentType.NAMED_INDIVIDUAL;
   }
 
-  @NonNull @Override public OWLNamedIndividual getOWLNamedIndividual()
+  @Override public @NonNull OWLNamedIndividual getOWLNamedIndividual()
   {
     return getOWLEntity().asOWLNamedIndividual();
   }
 
-  @NonNull @Override public <@NonNull T> T accept(@NonNull SWRLBuiltInArgumentVisitorEx<@NonNull T> visitor)
+  @Override public @NonNull <@NonNull T> T accept(@NonNull SWRLBuiltInArgumentVisitorEx<@NonNull T> visitor)
   {
     return visitor.visit(this);
   }
 
-  @NonNull @Override public SWRLNamedIndividualBuiltInArgument asSWRLNamedIndividualBuiltInArgument()
+  @Override public @NonNull SWRLNamedIndividualBuiltInArgument asSWRLNamedIndividualBuiltInArgument()
     throws SWRLBuiltInException
   {
     return this;

@@ -1,5 +1,6 @@
 package org.swrlapi.factory;
 
+import org.checkerframework.checker.nullness.qual.Nullable;
 import org.checkerframework.checker.nullness.qual.NonNull;
 import org.semanticweb.owlapi.model.OWLClassExpression;
 import org.semanticweb.owlapi.model.OWLObject;
@@ -18,29 +19,29 @@ class DefaultSWRLClassExpressionBuiltInArgument extends DefaultSWRLBuiltInArgume
 {
   private static final long serialVersionUID = 1L;
 
-  @NonNull private final OWLClassExpression classExpression;
+  private final @NonNull OWLClassExpression classExpression;
 
   public DefaultSWRLClassExpressionBuiltInArgument(@NonNull OWLClassExpression classExpression)
   {
     this.classExpression = classExpression;
   }
 
-  @NonNull @Override public SWRLBuiltInArgumentType<?> getSWRLBuiltInArgumentType()
+  @Override public @NonNull SWRLBuiltInArgumentType<?> getSWRLBuiltInArgumentType()
   {
     return SWRLBuiltInArgumentType.CLASS_EXPRESSION;
   }
 
-  @NonNull @Override public OWLClassExpression getOWLClassExpression()
+  @Override public @NonNull OWLClassExpression getOWLClassExpression()
   {
     return this.classExpression;
   }
 
-  @NonNull @Override public <@NonNull T> T accept(@NonNull SWRLBuiltInArgumentVisitorEx<@NonNull T> visitor)
+  @Override public @NonNull <@NonNull T> T accept(@NonNull SWRLBuiltInArgumentVisitorEx<@NonNull T> visitor)
   {
     return visitor.visit(this);
   }
 
-  @NonNull @Override public SWRLClassExpressionBuiltInArgument asSWRLClassExpressionBuiltInArgument()
+  @Override public @NonNull SWRLClassExpressionBuiltInArgument asSWRLClassExpressionBuiltInArgument()
     throws SWRLBuiltInException
   {
     return this;
@@ -76,7 +77,7 @@ class DefaultSWRLClassExpressionBuiltInArgument extends DefaultSWRLBuiltInArgume
     return this.classExpression.compareTo(((DefaultSWRLClassExpressionBuiltInArgument)other).classExpression);
   }
 
-  @Override public boolean equals(Object other)
+  @Override public boolean equals(@Nullable Object other)
   {
     return this == other || other != null && getClass() == other.getClass()
       && this.classExpression.equals(((DefaultSWRLClassExpressionBuiltInArgument)other).classExpression);

@@ -41,13 +41,13 @@ public class SQWRLResultView extends JPanel implements SWRLAPIView
 
   private static final long serialVersionUID = 1L;
 
-  @NonNull private final SQWRLQueryEngineModel queryEngineModel;
-  @NonNull private final SQWRLQueryControlView sqwrlQueryControlView;
-  @NonNull private final SQWRLQueryResultTableModel sqwrlQueryResultTableModel;
-  @NonNull private final String queryName;
-  @NonNull private SQWRLResult sqwrlResult;
+  private final @NonNull SQWRLQueryEngineModel queryEngineModel;
+  private final @NonNull SQWRLQueryControlView sqwrlQueryControlView;
+  private final @NonNull SQWRLQueryResultTableModel sqwrlQueryResultTableModel;
+  private final @NonNull String queryName;
+  private @NonNull SQWRLResult sqwrlResult;
 
-  @Nullable private static File currentDirectory = null;
+  private static @Nullable File currentDirectory = null;
 
   public SQWRLResultView(@NonNull SQWRLQueryEngineModel queryEngineModel, @NonNull String queryName,
     @NonNull SQWRLResult sqwrlResult, @NonNull SQWRLQueryControlView sqwrlQueryControlView)
@@ -99,7 +99,7 @@ public class SQWRLResultView extends JPanel implements SWRLAPIView
     validate();
   }
 
-  @NonNull private SQWRLQueryEngine getSQWRLQueryEngine()
+  private @NonNull SQWRLQueryEngine getSQWRLQueryEngine()
   {
     return this.queryEngineModel.getSQWRLQueryEngine();
   }
@@ -146,8 +146,8 @@ public class SQWRLResultView extends JPanel implements SWRLAPIView
 
   private class SaveSQWRLResultActionListener implements ActionListener
   {
-    @NonNull private final Component component;
-    @NonNull private final JFileChooser chooser;
+    private final @NonNull Component component;
+    private final @NonNull JFileChooser chooser;
 
     public SaveSQWRLResultActionListener(Component component)
     {
@@ -168,6 +168,8 @@ public class SQWRLResultView extends JPanel implements SWRLAPIView
 
         if (returnValue == JFileChooser.APPROVE_OPTION) {
           File selectedFile = this.chooser.getSelectedFile();
+          if (selectedFile == null)
+            return;
           currentDirectory = this.chooser.getCurrentDirectory();
           OutputStream fileOutputStream = new FileOutputStream(selectedFile);
           OutputStreamWriter writer = new OutputStreamWriter(fileOutputStream, StandardCharsets.UTF_8);
@@ -210,7 +212,7 @@ public class SQWRLResultView extends JPanel implements SWRLAPIView
     }
   }
 
-  @NonNull private JButton createButton(@NonNull String text, @NonNull String toolTipText,
+  private @NonNull JButton createButton(@NonNull String text, @NonNull String toolTipText,
     @NonNull ActionListener listener)
   {
     JButton button = new JButton(text);
@@ -244,7 +246,7 @@ public class SQWRLResultView extends JPanel implements SWRLAPIView
       }
     }
 
-    @NonNull @Override public String getColumnName(int columnIndex)
+    @Override public @NonNull String getColumnName(int columnIndex)
     {
       try {
         return (SQWRLResultView.this.sqwrlResult == null) ?
@@ -255,7 +257,7 @@ public class SQWRLResultView extends JPanel implements SWRLAPIView
       }
     }
 
-    @NonNull @Override public Object getValueAt(int row, int column)
+    @Override public @NonNull Object getValueAt(int row, int column)
     {
       try {
         SQWRLResultValue sqwrlResultValue = (SQWRLResultView.this.sqwrlResult == null) ?

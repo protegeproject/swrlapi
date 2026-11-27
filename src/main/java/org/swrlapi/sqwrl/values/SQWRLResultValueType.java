@@ -8,18 +8,18 @@ import java.util.List;
 
 public final class SQWRLResultValueType<E extends SQWRLResultValue>
 {
-  @NonNull public static final SQWRLResultValueType<SQWRLClassResultValue> CLASS;
-  @NonNull public static final SQWRLResultValueType<SQWRLClassExpressionResultValue> CLASS_EXPRESSION;
-  @NonNull public static final SQWRLResultValueType<SQWRLIndividualResultValue> INDIVIDUAL;
-  @NonNull public static final SQWRLResultValueType<SQWRLNamedIndividualResultValue> NAMED_INDIVIDUAL;
-  @NonNull public static final SQWRLResultValueType<SQWRLObjectPropertyResultValue> OBJECT_PROPERTY;
-  @NonNull public static final SQWRLResultValueType<SQWRLObjectPropertyExpressionResultValue> OBJECT_PROPERTY_EXPRESSION;
-  @NonNull public static final SQWRLResultValueType<SQWRLDataPropertyResultValue> DATA_PROPERTY;
-  @NonNull public static final SQWRLResultValueType<SQWRLDataPropertyExpressionResultValue> DATA_PROPERTY_EXPRESSION;
-  @NonNull public static final SQWRLResultValueType<SQWRLAnnotationPropertyResultValue> ANNOTATION_PROPERTY;
-  @NonNull public static final SQWRLResultValueType<SQWRLDatatypeResultValue> DATATYPE;
-  @NonNull public static final SQWRLResultValueType<SQWRLDataRangeResultValue> DATA_RANGE;
-  @NonNull public static final SQWRLResultValueType<SQWRLLiteralResultValue> LITERAL;
+  public static final @NonNull SQWRLResultValueType<SQWRLClassResultValue> CLASS;
+  public static final @NonNull SQWRLResultValueType<SQWRLClassExpressionResultValue> CLASS_EXPRESSION;
+  public static final @NonNull SQWRLResultValueType<SQWRLIndividualResultValue> INDIVIDUAL;
+  public static final @NonNull SQWRLResultValueType<SQWRLNamedIndividualResultValue> NAMED_INDIVIDUAL;
+  public static final @NonNull SQWRLResultValueType<SQWRLObjectPropertyResultValue> OBJECT_PROPERTY;
+  public static final @NonNull SQWRLResultValueType<SQWRLObjectPropertyExpressionResultValue> OBJECT_PROPERTY_EXPRESSION;
+  public static final @NonNull SQWRLResultValueType<SQWRLDataPropertyResultValue> DATA_PROPERTY;
+  public static final @NonNull SQWRLResultValueType<SQWRLDataPropertyExpressionResultValue> DATA_PROPERTY_EXPRESSION;
+  public static final @NonNull SQWRLResultValueType<SQWRLAnnotationPropertyResultValue> ANNOTATION_PROPERTY;
+  public static final @NonNull SQWRLResultValueType<SQWRLDatatypeResultValue> DATATYPE;
+  public static final @NonNull SQWRLResultValueType<SQWRLDataRangeResultValue> DATA_RANGE;
+  public static final @NonNull SQWRLResultValueType<SQWRLLiteralResultValue> LITERAL;
 
   public static final @NonNull List<SQWRLResultValueType<?>> VALUES;
 

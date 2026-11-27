@@ -8,7 +8,7 @@ import java.util.Optional;
 
 public class OWL2RLInconsistencyDescription
 {
-  @NonNull private static final Map<@NonNull String, OWL2RLRuleArguments> argumentsDescriptionMap;
+  private static final @NonNull Map<@NonNull String, OWL2RLRuleArguments> argumentsDescriptionMap;
 
   static {
     argumentsDescriptionMap = new HashMap<>();
@@ -24,7 +24,7 @@ public class OWL2RLInconsistencyDescription
     return argumentsDescriptionMap.containsKey(owl2RLRuleName);
   }
 
-  @NonNull public static Optional<@NonNull OWL2RLRuleArguments> getRuleArguments(@NonNull String owl2RLRuleName)
+  public static @NonNull Optional<@NonNull OWL2RLRuleArguments> getRuleArguments(@NonNull String owl2RLRuleName)
   {
     if (argumentsDescriptionMap.containsKey(owl2RLRuleName))
       return Optional.of(argumentsDescriptionMap.get(owl2RLRuleName));

@@ -69,8 +69,8 @@ import static org.semanticweb.owlapi.util.OWLAPIStreamUtils.asList;
  */
 class DefaultSWRLRuleAndQueryRenderer implements SWRLRuleRenderer, SQWRLQueryRenderer
 {
-  @NonNull private final OWLOntology ontology;
-  @NonNull private final IRIResolver iriResolver;
+  private final @NonNull OWLOntology ontology;
+  private final @NonNull IRIResolver iriResolver;
 
   public DefaultSWRLRuleAndQueryRenderer(@NonNull OWLOntology ontology, @NonNull IRIResolver iriResolver)
   {
@@ -78,7 +78,7 @@ class DefaultSWRLRuleAndQueryRenderer implements SWRLRuleRenderer, SQWRLQueryRen
     this.iriResolver = iriResolver;
   }
 
-  @NonNull @Override public String renderSWRLRule(@NonNull SWRLRule rule)
+  @Override public @NonNull String renderSWRLRule(@NonNull SWRLRule rule)
   {
     StringBuilder sb = new StringBuilder();
 
@@ -91,7 +91,7 @@ class DefaultSWRLRuleAndQueryRenderer implements SWRLRuleRenderer, SQWRLQueryRen
     return sb.toString();
   }
 
-  @NonNull @Override public String renderSQWRLQuery(@NonNull SQWRLQuery query)
+  @Override public @NonNull String renderSQWRLQuery(@NonNull SQWRLQuery query)
   {
     StringBuilder sb = new StringBuilder();
 
@@ -104,7 +104,7 @@ class DefaultSWRLRuleAndQueryRenderer implements SWRLRuleRenderer, SQWRLQueryRen
     return sb.toString();
   }
 
-  @NonNull private StringBuilder renderBodyAtoms(@NonNull Iterator<@NonNull SWRLAtom> bodyAtomIterator)
+  private @NonNull StringBuilder renderBodyAtoms(@NonNull Iterator<@NonNull SWRLAtom> bodyAtomIterator)
   {
     StringBuilder sb = new StringBuilder();
     boolean collectionMakeEncountered = false;
@@ -137,7 +137,7 @@ class DefaultSWRLRuleAndQueryRenderer implements SWRLRuleRenderer, SQWRLQueryRen
     return sb;
   }
 
-  @NonNull private StringBuilder renderHeadAtoms(@NonNull Iterator<@NonNull SWRLAtom> headAtomIterator)
+  private @NonNull StringBuilder renderHeadAtoms(@NonNull Iterator<@NonNull SWRLAtom> headAtomIterator)
   {
     StringBuilder sb = new StringBuilder();
     boolean isFirst = true;
@@ -152,12 +152,12 @@ class DefaultSWRLRuleAndQueryRenderer implements SWRLRuleRenderer, SQWRLQueryRen
     return sb;
   }
 
-  @NonNull @Override public String visit(@NonNull SWRLRule swrlRule)
+  @Override public @NonNull String visit(@NonNull SWRLRule swrlRule)
   {
     return renderSWRLRule(swrlRule);
   }
 
-  @NonNull @Override public String visit(@NonNull SWRLClassAtom classAtom)
+  @Override public @NonNull String visit(@NonNull SWRLClassAtom classAtom)
   {
     OWLClassExpression classExpression = classAtom.getPredicate();
     SWRLIArgument iArgument = classAtom.getArgument();
@@ -170,7 +170,7 @@ class DefaultSWRLRuleAndQueryRenderer implements SWRLRuleRenderer, SQWRLQueryRen
     return sb.toString();
   }
 
-  @NonNull @Override public String visit(@NonNull SWRLDataRangeAtom dataRangeAtom)
+  @Override public @NonNull String visit(@NonNull SWRLDataRangeAtom dataRangeAtom)
   {
     OWLDataRange dataRange = dataRangeAtom.getPredicate();
     SWRLDArgument dArgument = dataRangeAtom.getArgument();
@@ -183,7 +183,7 @@ class DefaultSWRLRuleAndQueryRenderer implements SWRLRuleRenderer, SQWRLQueryRen
     return sb.toString();
   }
 
-  @NonNull @Override public String visit(@NonNull SWRLObjectPropertyAtom objectPropertyAtom)
+  @Override public @NonNull String visit(@NonNull SWRLObjectPropertyAtom objectPropertyAtom)
   {
     OWLObjectPropertyExpression objectPropertyExpression = objectPropertyAtom.getPredicate();
     SWRLIArgument iArgument1 = objectPropertyAtom.getFirstArgument();
@@ -197,7 +197,7 @@ class DefaultSWRLRuleAndQueryRenderer implements SWRLRuleRenderer, SQWRLQueryRen
     return sb.toString();
   }
 
-  @NonNull @Override public String visit(@NonNull SWRLDataPropertyAtom dataPropertyAtom)
+  @Override public @NonNull String visit(@NonNull SWRLDataPropertyAtom dataPropertyAtom)
   {
     OWLDataPropertyExpression dataPropertyExpression = dataPropertyAtom.getPredicate();
     SWRLIArgument iArgument1 = dataPropertyAtom.getFirstArgument();
@@ -211,7 +211,7 @@ class DefaultSWRLRuleAndQueryRenderer implements SWRLRuleRenderer, SQWRLQueryRen
     return sb.toString();
   }
 
-  @NonNull @Override public String visit(@NonNull SWRLBuiltInAtom builtInAtom)
+  @Override public @NonNull String visit(@NonNull SWRLBuiltInAtom builtInAtom)
   {
     IRI iri = builtInAtom.getPredicate();
     String builtInPrefixedName = getPrefixedName(iri);
@@ -231,7 +231,7 @@ class DefaultSWRLRuleAndQueryRenderer implements SWRLRuleRenderer, SQWRLQueryRen
     return sb.toString();
   }
 
-  @NonNull @Override public String visit(@NonNull SWRLAPIBuiltInAtom swrlapiBuiltInAtom)
+  @Override public @NonNull String visit(@NonNull SWRLAPIBuiltInAtom swrlapiBuiltInAtom)
   {
     String builtInPrefixedName = swrlapiBuiltInAtom.getBuiltInPrefixedName();
     StringBuilder sb = new StringBuilder(builtInPrefixedName + "(");
@@ -258,7 +258,7 @@ class DefaultSWRLRuleAndQueryRenderer implements SWRLRuleRenderer, SQWRLQueryRen
    * appropriate short form for the named entity.
    *
    */
-  @NonNull @Override public String visit(@NonNull SWRLVariable variable)
+  @Override public @NonNull String visit(@NonNull SWRLVariable variable)
   {
     IRI argumentIRI = variable.getIRI();
 
@@ -276,19 +276,19 @@ class DefaultSWRLRuleAndQueryRenderer implements SWRLRuleRenderer, SQWRLQueryRen
     }
   }
 
-  @NonNull @Override public String visit(@NonNull SWRLIndividualArgument individualArgument)
+  @Override public @NonNull String visit(@NonNull SWRLIndividualArgument individualArgument)
   {
     return visit(individualArgument.getIndividual());
   }
 
-  @NonNull @Override public String visit(@NonNull SWRLLiteralArgument literalArgument)
+  @Override public @NonNull String visit(@NonNull SWRLLiteralArgument literalArgument)
   {
     OWLLiteral literal = literalArgument.getLiteral();
 
     return visit(literal);
   }
 
-  @NonNull @Override public String visit(@NonNull SWRLSameIndividualAtom sameIndividualAtom)
+  @Override public @NonNull String visit(@NonNull SWRLSameIndividualAtom sameIndividualAtom)
   {
     SWRLIArgument iArgument1 = sameIndividualAtom.getFirstArgument();
     SWRLIArgument iArgument2 = sameIndividualAtom.getSecondArgument();
@@ -301,7 +301,7 @@ class DefaultSWRLRuleAndQueryRenderer implements SWRLRuleRenderer, SQWRLQueryRen
     return sb.toString();
   }
 
-  @NonNull @Override public String visit(@NonNull SWRLDifferentIndividualsAtom differentIndividualsAtom)
+  @Override public @NonNull String visit(@NonNull SWRLDifferentIndividualsAtom differentIndividualsAtom)
   {
     SWRLIArgument iArgument1 = differentIndividualsAtom.getFirstArgument();
     SWRLIArgument iArgument2 = differentIndividualsAtom.getSecondArgument();
@@ -352,7 +352,7 @@ class DefaultSWRLRuleAndQueryRenderer implements SWRLRuleRenderer, SQWRLQueryRen
     return sb.toString();
   }
 
-  @NonNull private String visit(@NonNull OWLClassExpression classExpression)
+  private @NonNull String visit(@NonNull OWLClassExpression classExpression)
   {
     if (classExpression.isAnonymous())
       return "[Anonymous class expressions not implemented]";
@@ -362,14 +362,14 @@ class DefaultSWRLRuleAndQueryRenderer implements SWRLRuleRenderer, SQWRLQueryRen
     }
   }
 
-  @NonNull private String visit(@NonNull OWLClass cls)
+  private @NonNull String visit(@NonNull OWLClass cls)
   {
     String classNameShortForm = getShortForm(cls.getIRI());
 
     return classNameShortForm.startsWith(":") ? classNameShortForm.substring(1) : classNameShortForm;
   }
 
-  @NonNull private String visit(@NonNull OWLIndividual individual)
+  private @NonNull String visit(@NonNull OWLIndividual individual)
   {
     if (individual.isNamed()) {
       String individualNameShortForm = getShortForm(individual.asOWLNamedIndividual().getIRI());
@@ -379,7 +379,7 @@ class DefaultSWRLRuleAndQueryRenderer implements SWRLRuleRenderer, SQWRLQueryRen
       return this.iriResolver.render(individual);
   }
 
-  @NonNull private String visit(@NonNull OWLObjectPropertyExpression objectPropertyExpression)
+  private @NonNull String visit(@NonNull OWLObjectPropertyExpression objectPropertyExpression)
   {
     if (objectPropertyExpression.isAnonymous())
       return "[Anonymous object property expressions not implemented]";
@@ -387,7 +387,7 @@ class DefaultSWRLRuleAndQueryRenderer implements SWRLRuleRenderer, SQWRLQueryRen
       return visit(objectPropertyExpression.asOWLObjectProperty());
   }
 
-  @NonNull private String visit(@NonNull OWLObjectProperty property)
+  private @NonNull String visit(@NonNull OWLObjectProperty property)
   {
     String objectPropertyNameShortForm = getShortForm(property.getIRI());
 
@@ -396,7 +396,7 @@ class DefaultSWRLRuleAndQueryRenderer implements SWRLRuleRenderer, SQWRLQueryRen
       objectPropertyNameShortForm;
   }
 
-  @NonNull private String visit(@NonNull OWLDataPropertyExpression dataPropertyExpression)
+  private @NonNull String visit(@NonNull OWLDataPropertyExpression dataPropertyExpression)
   {
     if (dataPropertyExpression.isAnonymous())
       return "[Anonymous data property expressions not implemented]";
@@ -404,7 +404,7 @@ class DefaultSWRLRuleAndQueryRenderer implements SWRLRuleRenderer, SQWRLQueryRen
       return visit(dataPropertyExpression.asOWLDataProperty());
   }
 
-  @NonNull private String visit(@NonNull OWLDataProperty property)
+  private @NonNull String visit(@NonNull OWLDataProperty property)
   {
     String dataPropertyNameShortForm = getShortForm(property.getIRI());
 
@@ -413,7 +413,7 @@ class DefaultSWRLRuleAndQueryRenderer implements SWRLRuleRenderer, SQWRLQueryRen
       dataPropertyNameShortForm;
   }
 
-  @NonNull private String visit(@NonNull OWLDataRange dataRange)
+  private @NonNull String visit(@NonNull OWLDataRange dataRange)
   {
     if (dataRange.isOWLDatatype()) {
       OWLDatatype datatype = dataRange.asOWLDatatype();
@@ -422,7 +422,7 @@ class DefaultSWRLRuleAndQueryRenderer implements SWRLRuleRenderer, SQWRLQueryRen
       return visit(dataRange);
   }
 
-  @NonNull @Override public String visit(@NonNull SWRLClassBuiltInArgument argument)
+  @Override public @NonNull String visit(@NonNull SWRLClassBuiltInArgument argument)
   {
     OWLClass cls = argument.getOWLClass();
     String classNameShortForm = getShortForm(cls.getIRI());
@@ -437,7 +437,7 @@ class DefaultSWRLRuleAndQueryRenderer implements SWRLRuleRenderer, SQWRLQueryRen
     return this.iriResolver.render(ce);
   }
 
-  @NonNull @Override public String visit(@NonNull SWRLNamedIndividualBuiltInArgument argument)
+  @Override public @NonNull String visit(@NonNull SWRLNamedIndividualBuiltInArgument argument)
   {
     OWLNamedIndividual individual = argument.getOWLNamedIndividual();
     String individualNameShortForm = getShortForm(individual.getIRI());
@@ -445,7 +445,7 @@ class DefaultSWRLRuleAndQueryRenderer implements SWRLRuleRenderer, SQWRLQueryRen
     return individualNameShortForm.startsWith(":") ? individualNameShortForm.substring(1) : individualNameShortForm;
   }
 
-  @NonNull @Override public String visit(@NonNull SWRLObjectPropertyBuiltInArgument argument)
+  @Override public @NonNull String visit(@NonNull SWRLObjectPropertyBuiltInArgument argument)
   {
     OWLObjectProperty property = argument.getOWLObjectProperty();
     String objectPropertyNameShortForm = getShortForm(property.getIRI());
@@ -462,7 +462,7 @@ class DefaultSWRLRuleAndQueryRenderer implements SWRLRuleRenderer, SQWRLQueryRen
     return this.iriResolver.render(pe);
   }
 
-  @NonNull @Override public String visit(@NonNull SWRLDataPropertyBuiltInArgument argument)
+  @Override public @NonNull String visit(@NonNull SWRLDataPropertyBuiltInArgument argument)
   {
     OWLDataProperty property = argument.getOWLDataProperty();
     String dataPropertyNameShortForm = getShortForm(property.getIRI());
@@ -479,7 +479,7 @@ class DefaultSWRLRuleAndQueryRenderer implements SWRLRuleRenderer, SQWRLQueryRen
     return this.iriResolver.render(pe);
   }
 
-  @NonNull @Override public String visit(@NonNull SWRLAnnotationPropertyBuiltInArgument argument)
+  @Override public @NonNull String visit(@NonNull SWRLAnnotationPropertyBuiltInArgument argument)
   {
     OWLAnnotationProperty property = argument.getOWLAnnotationProperty();
     String annotationPropertyNameShortForm = getShortForm(property.getIRI());
@@ -489,18 +489,18 @@ class DefaultSWRLRuleAndQueryRenderer implements SWRLRuleRenderer, SQWRLQueryRen
       annotationPropertyNameShortForm;
   }
 
-  @NonNull @Override public String visit(@NonNull SWRLDatatypeBuiltInArgument argument)
+  @Override public @NonNull String visit(@NonNull SWRLDatatypeBuiltInArgument argument)
   {
     OWLDatatype datatype = argument.getOWLDatatype();
     return getShortForm(datatype.getIRI());
   }
 
-  @NonNull @Override public String visit(@NonNull SWRLLiteralBuiltInArgument argument)
+  @Override public @NonNull String visit(@NonNull SWRLLiteralBuiltInArgument argument)
   {
     return visit(argument.getLiteral());
   }
 
-  @NonNull @Override public String visit(@NonNull SWRLVariableBuiltInArgument argument)
+  @Override public @NonNull String visit(@NonNull SWRLVariableBuiltInArgument argument)
   {
     IRI variableIRI = argument.getIRI();
 
@@ -512,17 +512,17 @@ class DefaultSWRLRuleAndQueryRenderer implements SWRLRuleRenderer, SQWRLQueryRen
       throw new IllegalArgumentException("SWRL variable with IRI " + variableIRI + " has no remainder");
   }
 
-  @NonNull @Override public String visit(@NonNull SWRLMultiValueVariableBuiltInArgument argument)
+  @Override public @NonNull String visit(@NonNull SWRLMultiValueVariableBuiltInArgument argument)
   {
     return argument.getVariableName();
   }
 
-  @NonNull @Override public String visit(@NonNull SQWRLCollectionVariableBuiltInArgument argument)
+  @Override public @NonNull String visit(@NonNull SQWRLCollectionVariableBuiltInArgument argument)
   {
     return argument.getVariableName();
   }
 
-  @NonNull private String visit(@NonNull OWLLiteral literal)
+  private @NonNull String visit(@NonNull OWLLiteral literal)
   {
     OWLDatatype datatype = literal.getDatatype();
     String value = literal.getLiteral();
@@ -539,14 +539,14 @@ class DefaultSWRLRuleAndQueryRenderer implements SWRLRuleRenderer, SQWRLQueryRen
       return "\"" + value + "\"^^" + visit(datatype);
   }
 
-  @NonNull private String getShortForm(@NonNull IRI iri)
+  private @NonNull String getShortForm(@NonNull IRI iri)
   {
     String shortForm = iri2ShortForm(iri);
 
     return shortForm != null ? shortForm : iri.getShortForm();
   }
 
-  @NonNull private String getPrefixedName(@NonNull IRI iri)
+  private @NonNull String getPrefixedName(@NonNull IRI iri)
   {
     String prefixedName = iri2PrefixedName(iri);
 
@@ -565,7 +565,7 @@ class DefaultSWRLRuleAndQueryRenderer implements SWRLRuleRenderer, SQWRLQueryRen
       .isSQWRLCollectionOperationBuiltIn(((SWRLAPIBuiltInAtom)atom).getBuiltInPrefixedName());
   }
 
-  @NonNull private String iri2PrefixedName(@NonNull IRI iri)
+  private @NonNull String iri2PrefixedName(@NonNull IRI iri)
   {
     Optional<@NonNull String> prefixedName = this.iriResolver.iri2PrefixedName(iri);
 
@@ -575,7 +575,7 @@ class DefaultSWRLRuleAndQueryRenderer implements SWRLRuleRenderer, SQWRLQueryRen
       throw new IllegalArgumentException("could not get prefixed name for IRI " + iri);
   }
 
-  @NonNull private String iri2ShortForm(@NonNull IRI iri)
+  private @NonNull String iri2ShortForm(@NonNull IRI iri)
   {
     Optional<@NonNull String> shortForm = this.iriResolver.iri2ShortForm(iri);
 
@@ -585,5 +585,5 @@ class DefaultSWRLRuleAndQueryRenderer implements SWRLRuleRenderer, SQWRLQueryRen
       throw new IllegalArgumentException("could not get short form for IRI " + iri);
   }
 
-  @NonNull private OWLOntology getOWLOntology() { return this.ontology; }
+  private @NonNull OWLOntology getOWLOntology() { return this.ontology; }
 }

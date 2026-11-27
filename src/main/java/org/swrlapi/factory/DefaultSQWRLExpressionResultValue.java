@@ -6,21 +6,21 @@ import org.swrlapi.sqwrl.values.SQWRLExpressionResultValue;
 
 abstract class DefaultSQWRLExpressionResultValue extends DefaultSQWRLResultValue implements SQWRLExpressionResultValue
 {
-  @NonNull private final String rendering;
+  private final @NonNull String rendering;
 
   public DefaultSQWRLExpressionResultValue(@NonNull String rendering)
   {
     this.rendering = rendering;
   }
 
-  @NonNull @Override public String getRendering()
+  @Override public @NonNull String getRendering()
   {
     return this.rendering;
   }
 
   @Override public boolean isExpression() { return true; }
 
-  @NonNull @Override public SQWRLExpressionResultValue asExpressionResult() throws SQWRLException
+  @Override public @NonNull SQWRLExpressionResultValue asExpressionResult() throws SQWRLException
   {
     return this;
   }

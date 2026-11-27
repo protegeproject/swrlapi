@@ -1,5 +1,6 @@
 package org.swrlapi.literal;
 
+import org.checkerframework.checker.nullness.qual.Nullable;
 import org.checkerframework.checker.nullness.qual.NonNull;
 import org.checkerframework.dataflow.qual.Deterministic;
 import org.checkerframework.dataflow.qual.SideEffectFree;
@@ -10,20 +11,20 @@ import java.util.Objects;
 
 public class XSDDate extends XSDType<XSDDate>
 {
-  private final ThreadLocal<@NonNull Date> date = new ThreadLocal<>();
+  private final @NonNull Date date;
 
   public XSDDate(@NonNull String content)
   {
     super(content, XSDVocabulary.DATE.getIRI());
 
-    this.date.set(XSDTimeUtil.xsdDateString2UtilDate(content));
+    this.date = XSDTimeUtil.xsdDateString2UtilDate(content);
   }
 
   public XSDDate(@NonNull Date date)
   {
     super(XSDTimeUtil.utilDate2XSDDateString(date), XSDVocabulary.DATE.getIRI());
 
-    this.date.set(new Date(date.getTime()));
+    this.date = new Date(date.getTime());
   }
 
   @Override protected void validate()
@@ -35,19 +36,19 @@ public class XSDDate extends XSDType<XSDDate>
       throw new IllegalArgumentException("invalid xsd:Date '" + getContent() + "'");
   }
 
-  @SideEffectFree @Deterministic @Override public boolean equals(Object o)
+  @SideEffectFree @Deterministic @Override public boolean equals(@Nullable Object o)
   {
     if (this == o)
       return true;
     if (o == null || getClass() != o.getClass())
       return false;
     XSDDate that = (XSDDate)o;
-    return date.get().getTime() == that.date.get().getTime();
+    return date.getTime() == that.date.getTime();
   }
 
   @Override public int hashCode()
   {
-    return Objects.hash(date.get());
+    return Objects.hash(date);
   }
 
   @SideEffectFree @Deterministic @Override public int compareTo(@NonNull XSDDate o)
@@ -58,6 +59,6 @@ public class XSDDate extends XSDType<XSDDate>
     if (this == o)
       return 0;
 
-    return XSDTimeUtil.compareDates(this.date.get(), o.date.get());
+    return XSDTimeUtil.compareDates(this.date, o.date);
   }
 }

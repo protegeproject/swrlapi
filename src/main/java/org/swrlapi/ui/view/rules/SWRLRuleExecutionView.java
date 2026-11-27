@@ -12,7 +12,7 @@ public class SWRLRuleExecutionView extends JTabbedPane implements SWRLAPIView
 {
   private static final long serialVersionUID = 1L;
 
-  @NonNull private final SWRLRuleEngineModel swrlRuleEngineModel;
+  private final @NonNull SWRLRuleEngineModel swrlRuleEngineModel;
 
   public SWRLRuleExecutionView(@NonNull SWRLRuleEngineModel swrlRuleEngineModel) throws SWRLAPIException
   {

@@ -19,7 +19,7 @@ public class OWL2RLControlView extends JPanel implements SWRLAPIView
   private static final int CONSOLE_ROWS = 10;
   private static final int CONSOLE_COLUMNS = 80;
 
-  @NonNull private final OWL2RLTablesControlView owl2RLTablesControlView;
+  private final @NonNull OWL2RLTablesControlView owl2RLTablesControlView;
 
   public OWL2RLControlView(@NonNull OWL2RLModel owl2RLModel)
   {
@@ -59,7 +59,7 @@ public class OWL2RLControlView extends JPanel implements SWRLAPIView
     this.owl2RLTablesControlView.update();
   }
 
-  @NonNull private JTextArea createConsole()
+  private @NonNull JTextArea createConsole()
   {
     JTextArea textArea = new JTextArea(CONSOLE_ROWS, CONSOLE_COLUMNS);
 

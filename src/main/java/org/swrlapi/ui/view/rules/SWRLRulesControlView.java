@@ -1,5 +1,6 @@
 package org.swrlapi.ui.view.rules;
 
+import java.util.Optional;
 import org.checkerframework.checker.nullness.qual.NonNull;
 import org.swrlapi.core.SWRLRuleEngine;
 import org.swrlapi.exceptions.SWRLRuleEngineException;
@@ -22,7 +23,7 @@ public class SWRLRulesControlView extends JPanel implements SWRLAPIView
   private static final int CONSOLE_ROWS = 10;
   private static final int CONSOLE_COLUMNS = 80;
 
-  @NonNull private final SWRLRuleEngineModel swrlRuleEngineModel;
+  private final @NonNull SWRLRuleEngineModel swrlRuleEngineModel;
 
   public SWRLRulesControlView(@NonNull SWRLRuleEngineModel swrlRuleEngineModel)
   {
@@ -69,7 +70,7 @@ public class SWRLRulesControlView extends JPanel implements SWRLAPIView
     validate();
   }
 
-  @NonNull private JButton createButton(@NonNull String text, @NonNull String toolTipText,
+  private @NonNull JButton createButton(@NonNull String text, @NonNull String toolTipText,
     @NonNull ActionListener listener)
   {
     JButton button = new JButton(text);
@@ -81,7 +82,7 @@ public class SWRLRulesControlView extends JPanel implements SWRLAPIView
     return button;
   }
 
-  @NonNull private JTextArea createConsole()
+  private @NonNull JTextArea createConsole()
   {
     JTextArea textArea = new JTextArea(CONSOLE_ROWS, CONSOLE_COLUMNS);
 
@@ -92,16 +93,16 @@ public class SWRLRulesControlView extends JPanel implements SWRLAPIView
     return textArea;
   }
 
-  @NonNull private SWRLRuleEngine getSWRLRuleEngine()
+  private @NonNull SWRLRuleEngine getSWRLRuleEngine()
   {
     return this.swrlRuleEngineModel.getSWRLRuleEngine();
   }
 
   private class ListenerBase
   {
-    @NonNull protected final SWRLRuleEngineModel ruleEngineModel;
-    @NonNull protected final JTextArea console;
-    @NonNull protected final SWRLRulesControlView controlPanel;
+    protected final @NonNull SWRLRuleEngineModel ruleEngineModel;
+    protected final @NonNull JTextArea console;
+    protected final @NonNull SWRLRulesControlView controlPanel;
 
     public ListenerBase(@NonNull SWRLRuleEngineModel ruleEngineModel, @NonNull JTextArea console,
       @NonNull SWRLRulesControlView controlPanel)
@@ -159,7 +160,7 @@ public class SWRLRulesControlView extends JPanel implements SWRLAPIView
       } catch (SWRLRuleEngineException e) {
         appendToConsole("Exception importing SWRL rules and OWL knowledge: " + e.toString() + "\n");
       }
-      this.controlPanel.getParent().validate();
+      Optional.ofNullable(this.controlPanel.getParent()).ifPresent(java.awt.Container::validate);
     }
   }
 
@@ -195,11 +196,11 @@ public class SWRLRulesControlView extends JPanel implements SWRLAPIView
         String errorMessage = buildChainedErrorMessage(e);
         appendToConsole("Exception running rule engine: " + errorMessage + "\n");
       }
-      this.controlPanel.getParent().validate();
+      Optional.ofNullable(this.controlPanel.getParent()).ifPresent(java.awt.Container::validate);
     }
   }
 
-  @NonNull private String buildChainedErrorMessage(Throwable t)
+  private @NonNull String buildChainedErrorMessage(Throwable t)
   {
     String message = t.getMessage() != null ? t.getMessage() : "";
 
@@ -238,7 +239,7 @@ public class SWRLRulesControlView extends JPanel implements SWRLAPIView
       } catch (SWRLRuleEngineException e) {
         appendToConsole("Exception exporting knowledge to OWL: " + e.toString() + "\n");
       }
-      this.controlPanel.getParent().validate();
+      Optional.ofNullable(this.controlPanel.getParent()).ifPresent(java.awt.Container::validate);
     }
   }
 }

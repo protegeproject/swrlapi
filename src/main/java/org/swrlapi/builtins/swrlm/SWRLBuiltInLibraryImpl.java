@@ -29,7 +29,7 @@ public class SWRLBuiltInLibraryImpl extends AbstractSWRLBuiltInLibrary
 
   private static final MathContext mathContext = new MathContext(100);
 
-  @Nullable private JEP jep = null;
+  private @Nullable JEP jep = null;
 
   public SWRLBuiltInLibraryImpl()
   {
@@ -163,14 +163,14 @@ public class SWRLBuiltInLibraryImpl extends AbstractSWRLBuiltInLibrary
   }
 
   // See. http://www.singularsys.com/jep/doc/javadoc/org/nfunk/jep/JEP.html for JEP API
-  @NonNull private JEP getJEP()
+  private @NonNull JEP getJEP()
   {
     if (this.jep == null) {
-      this.jep = new JEP();
-
-      this.jep.addStandardFunctions();
-      this.jep.addStandardConstants();
-      this.jep.setImplicitMul(true);
+      JEP initialized = new JEP();
+      initialized.addStandardFunctions();
+      initialized.addStandardConstants();
+      initialized.setImplicitMul(true);
+      this.jep = initialized;
     }
     return this.jep;
   }

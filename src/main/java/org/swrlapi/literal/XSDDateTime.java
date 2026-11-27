@@ -1,5 +1,6 @@
 package org.swrlapi.literal;
 
+import org.checkerframework.checker.nullness.qual.Nullable;
 import org.checkerframework.checker.nullness.qual.NonNull;
 import org.checkerframework.dataflow.qual.Deterministic;
 import org.checkerframework.dataflow.qual.SideEffectFree;
@@ -10,20 +11,20 @@ import java.util.Objects;
 
 public class XSDDateTime extends XSDType<XSDDateTime>
 {
-  private final ThreadLocal<@NonNull Date> datetime = new ThreadLocal<Date>();
+  private final @NonNull Date datetime;
 
   public XSDDateTime(@NonNull String content)
   {
     super(content, XSDVocabulary.DATE_TIME.getIRI());
 
-    this.datetime.set(XSDTimeUtil.xsdDateTimeString2UtilDate(content));
+    this.datetime = XSDTimeUtil.xsdDateTimeString2UtilDate(content);
   }
 
   public XSDDateTime(@NonNull Date datetime)
   {
     super(XSDTimeUtil.utilDate2XSDDateTimeString(datetime), XSDVocabulary.DATE_TIME.getIRI());
 
-    this.datetime.set(new Date(datetime.getTime()));
+    this.datetime = new Date(datetime.getTime());
   }
 
   @Override protected void validate()
@@ -36,19 +37,19 @@ public class XSDDateTime extends XSDType<XSDDateTime>
   }
 
 
-  @Override public boolean equals(Object o)
+  @Override public boolean equals(@Nullable Object o)
   {
     if (this == o)
       return true;
     if (o == null || getClass() != o.getClass())
       return false;
     XSDDateTime that = (XSDDateTime)o;
-    return datetime.get().getTime() == that.datetime.get().getTime();
+    return datetime.getTime() == that.datetime.getTime();
   }
 
   @SideEffectFree @Deterministic @Override public int hashCode()
   {
-    return Objects.hash(datetime.get());
+    return Objects.hash(datetime);
   }
 
   @SideEffectFree @Deterministic @Override public int compareTo(@NonNull XSDDateTime o)
@@ -59,6 +60,6 @@ public class XSDDateTime extends XSDType<XSDDateTime>
     if (this == o)
       return 0;
 
-    return XSDTimeUtil.compareDateTimes(this.datetime.get(), o.datetime.get());
+    return XSDTimeUtil.compareDateTimes(this.datetime, o.datetime);
   }
 }

@@ -18,8 +18,8 @@ public class OWL2RLRuleTableView extends JPanel implements SWRLAPIView
 {
   private static final long serialVersionUID = 1L;
 
-  @NonNull private final OWL2RLModel owl2RLModel;
-  @NonNull private final List<@NonNull OWL2RLRuleActivationButton> ruleActivationButtons;
+  private final @NonNull OWL2RLModel owl2RLModel;
+  private final @NonNull List<@NonNull OWL2RLRuleActivationButton> ruleActivationButtons;
   private final OWL2RLNames.OWL2RLRuleTable owl2RLRuleTable;
 
   public OWL2RLRuleTableView(@NonNull OWL2RLModel owl2RLModel, OWL2RLNames.OWL2RLRuleTable owl2RLRuleTable)
@@ -49,7 +49,7 @@ public class OWL2RLRuleTableView extends JPanel implements SWRLAPIView
     this.ruleActivationButtons.forEach(org.swrlapi.ui.view.owl2rl.OWL2RLRuleActivationButton::update);
   }
 
-  @NonNull private OWL2RLModel getOWL2RLModel()
+  private @NonNull OWL2RLModel getOWL2RLModel()
   {
     return this.owl2RLModel;
   }

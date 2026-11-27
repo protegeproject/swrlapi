@@ -47,22 +47,22 @@ import java.util.List;
  */
 public class SWRLAPIInternalFactory
 {
-  @NonNull private static final String SQWRL_ICON_NAME = "SQWRL.gif";
-  @NonNull private static final String OWL2RL_ICON_NAME = "OWL2RL.gif";
+  private static final @NonNull String SQWRL_ICON_NAME = "SQWRL.gif";
+  private static final @NonNull String OWL2RL_ICON_NAME = "OWL2RL.gif";
 
-  @NonNull private static final SWRLRuleAndQueryEngineFactory swrlRuleAndQueryEngineFactory;
+  private static final @NonNull SWRLRuleAndQueryEngineFactory swrlRuleAndQueryEngineFactory;
 
   static {
     swrlRuleAndQueryEngineFactory = new DefaultSWRLRuleAndQueryEngineFactory();
     swrlRuleAndQueryEngineFactory.tryToRegisterADefaultSWRLRuleEngine();
   }
 
-  @NonNull public static SWRLRuleAndQueryEngineFactory getSWRLRuleAndQueryEngineFactory()
+  public static @NonNull SWRLRuleAndQueryEngineFactory getSWRLRuleAndQueryEngineFactory()
   {
     return swrlRuleAndQueryEngineFactory;
   }
 
-  @NonNull public static SWRLBuiltInLibraryManager createSWRLBuiltInLibraryManager()
+  public static @NonNull SWRLBuiltInLibraryManager createSWRLBuiltInLibraryManager()
   {
     return new SWRLBuiltInLibraryManager();
   }
@@ -72,7 +72,7 @@ public class SWRLAPIInternalFactory
    * @param iriResolver An IRI resolver
    * @return A SWRL rule renderer
    */
-  @NonNull public static SWRLRuleRenderer createSWRLRuleRenderer(@NonNull OWLOntology ontology,
+  public static @NonNull SWRLRuleRenderer createSWRLRuleRenderer(@NonNull OWLOntology ontology,
     @NonNull IRIResolver iriResolver)
   {
     return new DefaultSWRLRuleAndQueryRenderer(ontology, iriResolver);
@@ -83,7 +83,7 @@ public class SWRLAPIInternalFactory
    * @param iriResolver An IRI resolver
    * @return A SQWRL query renderer
    */
-  @NonNull public static SQWRLQueryRenderer createSQWRLQueryRenderer(@NonNull OWLOntology ontology,
+  public static @NonNull SQWRLQueryRenderer createSQWRLQueryRenderer(@NonNull OWLOntology ontology,
     @NonNull IRIResolver iriResolver)
   {
     return new DefaultSWRLRuleAndQueryRenderer(ontology, iriResolver);
@@ -92,7 +92,7 @@ public class SWRLAPIInternalFactory
   /**
    * @return A SWRL rule engine manager
    */
-  @NonNull public static SWRLRuleEngineManager createSWRLRuleEngineManager()
+  public static @NonNull SWRLRuleEngineManager createSWRLRuleEngineManager()
   {
     return new DefaultSWRLRuleEngineManager();
   }
@@ -101,7 +101,7 @@ public class SWRLAPIInternalFactory
    * @param iriResolver An IRI resolver
    * @return A SQWRL result
    */
-  @NonNull public static SQWRLResultManager createSQWRLResultManager(@NonNull IRIResolver iriResolver)
+  public static @NonNull SQWRLResultManager createSQWRLResultManager(@NonNull IRIResolver iriResolver)
   {
     return new DefaultSQWRLResultManager(iriResolver);
   }
@@ -110,7 +110,7 @@ public class SWRLAPIInternalFactory
    * @param ontology An OWL ontology
    * @return An OWL 2 RL persistence layer
    */
-  @NonNull public static OWL2RLPersistenceLayer createOWL2RLPersistenceLayer(@NonNull OWLOntology ontology)
+  public static @NonNull OWL2RLPersistenceLayer createOWL2RLPersistenceLayer(@NonNull OWLOntology ontology)
   {
     return new DefaultOWL2RLPersistenceLayer(ontology);
   }
@@ -119,7 +119,7 @@ public class SWRLAPIInternalFactory
    * @param iriResolver An IRI resolver
    * @return A SWRL built-in argument factory
    */
-  @NonNull public static SWRLBuiltInArgumentFactory createSWRLBuiltInArgumentFactory(@NonNull IRIResolver iriResolver)
+  public static @NonNull SWRLBuiltInArgumentFactory createSWRLBuiltInArgumentFactory(@NonNull IRIResolver iriResolver)
   {
     return new DefaultSWRLBuiltInArgumentFactory(iriResolver);
   }
@@ -128,12 +128,12 @@ public class SWRLAPIInternalFactory
    * @param iriResolver An IRI resolver
    * @return A SQWRL result value factory
    */
-  @NonNull public static SQWRLResultValueFactory createSQWRLResultValueFactory(@NonNull IRIResolver iriResolver)
+  public static @NonNull SQWRLResultValueFactory createSQWRLResultValueFactory(@NonNull IRIResolver iriResolver)
   {
     return new DefaultSQWRLResultValueFactory(iriResolver);
   }
 
-  @NonNull public static SQWRLQuery createSQWRLQuery(@NonNull String queryName,
+  public static @NonNull SQWRLQuery createSQWRLQuery(@NonNull String queryName,
     @NonNull List<@NonNull SWRLAtom> bodyAtoms, @NonNull List<@NonNull SWRLAtom> headAtoms, boolean active,
     @NonNull String comment, @NonNull LiteralFactory literalFactory, @NonNull IRIResolver iriResolver)
     throws SWRLBuiltInException
@@ -145,7 +145,7 @@ public class SWRLAPIInternalFactory
    * @param iriResolver An IRI resolver
    * @return A SWRLAPI-based OWL data factory
    */
-  @NonNull public static SWRLAPIOWLDataFactory createSWRLAPIOWLDataFactory(@NonNull IRIResolver iriResolver)
+  public static @NonNull SWRLAPIOWLDataFactory createSWRLAPIOWLDataFactory(@NonNull IRIResolver iriResolver)
   {
     return new DefaultSWRLAPIOWLDataFactory(iriResolver);
   }
@@ -154,13 +154,13 @@ public class SWRLAPIInternalFactory
    * @param swrlRuleEngine A SWRL rule engine
    * @return A SWRL rule and SQWRL query table model
    */
-  @NonNull public static SWRLRulesAndSQWRLQueriesTableModel createSWRLRulesAndSQWRLQueriesTableModel(
+  public static @NonNull SWRLRulesAndSQWRLQueriesTableModel createSWRLRulesAndSQWRLQueriesTableModel(
     @NonNull SWRLRuleEngine swrlRuleEngine)
   {
     return new SWRLRulesAndSQWRLQueriesTableModel(swrlRuleEngine);
   }
 
-  @NonNull public static OWL2RLModel createOWL2RLModel(@NonNull OWL2RLEngine owl2RLEngine)
+  public static @NonNull OWL2RLModel createOWL2RLModel(@NonNull OWL2RLEngine owl2RLEngine)
   {
     return new OWL2RLModel(owl2RLEngine);
   }
@@ -168,7 +168,7 @@ public class SWRLAPIInternalFactory
   /**
    * @return A SWRLAPI-based literal factory
    */
-  @NonNull public static LiteralFactory createLiteralFactory()
+  public static @NonNull LiteralFactory createLiteralFactory()
   {
     return new DefaultLiteralFactory();
   }
@@ -176,7 +176,7 @@ public class SWRLAPIInternalFactory
   /**
    * @return A SWRLAPI-based OWL datatype factory
    */
-  @NonNull public static OWLDatatypeFactory createOWLDatatypeFactory()
+  public static @NonNull OWLDatatypeFactory createOWLDatatypeFactory()
   {
     return new DefaultOWLDatatypeFactory();
   }
@@ -184,7 +184,7 @@ public class SWRLAPIInternalFactory
   /**
    * @return An OWL literal factory
    */
-  @NonNull public static OWLLiteralFactory createOWLLiteralFactory()
+  public static @NonNull OWLLiteralFactory createOWLLiteralFactory()
   {
     return new DefaultOWLLiteralFactory();
   }
@@ -193,7 +193,7 @@ public class SWRLAPIInternalFactory
    * @param iriResolver An IRI resolver
    * @return A SQWRL result generator
    */
-  @NonNull public static SQWRLResultGenerator createSQWRLResultGenerator(@NonNull IRIResolver iriResolver)
+  public static @NonNull SQWRLResultGenerator createSQWRLResultGenerator(@NonNull IRIResolver iriResolver)
   {
     return new DefaultSQWRLResultManager(iriResolver);
   }
@@ -202,7 +202,7 @@ public class SWRLAPIInternalFactory
    * @param swrlRuleEngineModel A SWRL rule engine model
    * @return A SWRL rule engine controller
    */
-  @NonNull public static SWRLRuleEngineController createSWRLRuleEngineController(
+  public static @NonNull SWRLRuleEngineController createSWRLRuleEngineController(
     @NonNull SWRLRuleEngineModel swrlRuleEngineModel)
   {
     return new DefaultSWRLRuleEngineController(swrlRuleEngineModel);
@@ -212,7 +212,7 @@ public class SWRLAPIInternalFactory
    * @return A SQWRL icon
    * @throws SWRLAPIException If an icon cannot be found
    */
-  @NonNull public static Icon getSQWRLIcon() throws SWRLAPIException
+  public static @NonNull Icon getSQWRLIcon() throws SWRLAPIException
   {
     URL url = SWRLAPIFactory.class.getResource(SQWRL_ICON_NAME);
 
@@ -226,7 +226,7 @@ public class SWRLAPIInternalFactory
    * @return An icon for an OWL 2 RL reasoner
    * @throws SWRLAPIException If an icon cannot be found
    */
-  @NonNull public static Icon getOWL2RLReasonerIcon() throws SWRLAPIException
+  public static @NonNull Icon getOWL2RLReasonerIcon() throws SWRLAPIException
   {
     URL url = SWRLAPIFactory.class.getResource(OWL2RL_ICON_NAME);
 
@@ -236,16 +236,16 @@ public class SWRLAPIInternalFactory
       throw new SWRLAPIException("No OWL 2 RL icon found!");
   }
 
-  @NonNull public static Literal createLiteral(OWLLiteral owlLiteral) { return new DefaultLiteral(owlLiteral); }
+  public static @NonNull Literal createLiteral(OWLLiteral owlLiteral) { return new DefaultLiteral(owlLiteral); }
 
-  @NonNull public static SWRLAPIRule createSWRLAPIRule(@NonNull String ruleName,
+  public static @NonNull SWRLAPIRule createSWRLAPIRule(@NonNull String ruleName,
     @NonNull List<? extends SWRLAtom> bodyAtoms, @NonNull List<? extends SWRLAtom> headAtoms, @NonNull String comment,
     boolean isActive) throws SWRLBuiltInException
   {
     return new DefaultSWRLAPIRule(ruleName, bodyAtoms, headAtoms, comment, isActive);
   }
 
-  @NonNull public static SWRLAPIBuiltInAtom createSWRLAPIBuiltInAtom(@NonNull String ruleName, @NonNull IRI builtInIRI,
+  public static @NonNull SWRLAPIBuiltInAtom createSWRLAPIBuiltInAtom(@NonNull String ruleName, @NonNull IRI builtInIRI,
     @NonNull String builtInPrefixedName, @NonNull List<@NonNull SWRLBuiltInArgument> arguments)
   {
     return new DefaultSWRLAPIBuiltInAtom(ruleName, builtInIRI, builtInPrefixedName, arguments);
@@ -260,7 +260,7 @@ public class SWRLAPIInternalFactory
    * @return A SWRLAPI-based wrapper of an OWL ontology
    * @throws SQWRLException If a SQWRL error occurs during ontology processing
    */
-  @NonNull public static SWRLAPIOWLOntology createSWRLAPIOntology(@NonNull OWLOntology ontology,
+  public static @NonNull SWRLAPIOWLOntology createSWRLAPIOntology(@NonNull OWLOntology ontology,
     @NonNull IRIResolver iriResolver) throws SWRLBuiltInException
   {
     SWRLAPIOWLOntology swrlapiowlOntology = new DefaultSWRLAPIOWLOntology(ontology, iriResolver);
@@ -277,7 +277,7 @@ public class SWRLAPIInternalFactory
    * @return A SWRLAPI-based wrapper of an OWL ontology
    * @throws SQWRLException If a SQWRL error occurs during ontology processing
    */
-  @NonNull public static SWRLAPIOWLOntology createSWRLAPIOntology(@NonNull OWLOntology ontology)
+  public static @NonNull SWRLAPIOWLOntology createSWRLAPIOntology(@NonNull OWLOntology ontology)
     throws SWRLBuiltInException
   {
     IRIResolver iriResolver = SWRLAPIFactory.createIRIResolver();
@@ -293,7 +293,7 @@ public class SWRLAPIInternalFactory
    * @return A SWRL rule engine bridge
    * @throws SWRLBuiltInBridgeException If an error occurs during rule engine bridge creation
    */
-  @NonNull public static SWRLBridge createSWRLBridge(@NonNull SWRLAPIOWLOntology swrlapiOWLOntology,
+  public static @NonNull SWRLBridge createSWRLBridge(@NonNull SWRLAPIOWLOntology swrlapiOWLOntology,
     @NonNull OWL2RLPersistenceLayer owl2RLPersistenceLayer) throws SWRLBuiltInBridgeException
   {
     return new DefaultSWRLBridge(swrlapiOWLOntology, owl2RLPersistenceLayer);
@@ -303,12 +303,12 @@ public class SWRLAPIInternalFactory
    * @param swrlapiowlOntology A SWRLAPI-based OWL ontology
    * @return A SWRL auto-completer
    */
-  @NonNull public static SWRLAutoCompleter createSWRLAutoCompleter(@NonNull SWRLAPIOWLOntology swrlapiowlOntology)
+  public static @NonNull SWRLAutoCompleter createSWRLAutoCompleter(@NonNull SWRLAPIOWLOntology swrlapiowlOntology)
   {
     return new DefaultSWRLAutoCompleter(swrlapiowlOntology);
   }
 
-  @NonNull private static OWLOntology createOWLOntology(@NonNull OWLOntologyManager ontologyManager, @NonNull File file)
+  private static @NonNull OWLOntology createOWLOntology(@NonNull OWLOntologyManager ontologyManager, @NonNull File file)
     throws SWRLAPIException
   {
     try {

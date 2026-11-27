@@ -55,39 +55,39 @@ import java.util.stream.Collectors;
  */
 public class OWLInferredAxiomFilter implements OWLAxiomVisitorEx<Boolean>
 {
-  @NonNull private final Set<@NonNull OWLAxiom> axioms;
+  private final @NonNull Set<@NonNull OWLAxiom> axioms;
 
   public OWLInferredAxiomFilter(@NonNull Set<@NonNull OWLAxiom> axioms)
   {
     this.axioms = axioms;
   }
 
-  @NonNull @Override public Boolean visit(@NonNull OWLDeclarationAxiom owlDeclarationAxiom)
+  @Override public @NonNull Boolean visit(@NonNull OWLDeclarationAxiom owlDeclarationAxiom)
   {
     return true;
   }
 
-  @NonNull @Override public Boolean visit(@NonNull OWLDatatypeDefinitionAxiom owlDatatypeDefinitionAxiom)
+  @Override public @NonNull Boolean visit(@NonNull OWLDatatypeDefinitionAxiom owlDatatypeDefinitionAxiom)
   {
     return true;
   }
 
-  @NonNull @Override public Boolean visit(@NonNull OWLAnnotationAssertionAxiom owlAnnotationAssertionAxiom)
+  @Override public @NonNull Boolean visit(@NonNull OWLAnnotationAssertionAxiom owlAnnotationAssertionAxiom)
   {
     return true;
   }
 
-  @NonNull @Override public Boolean visit(@NonNull OWLSubAnnotationPropertyOfAxiom owlSubAnnotationPropertyOfAxiom)
+  @Override public @NonNull Boolean visit(@NonNull OWLSubAnnotationPropertyOfAxiom owlSubAnnotationPropertyOfAxiom)
   {
     return true;
   }
 
-  @NonNull @Override public Boolean visit(@NonNull OWLAnnotationPropertyDomainAxiom owlAnnotationPropertyDomainAxiom)
+  @Override public @NonNull Boolean visit(@NonNull OWLAnnotationPropertyDomainAxiom owlAnnotationPropertyDomainAxiom)
   {
     return true;
   }
 
-  @NonNull @Override public Boolean visit(@NonNull OWLAnnotationPropertyRangeAxiom owlAnnotationPropertyRangeAxiom)
+  @Override public @NonNull Boolean visit(@NonNull OWLAnnotationPropertyRangeAxiom owlAnnotationPropertyRangeAxiom)
   {
     return true;
   }
@@ -99,7 +99,7 @@ public class OWLInferredAxiomFilter implements OWLAxiomVisitorEx<Boolean>
    * @param axiom A subclass axiom
    * @return True if the axiom should be filters
    */
-  @NonNull @Override public Boolean visit(@NonNull OWLSubClassOfAxiom axiom)
+  @Override public @NonNull Boolean visit(@NonNull OWLSubClassOfAxiom axiom)
   {
     OWLClassExpression superClass = axiom.getSuperClass();
     OWLClassExpression subClass = axiom.getSubClass();
@@ -112,7 +112,7 @@ public class OWLInferredAxiomFilter implements OWLAxiomVisitorEx<Boolean>
       return true;
     else {
       Set<OWLSubClassOfAxiom> subClassOfAxioms = this.axioms.stream().filter(OWLSubClassOfAxiom.class::isInstance)
-        .map(OWLSubClassOfAxiom.class::cast).collect(Collectors.toSet());
+        .map(value -> java.util.Objects.requireNonNull(OWLSubClassOfAxiom.class.cast(value))).collect(Collectors.toSet());
       Set<OWLClassExpression> superClassSubClasses = subClassOfAxioms.stream().
         filter(sca -> sca.getSuperClass().equals(superClass)).map(sca -> sca.getSubClass())
         .filter(subC -> !subC.isOWLNothing() && !subC.equals(subClass) && !subC.equals(superClass))
@@ -129,74 +129,74 @@ public class OWLInferredAxiomFilter implements OWLAxiomVisitorEx<Boolean>
     }
   }
 
-  @NonNull @Override public Boolean visit(@NonNull OWLNegativeObjectPropertyAssertionAxiom axiom)
+  @Override public @NonNull Boolean visit(@NonNull OWLNegativeObjectPropertyAssertionAxiom axiom)
   {
     return false;
   }
 
-  @NonNull @Override public Boolean visit(@NonNull OWLAsymmetricObjectPropertyAxiom owlAsymmetricObjectPropertyAxiom)
+  @Override public @NonNull Boolean visit(@NonNull OWLAsymmetricObjectPropertyAxiom owlAsymmetricObjectPropertyAxiom)
   {
     return false;
   }
 
-  @NonNull @Override public Boolean visit(@NonNull OWLReflexiveObjectPropertyAxiom owlReflexiveObjectPropertyAxiom)
+  @Override public @NonNull Boolean visit(@NonNull OWLReflexiveObjectPropertyAxiom owlReflexiveObjectPropertyAxiom)
   {
     return false;
   }
 
-  @NonNull @Override public Boolean visit(@NonNull OWLDisjointClassesAxiom owlDisjointClassesAxiom)
+  @Override public @NonNull Boolean visit(@NonNull OWLDisjointClassesAxiom owlDisjointClassesAxiom)
   {
     return false;
   }
 
-  @NonNull @Override public Boolean visit(@NonNull OWLDataPropertyDomainAxiom axiom)
+  @Override public @NonNull Boolean visit(@NonNull OWLDataPropertyDomainAxiom axiom)
   {
     return axiom.getDomain().isOWLThing();
   }
 
-  @NonNull @Override public Boolean visit(@NonNull OWLObjectPropertyDomainAxiom axiom)
+  @Override public @NonNull Boolean visit(@NonNull OWLObjectPropertyDomainAxiom axiom)
   {
     return axiom.getDomain().isOWLThing();
   }
 
-  @NonNull @Override public Boolean visit(@NonNull OWLEquivalentObjectPropertiesAxiom axiom)
+  @Override public @NonNull Boolean visit(@NonNull OWLEquivalentObjectPropertiesAxiom axiom)
   {
     return axiom.properties().distinct().count() == 1 || (axiom.properties().distinct().count() == 2 && axiom.properties()
       .anyMatch(p -> p.isOWLTopObjectProperty()));
   }
 
-  @NonNull @Override public Boolean visit(
+  @Override public @NonNull Boolean visit(
     @NonNull OWLNegativeDataPropertyAssertionAxiom owlNegativeDataPropertyAssertionAxiom)
   {
     return false;
   }
 
-  @NonNull @Override public Boolean visit(@NonNull OWLDifferentIndividualsAxiom axiom)
+  @Override public @NonNull Boolean visit(@NonNull OWLDifferentIndividualsAxiom axiom)
   {
     return axiom.individuals().distinct().count() == 1;
   }
 
-  @NonNull @Override public Boolean visit(@NonNull OWLDisjointDataPropertiesAxiom owlDisjointDataPropertiesAxiom)
+  @Override public @NonNull Boolean visit(@NonNull OWLDisjointDataPropertiesAxiom owlDisjointDataPropertiesAxiom)
   {
     return false;
   }
 
-  @NonNull @Override public Boolean visit(@NonNull OWLDisjointObjectPropertiesAxiom owlDisjointObjectPropertiesAxiom)
+  @Override public @NonNull Boolean visit(@NonNull OWLDisjointObjectPropertiesAxiom owlDisjointObjectPropertiesAxiom)
   {
     return false;
   }
 
-  @NonNull @Override public Boolean visit(@NonNull OWLObjectPropertyRangeAxiom axiom)
+  @Override public @NonNull Boolean visit(@NonNull OWLObjectPropertyRangeAxiom axiom)
   {
     return axiom.getRange().isOWLThing();
   }
 
-  @NonNull @Override public Boolean visit(@NonNull OWLObjectPropertyAssertionAxiom axiom)
+  @Override public @NonNull Boolean visit(@NonNull OWLObjectPropertyAssertionAxiom axiom)
   {
     return axiom.getProperty().isOWLTopObjectProperty();
   }
 
-  @NonNull @Override public Boolean visit(@NonNull OWLFunctionalObjectPropertyAxiom owlFunctionalObjectPropertyAxiom)
+  @Override public @NonNull Boolean visit(@NonNull OWLFunctionalObjectPropertyAxiom owlFunctionalObjectPropertyAxiom)
   {
     return false;
   }
@@ -208,7 +208,7 @@ public class OWLInferredAxiomFilter implements OWLAxiomVisitorEx<Boolean>
    * @param axiom OWL object property axiom
    * @return True if axiom is to be filtered
    */
-  @NonNull @Override public Boolean visit(@NonNull OWLSubObjectPropertyOfAxiom axiom)
+  @Override public @NonNull Boolean visit(@NonNull OWLSubObjectPropertyOfAxiom axiom)
   {
     OWLObjectPropertyExpression superProperty = axiom.getSuperProperty();
     OWLObjectPropertyExpression subProperty = axiom.getSubProperty();
@@ -221,7 +221,7 @@ public class OWLInferredAxiomFilter implements OWLAxiomVisitorEx<Boolean>
       return true;
     else {
       Set<OWLSubObjectPropertyOfAxiom> subPropertyAxioms = this.axioms.stream()
-        .filter(OWLSubObjectPropertyOfAxiom.class::isInstance).map(OWLSubObjectPropertyOfAxiom.class::cast)
+        .filter(OWLSubObjectPropertyOfAxiom.class::isInstance).map(value -> java.util.Objects.requireNonNull(OWLSubObjectPropertyOfAxiom.class.cast(value)))
         .collect(Collectors.toSet());
       Set<OWLObjectPropertyExpression> superPropertySubProperties = subPropertyAxioms.stream().
         filter(sopa -> sopa.getSuperProperty().equals(superProperty)).map(sopa -> sopa.getSubProperty())
@@ -239,53 +239,53 @@ public class OWLInferredAxiomFilter implements OWLAxiomVisitorEx<Boolean>
     }
   }
 
-  @NonNull @Override public Boolean visit(@NonNull OWLDisjointUnionAxiom owlDisjointUnionAxiom)
+  @Override public @NonNull Boolean visit(@NonNull OWLDisjointUnionAxiom owlDisjointUnionAxiom)
   {
     return false;
   }
 
-  @NonNull @Override public Boolean visit(@NonNull OWLSymmetricObjectPropertyAxiom owlSymmetricObjectPropertyAxiom)
+  @Override public @NonNull Boolean visit(@NonNull OWLSymmetricObjectPropertyAxiom owlSymmetricObjectPropertyAxiom)
   {
     return false;
   }
 
-  @NonNull @Override public Boolean visit(@NonNull OWLDataPropertyRangeAxiom axiom)
+  @Override public @NonNull Boolean visit(@NonNull OWLDataPropertyRangeAxiom axiom)
   {
     return axiom.getRange().isTopDatatype();
   }
 
-  @NonNull @Override public Boolean visit(@NonNull OWLFunctionalDataPropertyAxiom owlFunctionalDataPropertyAxiom)
+  @Override public @NonNull Boolean visit(@NonNull OWLFunctionalDataPropertyAxiom owlFunctionalDataPropertyAxiom)
   {
     return false;
   }
 
-  @NonNull @Override public Boolean visit(@NonNull OWLEquivalentDataPropertiesAxiom axiom)
+  @Override public @NonNull Boolean visit(@NonNull OWLEquivalentDataPropertiesAxiom axiom)
   {
     return axiom.properties().distinct().count() == 1 || (axiom.properties().distinct().count() == 2 && axiom.properties()
       .anyMatch(p -> p.isOWLTopDataProperty()));
   }
 
-  @NonNull @Override public Boolean visit(@NonNull OWLClassAssertionAxiom axiom)
+  @Override public @NonNull Boolean visit(@NonNull OWLClassAssertionAxiom axiom)
   {
     return axiom.getClassExpression().isOWLThing();
   }
 
-  @NonNull @Override public Boolean visit(@NonNull OWLEquivalentClassesAxiom axiom)
+  @Override public @NonNull Boolean visit(@NonNull OWLEquivalentClassesAxiom axiom)
   {
     return axiom.classExpressions().distinct().count() == 1 || axiom.containsOWLThing();
   }
 
-  @NonNull @Override public Boolean visit(@NonNull OWLDataPropertyAssertionAxiom axiom)
+  @Override public @NonNull Boolean visit(@NonNull OWLDataPropertyAssertionAxiom axiom)
   {
     return axiom.getProperty().isOWLTopDataProperty();
   }
 
-  @NonNull @Override public Boolean visit(@NonNull OWLTransitiveObjectPropertyAxiom owlTransitiveObjectPropertyAxiom)
+  @Override public @NonNull Boolean visit(@NonNull OWLTransitiveObjectPropertyAxiom owlTransitiveObjectPropertyAxiom)
   {
     return false;
   }
 
-  @NonNull @Override public Boolean visit(@NonNull OWLIrreflexiveObjectPropertyAxiom owlIrreflexiveObjectPropertyAxiom)
+  @Override public @NonNull Boolean visit(@NonNull OWLIrreflexiveObjectPropertyAxiom owlIrreflexiveObjectPropertyAxiom)
   {
     return false;
   }
@@ -297,7 +297,7 @@ public class OWLInferredAxiomFilter implements OWLAxiomVisitorEx<Boolean>
    * @param axiom OWL data property axiom
    * @return True if axiom is to be filtered
    */
-  @NonNull @Override public Boolean visit(@NonNull OWLSubDataPropertyOfAxiom axiom)
+  @Override public @NonNull Boolean visit(@NonNull OWLSubDataPropertyOfAxiom axiom)
   {
     OWLDataPropertyExpression superProperty = axiom.getSuperProperty();
     OWLDataPropertyExpression subProperty = axiom.getSubProperty();
@@ -310,7 +310,7 @@ public class OWLInferredAxiomFilter implements OWLAxiomVisitorEx<Boolean>
       return true;
     else {
       Set<OWLSubDataPropertyOfAxiom> subPropertyAxioms = this.axioms.stream()
-        .filter(OWLSubDataPropertyOfAxiom.class::isInstance).map(OWLSubDataPropertyOfAxiom.class::cast)
+        .filter(OWLSubDataPropertyOfAxiom.class::isInstance).map(value -> java.util.Objects.requireNonNull(OWLSubDataPropertyOfAxiom.class.cast(value)))
         .collect(Collectors.toSet());
       Set<OWLDataPropertyExpression> superPropertySubProperties = subPropertyAxioms.stream().
         filter(sdpa -> sdpa.getSuperProperty().equals(superProperty)).map(sdpa -> sdpa.getSubProperty())
@@ -328,33 +328,33 @@ public class OWLInferredAxiomFilter implements OWLAxiomVisitorEx<Boolean>
     }
   }
 
-  @NonNull @Override public Boolean visit(
+  @Override public @NonNull Boolean visit(
     @NonNull OWLInverseFunctionalObjectPropertyAxiom owlInverseFunctionalObjectPropertyAxiom)
   {
     return false;
   }
 
-  @NonNull @Override public Boolean visit(@NonNull OWLSameIndividualAxiom axiom)
+  @Override public @NonNull Boolean visit(@NonNull OWLSameIndividualAxiom axiom)
   {
     return axiom.individuals().distinct().count() <= 1;
   }
 
-  @NonNull @Override public Boolean visit(@NonNull OWLSubPropertyChainOfAxiom owlSubPropertyChainOfAxiom)
+  @Override public @NonNull Boolean visit(@NonNull OWLSubPropertyChainOfAxiom owlSubPropertyChainOfAxiom)
   {
     return false;
   }
 
-  @NonNull @Override public Boolean visit(@NonNull OWLInverseObjectPropertiesAxiom owlInverseObjectPropertiesAxiom)
+  @Override public @NonNull Boolean visit(@NonNull OWLInverseObjectPropertiesAxiom owlInverseObjectPropertiesAxiom)
   {
     return false;
   }
 
-  @NonNull @Override public Boolean visit(@NonNull OWLHasKeyAxiom owlHasKeyAxiom)
+  @Override public @NonNull Boolean visit(@NonNull OWLHasKeyAxiom owlHasKeyAxiom)
   {
     return false;
   }
 
-  @NonNull @Override public Boolean visit(@NonNull SWRLRule swrlRule)
+  @Override public @NonNull Boolean visit(@NonNull SWRLRule swrlRule)
   {
     return true;
   }

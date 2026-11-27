@@ -22,14 +22,14 @@ import java.net.URI;
 
 class DefaultLiteral implements Literal
 {
-  @NonNull private final OWLLiteral literal;
+  private final @NonNull OWLLiteral literal;
 
   public DefaultLiteral(@NonNull OWLLiteral literal)
   {
     this.literal = literal;
   }
 
-  @NonNull @Override public OWLLiteral getOWLLiteral()
+  @Override public @NonNull OWLLiteral getOWLLiteral()
   {
     return this.literal;
   }
@@ -179,7 +179,7 @@ class DefaultLiteral implements Literal
     return isString() || isTime() || isDate() || isDateTime() || isDuration();
   }
 
-  @NonNull @Override public String getString() throws LiteralException
+  @Override public @NonNull String getString() throws LiteralException
   {
     if (!isString())
       throw new LiteralException(
@@ -188,7 +188,7 @@ class DefaultLiteral implements Literal
     return getOWLLiteral().getLiteral();
   }
 
-  @NonNull @Override public String getRDFPlainLiteral() throws LiteralException
+  @Override public @NonNull String getRDFPlainLiteral() throws LiteralException
   {
     if (!isRDFPlainLiteral())
       throw new LiteralException(
@@ -198,7 +198,7 @@ class DefaultLiteral implements Literal
     return getOWLLiteral().getLiteral();
   }
 
-  @NonNull @Override public String getRDFSLiteral() throws LiteralException
+  @Override public @NonNull String getRDFSLiteral() throws LiteralException
   {
     if (!isRDFSLiteral())
       throw new LiteralException(
@@ -208,7 +208,7 @@ class DefaultLiteral implements Literal
     return getOWLLiteral().getLiteral();
   }
 
-  @NonNull @Override public String getRDFXMLLiteral() throws LiteralException
+  @Override public @NonNull String getRDFXMLLiteral() throws LiteralException
   {
     if (!isRDFXMLLiteral())
       throw new LiteralException(
@@ -356,7 +356,7 @@ class DefaultLiteral implements Literal
     }
   }
 
-  @NonNull @Override public BigDecimal getDecimal() throws LiteralException
+  @Override public @NonNull BigDecimal getDecimal() throws LiteralException
   {
     try {
       if (isNumeric())
@@ -372,7 +372,7 @@ class DefaultLiteral implements Literal
     }
   }
 
-  @NonNull @Override public BigInteger getInteger() throws LiteralException
+  @Override public @NonNull BigInteger getInteger() throws LiteralException
   {
     try {
       if (isNumeric())
@@ -388,7 +388,7 @@ class DefaultLiteral implements Literal
     }
   }
 
-  @NonNull @Override public BigInteger getNonNegativeInteger() throws LiteralException
+  @Override public @NonNull BigInteger getNonNegativeInteger() throws LiteralException
   {
     try {
       if (isNumeric()) {
@@ -409,7 +409,7 @@ class DefaultLiteral implements Literal
     }
   }
 
-  @NonNull @Override public BigInteger getNonPositiveInteger() throws LiteralException
+  @Override public @NonNull BigInteger getNonPositiveInteger() throws LiteralException
   {
     try {
       if (isNumeric()) {
@@ -430,7 +430,7 @@ class DefaultLiteral implements Literal
     }
   }
 
-  @NonNull @Override public BigInteger getNegativeInteger() throws LiteralException
+  @Override public @NonNull BigInteger getNegativeInteger() throws LiteralException
   {
     try {
       if (isNumeric()) {
@@ -451,7 +451,7 @@ class DefaultLiteral implements Literal
     }
   }
 
-  @NonNull @Override public BigInteger getPositiveInteger() throws LiteralException
+  @Override public @NonNull BigInteger getPositiveInteger() throws LiteralException
   {
     try {
       if (isNumeric()) {
@@ -556,7 +556,7 @@ class DefaultLiteral implements Literal
     }
   }
 
-  @NonNull @Override public URI getAnyURI() throws LiteralException
+  @Override public @NonNull URI getAnyURI() throws LiteralException
   {
     try {
       if (!isAnyURI())
@@ -571,7 +571,7 @@ class DefaultLiteral implements Literal
     }
   }
 
-  @NonNull @Override public XSDTime getTime() throws LiteralException
+  @Override public @NonNull XSDTime getTime() throws LiteralException
   {
     if (!isTime())
       throw new LiteralException(
@@ -579,7 +579,7 @@ class DefaultLiteral implements Literal
     return new XSDTime(this.literal.getLiteral());
   }
 
-  @NonNull @Override public XSDDate getDate() throws LiteralException
+  @Override public @NonNull XSDDate getDate() throws LiteralException
   {
     if (!isDate())
       throw new LiteralException(
@@ -587,7 +587,7 @@ class DefaultLiteral implements Literal
     return new XSDDate(this.literal.getLiteral());
   }
 
-  @NonNull @Override public XSDDateTime getDateTime() throws LiteralException
+  @Override public @NonNull XSDDateTime getDateTime() throws LiteralException
   {
     if (!isDateTime())
       throw new LiteralException(
@@ -596,7 +596,7 @@ class DefaultLiteral implements Literal
     return new XSDDateTime(this.literal.getLiteral());
   }
 
-  @NonNull @Override public XSDDuration getDuration() throws LiteralException
+  @Override public @NonNull XSDDuration getDuration() throws LiteralException
   {
     if (!isDuration())
       throw new LiteralException(
@@ -606,27 +606,27 @@ class DefaultLiteral implements Literal
     return new XSDDuration(this.literal.getLiteral());
   }
 
-  @NonNull @Override public String getValue()
+  @Override public @NonNull String getValue()
   {
     return this.literal.getLiteral();
   }
 
-  @NonNull @Override public OWLDatatype getOWLDatatype()
+  @Override public @NonNull OWLDatatype getOWLDatatype()
   {
     return this.literal.getDatatype();
   }
 
-  @NonNull @Override public String getOWLDatatypeName()
+  @Override public @NonNull String getOWLDatatypeName()
   {
     return getOWLDatatype().toString();
   }
 
-   @NonNull @SideEffectFree @Override public String toString()
+   @SideEffectFree @Override public @NonNull String toString()
   {
     return this.literal.toString();
   }
 
-  @NonNull @Override public String toQuotedString()
+  @Override public @NonNull String toQuotedString()
   {
     // Escape non-escaped double quote characters; for humans: [^\\]" -> \\"
     return "\"" + this.literal.toString().replaceAll("[~\\\\]\"", "\\\\\"") + "\"";

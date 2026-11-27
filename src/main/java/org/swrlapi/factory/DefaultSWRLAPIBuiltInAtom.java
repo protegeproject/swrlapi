@@ -1,5 +1,6 @@
 package org.swrlapi.factory;
 
+import org.checkerframework.checker.nullness.qual.Nullable;
 import org.checkerframework.checker.nullness.qual.NonNull;
 import org.semanticweb.owlapi.model.IRI;
 import org.swrlapi.builtins.arguments.SWRLBuiltInArgument;
@@ -20,11 +21,11 @@ class DefaultSWRLAPIBuiltInAtom extends SWRLBuiltInAtomImpl implements SWRLAPIBu
 {
   private static final long serialVersionUID = 1L;
 
-  @NonNull private final String ruleName;
-  @NonNull private final IRI builtInIRI;
-  @NonNull private final String builtInPrefixedName;
-  @NonNull private List<@NonNull SWRLBuiltInArgument> arguments;
-  @NonNull private Set<@NonNull String> pathVariableNames = new HashSet<>();
+  private final @NonNull String ruleName;
+  private final @NonNull IRI builtInIRI;
+  private final @NonNull String builtInPrefixedName;
+  private @NonNull List<@NonNull SWRLBuiltInArgument> arguments;
+  private @NonNull Set<@NonNull String> pathVariableNames = new HashSet<>();
 
   private boolean sqwrlCollectionResultsUsed = false;
   private int builtInIndex = -1; // Index of this built-in atom in rule body; left-to-right, first built-in index is 0,
@@ -40,7 +41,7 @@ class DefaultSWRLAPIBuiltInAtom extends SWRLBuiltInAtomImpl implements SWRLAPIBu
     this.arguments = new ArrayList<>(arguments);
   }
 
-  @NonNull @Override public String getRuleName()
+  @Override public @NonNull String getRuleName()
   {
     return this.ruleName;
   }
@@ -50,17 +51,17 @@ class DefaultSWRLAPIBuiltInAtom extends SWRLBuiltInAtomImpl implements SWRLAPIBu
     this.arguments = arguments;
   }
 
-  @NonNull @Override public String getBuiltInPrefixedName()
+  @Override public @NonNull String getBuiltInPrefixedName()
   {
     return this.builtInPrefixedName;
   }
 
-  @NonNull @Override public IRI getBuiltInIRI()
+  @Override public @NonNull IRI getBuiltInIRI()
   {
     return this.builtInIRI;
   }
 
-  @NonNull @Override public List<@NonNull SWRLBuiltInArgument> getBuiltInArguments()
+  @Override public @NonNull List<@NonNull SWRLBuiltInArgument> getBuiltInArguments()
   {
     return Collections.unmodifiableList(this.arguments);
   }
@@ -80,7 +81,7 @@ class DefaultSWRLAPIBuiltInAtom extends SWRLBuiltInAtomImpl implements SWRLAPIBu
     this.builtInIndex = builtInIndex;
   }
 
-  @NonNull @Override public Set<@NonNull String> getPathVariableNames()
+  @Override public @NonNull Set<@NonNull String> getPathVariableNames()
   {
     return Collections.unmodifiableSet(this.pathVariableNames);
   }
@@ -131,7 +132,7 @@ class DefaultSWRLAPIBuiltInAtom extends SWRLBuiltInAtomImpl implements SWRLAPIBu
     return false;
   }
 
-  @NonNull @Override public Set<@NonNull String> getUnboundArgumentVariableNames() throws SWRLBuiltInException
+  @Override public @NonNull Set<@NonNull String> getUnboundArgumentVariableNames() throws SWRLBuiltInException
   {
     Set<@NonNull String> unboundArgumentVariablePrefixNames = new HashSet<>();
     for (SWRLBuiltInArgument argument : this.arguments) {
@@ -141,7 +142,7 @@ class DefaultSWRLAPIBuiltInAtom extends SWRLBuiltInAtomImpl implements SWRLAPIBu
     return unboundArgumentVariablePrefixNames;
   }
 
-  @NonNull @Override public String getArgumentVariableName(int argumentNumber) throws SWRLBuiltInException
+  @Override public @NonNull String getArgumentVariableName(int argumentNumber) throws SWRLBuiltInException
   {
     checkArgumentNumber(argumentNumber);
 
@@ -151,7 +152,7 @@ class DefaultSWRLAPIBuiltInAtom extends SWRLBuiltInAtomImpl implements SWRLAPIBu
     return this.arguments.get(argumentNumber).asVariable().getVariableName();
   }
 
-  @NonNull @Override public List<@NonNull String> getArgumentsVariableNames() throws SWRLBuiltInException
+  @Override public @NonNull List<@NonNull String> getArgumentsVariableNames() throws SWRLBuiltInException
   {
     List<@NonNull String> argumentsVariablePrefixNames = new ArrayList<>();
     for (SWRLBuiltInArgument argument : this.arguments) {
@@ -161,7 +162,7 @@ class DefaultSWRLAPIBuiltInAtom extends SWRLBuiltInAtomImpl implements SWRLAPIBu
     return argumentsVariablePrefixNames;
   }
 
-  @NonNull @Override public List<@NonNull String> getArgumentsVariableNamesExceptFirst() throws SWRLBuiltInException
+  @Override public @NonNull List<@NonNull String> getArgumentsVariableNamesExceptFirst() throws SWRLBuiltInException
   {
     List<@NonNull String> result = new ArrayList<>();
     int argumentCount = 0;
@@ -199,7 +200,7 @@ class DefaultSWRLAPIBuiltInAtom extends SWRLBuiltInAtomImpl implements SWRLAPIBu
       throw new SWRLAPIException("invalid (0-offset) argument #" + argumentNumber);
   }
 
-  @Override public boolean equals(Object o)
+  @Override public boolean equals(@Nullable Object o)
   {
     if (this == o)
       return true;

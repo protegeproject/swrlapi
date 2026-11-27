@@ -43,7 +43,7 @@ Use sibling checkouts of the parent, library, engine, example, integration tests
 and build project on `protege-6`. From their workspace root:
 
 ```sh
-mvn -B -f swrlapi-project/pom.xml -Pcore,static-analysis clean verify
+mvn -B -f swrlapi-project/pom.xml -Pcore,nullness,static-analysis clean verify
 ```
 
 The core gate includes public rule/query/reasoner integration tests and needs no

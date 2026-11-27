@@ -18,7 +18,7 @@ class DefaultSQWRLDatatypeResultValue extends DefaultSQWRLEntityResultValue impl
     return true;
   }
 
-  @NonNull @Override public SQWRLDatatypeResultValue asDatatypeResult() throws SQWRLException
+  @Override public @NonNull SQWRLDatatypeResultValue asDatatypeResult() throws SQWRLException
   {
     return this;
   }

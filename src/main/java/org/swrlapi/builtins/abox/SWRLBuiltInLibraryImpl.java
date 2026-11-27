@@ -75,11 +75,13 @@ public class SWRLBuiltInLibraryImpl extends AbstractSWRLBuiltInLibrary
           if (outputMultiValueArguments.isEmpty())
             return true; // We have a match and there are no unbound arguments - return immediately
           else { // We have a match so update any unbound arguments with the matched values
-            if (outputMultiValueArguments.containsKey(0))
-              outputMultiValueArguments.get(0).addArgument(createClassExpressionBuiltInArgument(candidateValue1));
+            SWRLMultiValueVariableBuiltInArgument outputArgument0 = outputMultiValueArguments.get(0);
+            if (outputArgument0 != null)
+              outputArgument0.addArgument(createClassExpressionBuiltInArgument(candidateValue1));
 
-            if (outputMultiValueArguments.containsKey(1))
-              outputMultiValueArguments.get(1).addArgument(createNamedIndividualBuiltInArgument(candidateValue2));
+            SWRLMultiValueVariableBuiltInArgument outputArgument1 = outputMultiValueArguments.get(1);
+            if (outputArgument1 != null)
+              outputArgument1.addArgument(createNamedIndividualBuiltInArgument(candidateValue2));
           }
         }
       }
@@ -111,11 +113,13 @@ public class SWRLBuiltInLibraryImpl extends AbstractSWRLBuiltInLibrary
           if (outputMultiValueArguments.isEmpty())
             return true; // We have a match and there are no unbound arguments - return immediately
           else { // We have a match so update any unbound arguments with the matched values
-            if (outputMultiValueArguments.containsKey(0))
-              outputMultiValueArguments.get(0).addArgument(createNamedIndividualBuiltInArgument(candidateValue1));
+            SWRLMultiValueVariableBuiltInArgument outputArgument0 = outputMultiValueArguments.get(0);
+            if (outputArgument0 != null)
+              outputArgument0.addArgument(createNamedIndividualBuiltInArgument(candidateValue1));
 
-            if (outputMultiValueArguments.containsKey(1))
-              outputMultiValueArguments.get(1).addArgument(createNamedIndividualBuiltInArgument(candidateValue2));
+            SWRLMultiValueVariableBuiltInArgument outputArgument1 = outputMultiValueArguments.get(1);
+            if (outputArgument1 != null)
+              outputArgument1.addArgument(createNamedIndividualBuiltInArgument(candidateValue2));
           }
         }
       }
@@ -147,11 +151,13 @@ public class SWRLBuiltInLibraryImpl extends AbstractSWRLBuiltInLibrary
           if (outputMultiValueArguments.isEmpty())
             return true; // We have a match and there are no unbound arguments - return immediately
           else { // We have a match so update any unbound arguments with the matched values
-            if (outputMultiValueArguments.containsKey(0))
-              outputMultiValueArguments.get(0).addArgument(createNamedIndividualBuiltInArgument(candidateValue1));
+            SWRLMultiValueVariableBuiltInArgument outputArgument0 = outputMultiValueArguments.get(0);
+            if (outputArgument0 != null)
+              outputArgument0.addArgument(createNamedIndividualBuiltInArgument(candidateValue1));
 
-            if (outputMultiValueArguments.containsKey(1))
-              outputMultiValueArguments.get(1).addArgument(createNamedIndividualBuiltInArgument(candidateValue2));
+            SWRLMultiValueVariableBuiltInArgument outputArgument1 = outputMultiValueArguments.get(1);
+            if (outputArgument1 != null)
+              outputArgument1.addArgument(createNamedIndividualBuiltInArgument(candidateValue2));
           }
         }
       }
@@ -184,15 +190,17 @@ public class SWRLBuiltInLibraryImpl extends AbstractSWRLBuiltInLibrary
           if (outputMultiValueArguments.isEmpty())
             return true; // We have a match and there are no unbound arguments - return immediately
           else { // We have a match so update any unbound arguments with the matched values
-            if (outputMultiValueArguments.containsKey(0))
-              outputMultiValueArguments.get(0).addArgument(createNamedIndividualBuiltInArgument(candidateValue1));
+            SWRLMultiValueVariableBuiltInArgument outputArgument0 = outputMultiValueArguments.get(0);
+            if (outputArgument0 != null)
+              outputArgument0.addArgument(createNamedIndividualBuiltInArgument(candidateValue1));
 
-            if (outputMultiValueArguments.containsKey(1))
-              outputMultiValueArguments.get(1)
-                .addArgument(createObjectPropertyExpressionBuiltInArgument(candidateValue2));
+            SWRLMultiValueVariableBuiltInArgument outputArgument1 = outputMultiValueArguments.get(1);
+            if (outputArgument1 != null)
+              outputArgument1.addArgument(createObjectPropertyExpressionBuiltInArgument(candidateValue2));
 
-            if (outputMultiValueArguments.containsKey(2))
-              outputMultiValueArguments.get(2).addArgument(createNamedIndividualBuiltInArgument(candidateValue3));
+            SWRLMultiValueVariableBuiltInArgument outputArgument2 = outputMultiValueArguments.get(2);
+            if (outputArgument2 != null)
+              outputArgument2.addArgument(createNamedIndividualBuiltInArgument(candidateValue3));
           }
         }
       }
@@ -225,15 +233,17 @@ public class SWRLBuiltInLibraryImpl extends AbstractSWRLBuiltInLibrary
           if (outputMultiValueArguments.isEmpty())
             return true; // We have a match and there are no unbound arguments - return immediately
           else { // We have a match so update any unbound arguments with the matched values
-            if (outputMultiValueArguments.containsKey(0))
-              outputMultiValueArguments.get(0).addArgument(createNamedIndividualBuiltInArgument(candidateValue1));
+            SWRLMultiValueVariableBuiltInArgument outputArgument0 = outputMultiValueArguments.get(0);
+            if (outputArgument0 != null)
+              outputArgument0.addArgument(createNamedIndividualBuiltInArgument(candidateValue1));
 
-            if (outputMultiValueArguments.containsKey(1))
-              outputMultiValueArguments.get(1)
-                .addArgument(createObjectPropertyExpressionBuiltInArgument(candidateValue2));
+            SWRLMultiValueVariableBuiltInArgument outputArgument1 = outputMultiValueArguments.get(1);
+            if (outputArgument1 != null)
+              outputArgument1.addArgument(createObjectPropertyExpressionBuiltInArgument(candidateValue2));
 
-            if (outputMultiValueArguments.containsKey(2))
-              outputMultiValueArguments.get(2).addArgument(createNamedIndividualBuiltInArgument(candidateValue3));
+            SWRLMultiValueVariableBuiltInArgument outputArgument2 = outputMultiValueArguments.get(2);
+            if (outputArgument2 != null)
+              outputArgument2.addArgument(createNamedIndividualBuiltInArgument(candidateValue3));
           }
         }
       }
@@ -266,15 +276,17 @@ public class SWRLBuiltInLibraryImpl extends AbstractSWRLBuiltInLibrary
           if (outputMultiValueArguments.isEmpty())
             return true; // We have a match and there are no unbound arguments - return immediately
           else { // We have a match so update any unbound arguments with the matched values
-            if (outputMultiValueArguments.containsKey(0))
-              outputMultiValueArguments.get(0).addArgument(createNamedIndividualBuiltInArgument(candidateValue1));
+            SWRLMultiValueVariableBuiltInArgument outputArgument0 = outputMultiValueArguments.get(0);
+            if (outputArgument0 != null)
+              outputArgument0.addArgument(createNamedIndividualBuiltInArgument(candidateValue1));
 
-            if (outputMultiValueArguments.containsKey(1))
-              outputMultiValueArguments.get(1)
-                .addArgument(createDataPropertyExpressionBuiltInArgument(candidateValue2));
+            SWRLMultiValueVariableBuiltInArgument outputArgument1 = outputMultiValueArguments.get(1);
+            if (outputArgument1 != null)
+              outputArgument1.addArgument(createDataPropertyExpressionBuiltInArgument(candidateValue2));
 
-            if (outputMultiValueArguments.containsKey(2))
-              outputMultiValueArguments.get(2).addArgument(createLiteralBuiltInArgument(candidateValue3));
+            SWRLMultiValueVariableBuiltInArgument outputArgument2 = outputMultiValueArguments.get(2);
+            if (outputArgument2 != null)
+              outputArgument2.addArgument(createLiteralBuiltInArgument(candidateValue3));
           }
         }
       }
@@ -307,15 +319,17 @@ public class SWRLBuiltInLibraryImpl extends AbstractSWRLBuiltInLibrary
           if (outputMultiValueArguments.isEmpty())
             return true; // We have a match and there are no unbound arguments - return immediately
           else { // We have a match so update any unbound arguments with the matched values
-            if (outputMultiValueArguments.containsKey(0))
-              outputMultiValueArguments.get(0).addArgument(createNamedIndividualBuiltInArgument(candidateValue1));
+            SWRLMultiValueVariableBuiltInArgument outputArgument0 = outputMultiValueArguments.get(0);
+            if (outputArgument0 != null)
+              outputArgument0.addArgument(createNamedIndividualBuiltInArgument(candidateValue1));
 
-            if (outputMultiValueArguments.containsKey(1))
-              outputMultiValueArguments.get(1)
-                .addArgument(createDataPropertyExpressionBuiltInArgument(candidateValue2));
+            SWRLMultiValueVariableBuiltInArgument outputArgument1 = outputMultiValueArguments.get(1);
+            if (outputArgument1 != null)
+              outputArgument1.addArgument(createDataPropertyExpressionBuiltInArgument(candidateValue2));
 
-            if (outputMultiValueArguments.containsKey(2))
-              outputMultiValueArguments.get(2).addArgument(createLiteralBuiltInArgument(candidateValue3));
+            SWRLMultiValueVariableBuiltInArgument outputArgument2 = outputMultiValueArguments.get(2);
+            if (outputArgument2 != null)
+              outputArgument2.addArgument(createLiteralBuiltInArgument(candidateValue3));
           }
         }
       }

@@ -26,8 +26,8 @@ public class SWRLBuiltInLibraryImpl extends AbstractSWRLBuiltInLibrary
   private static final String[] BUILT_IN_NAMES = { "makeOWLClass", "makeOWLIndividual", "makeOWLThing",
     "createOWLThing", "invokeSWRLBuiltIn" };
 
-  @NonNull private final Map<@NonNull String, @NonNull OWLClass> classInvocationMap;
-  @NonNull private final Map<@NonNull String, @NonNull OWLNamedIndividual> individualInvocationMap;
+  private final @NonNull Map<@NonNull String, @NonNull OWLClass> classInvocationMap;
+  private final @NonNull Map<@NonNull String, @NonNull OWLNamedIndividual> individualInvocationMap;
 
   public SWRLBuiltInLibraryImpl()
   {

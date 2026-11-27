@@ -42,8 +42,8 @@ import java.util.stream.Collectors;
 
 public class DefaultSQWRLResultValueFactory implements SQWRLResultValueFactory
 {
-  @NonNull private final IRIResolver iriResolver;
-  @NonNull private final OWLLiteralFactory owlLiteralFactory;
+  private final @NonNull IRIResolver iriResolver;
+  private final @NonNull OWLLiteralFactory owlLiteralFactory;
 
   public DefaultSQWRLResultValueFactory(@NonNull IRIResolver iriResolver)
   {
@@ -51,12 +51,12 @@ public class DefaultSQWRLResultValueFactory implements SQWRLResultValueFactory
     this.owlLiteralFactory = SWRLAPIInternalFactory.createOWLLiteralFactory();
   }
 
-  @NonNull @Override public SQWRLClassResultValue getClassValue(@NonNull SWRLClassBuiltInArgument classArgument)
+  @Override public @NonNull SQWRLClassResultValue getClassValue(@NonNull SWRLClassBuiltInArgument classArgument)
   {
     return getClassValue(classArgument.getIRI());
   }
 
-  @NonNull @Override public SQWRLClassResultValue getClassValue(@NonNull IRI classIRI)
+  @Override public @NonNull SQWRLClassResultValue getClassValue(@NonNull IRI classIRI)
   {
     String prefixedName = iri2PrefixedName(classIRI);
     String shortForm = iri2ShortForm(classIRI);
@@ -64,7 +64,7 @@ public class DefaultSQWRLResultValueFactory implements SQWRLResultValueFactory
     return new DefaultSQWRLClassResultValue(classIRI, prefixedName, shortForm);
   }
 
-  @NonNull @Override public SQWRLClassExpressionResultValue getClassExpressionValue(
+  @Override public @NonNull SQWRLClassExpressionResultValue getClassExpressionValue(
     @NonNull SWRLClassExpressionBuiltInArgument classExpressionArgument)
   {
     OWLClassExpression ce = classExpressionArgument.getOWLClassExpression();
@@ -73,7 +73,7 @@ public class DefaultSQWRLResultValueFactory implements SQWRLResultValueFactory
     return new DefaultSQWRLClassExpressionResultValue(rendering);
   }
 
-  @NonNull @Override public SQWRLNamedIndividualResultValue getNamedIndividualValue(
+  @Override public @NonNull SQWRLNamedIndividualResultValue getNamedIndividualValue(
     @NonNull SWRLNamedIndividualBuiltInArgument individualArgument)
   {
     String prefixedName = iri2PrefixedName(individualArgument.getIRI());
@@ -82,7 +82,7 @@ public class DefaultSQWRLResultValueFactory implements SQWRLResultValueFactory
     return new DefaultSQWRLNamedIndividualResultValue(individualArgument.getIRI(), prefixedName, shortForm);
   }
 
-  @NonNull @Override public SQWRLNamedIndividualResultValue getNamedIndividualValue(@NonNull IRI individualIRI)
+  @Override public @NonNull SQWRLNamedIndividualResultValue getNamedIndividualValue(@NonNull IRI individualIRI)
   {
     String prefixedName = iri2PrefixedName(individualIRI);
     String shortForm = iri2ShortForm(individualIRI);
@@ -90,13 +90,13 @@ public class DefaultSQWRLResultValueFactory implements SQWRLResultValueFactory
     return new DefaultSQWRLNamedIndividualResultValue(individualIRI, prefixedName, shortForm);
   }
 
-  @NonNull @Override public SQWRLObjectPropertyResultValue getObjectPropertyValue(
+  @Override public @NonNull SQWRLObjectPropertyResultValue getObjectPropertyValue(
     @NonNull SWRLObjectPropertyBuiltInArgument objectPropertyArgument)
   {
     return getObjectPropertyValue(objectPropertyArgument.getIRI());
   }
 
-  @NonNull @Override public SQWRLObjectPropertyResultValue getObjectPropertyValue(@NonNull IRI propertyIRI)
+  @Override public @NonNull SQWRLObjectPropertyResultValue getObjectPropertyValue(@NonNull IRI propertyIRI)
   {
     String prefixedName = iri2PrefixedName(propertyIRI);
     String shortForm = iri2ShortForm(propertyIRI);
@@ -104,7 +104,7 @@ public class DefaultSQWRLResultValueFactory implements SQWRLResultValueFactory
     return new DefaultSQWRLObjectPropertyResultValue(propertyIRI, prefixedName, shortForm);
   }
 
-  @NonNull @Override public SQWRLObjectPropertyExpressionResultValue getObjectPropertyExpressionValue(
+  @Override public @NonNull SQWRLObjectPropertyExpressionResultValue getObjectPropertyExpressionValue(
     SWRLObjectPropertyExpressionBuiltInArgument objectPropertyExpressionArgument)
   {
     OWLObjectPropertyExpression pe = objectPropertyExpressionArgument.getOWLObjectPropertyExpression();
@@ -113,7 +113,7 @@ public class DefaultSQWRLResultValueFactory implements SQWRLResultValueFactory
     return new DefaultSQWRLObjectPropertyExpressionResultValue(rendering);
   }
 
-  @NonNull @Override public SQWRLDataPropertyResultValue getDataPropertyValue(
+  @Override public @NonNull SQWRLDataPropertyResultValue getDataPropertyValue(
     @NonNull SWRLDataPropertyBuiltInArgument dataPropertyArgument)
   {
     String prefixedName = iri2PrefixedName(dataPropertyArgument.getIRI());
@@ -122,7 +122,7 @@ public class DefaultSQWRLResultValueFactory implements SQWRLResultValueFactory
     return new DefaultSQWRLDataPropertyResultValue(dataPropertyArgument.getIRI(), prefixedName, shortForm);
   }
 
-  @NonNull @Override public SQWRLDataPropertyResultValue getDataPropertyValue(@NonNull IRI propertyIRI)
+  @Override public @NonNull SQWRLDataPropertyResultValue getDataPropertyValue(@NonNull IRI propertyIRI)
   {
     String prefixedName = iri2PrefixedName(propertyIRI);
     String shortForm = iri2ShortForm(propertyIRI);
@@ -130,7 +130,7 @@ public class DefaultSQWRLResultValueFactory implements SQWRLResultValueFactory
     return new DefaultSQWRLDataPropertyResultValue(propertyIRI, prefixedName, shortForm);
   }
 
-  @NonNull @Override public SQWRLDataPropertyExpressionResultValue getDataPropertyExpressionValue(
+  @Override public @NonNull SQWRLDataPropertyExpressionResultValue getDataPropertyExpressionValue(
     SWRLDataPropertyExpressionBuiltInArgument dataPropertyExpressionArgument)
   {
     OWLDataPropertyExpression pe = dataPropertyExpressionArgument.getOWLDataPropertyExpression();
@@ -139,7 +139,7 @@ public class DefaultSQWRLResultValueFactory implements SQWRLResultValueFactory
     return new DefaultSQWRLDataPropertyExpressionResultValue(rendering);
   }
 
-  @NonNull @Override public SQWRLAnnotationPropertyResultValue getAnnotationPropertyValue(
+  @Override public @NonNull SQWRLAnnotationPropertyResultValue getAnnotationPropertyValue(
     @NonNull SWRLAnnotationPropertyBuiltInArgument annotationPropertyArgument)
   {
     String prefixedName = iri2PrefixedName(annotationPropertyArgument.getIRI());
@@ -148,7 +148,7 @@ public class DefaultSQWRLResultValueFactory implements SQWRLResultValueFactory
     return new DefaultSQWRLAnnotationPropertyResultValue(annotationPropertyArgument.getIRI(), prefixedName, shortForm);
   }
 
-  @NonNull @Override public SQWRLAnnotationPropertyResultValue getAnnotationPropertyValue(@NonNull IRI propertyIRI)
+  @Override public @NonNull SQWRLAnnotationPropertyResultValue getAnnotationPropertyValue(@NonNull IRI propertyIRI)
   {
     String prefixedName = iri2PrefixedName(propertyIRI);
     String shortForm = iri2ShortForm(propertyIRI);
@@ -156,7 +156,7 @@ public class DefaultSQWRLResultValueFactory implements SQWRLResultValueFactory
     return new DefaultSQWRLAnnotationPropertyResultValue(propertyIRI, prefixedName, shortForm);
   }
 
-  @NonNull @Override public SQWRLDatatypeResultValue getDatatypeValue(SWRLDatatypeBuiltInArgument datatypeArgument)
+  @Override public @NonNull SQWRLDatatypeResultValue getDatatypeValue(SWRLDatatypeBuiltInArgument datatypeArgument)
   {
     IRI propertyIRI = datatypeArgument.getOWLDatatype().getIRI();
     String prefixedName = iri2PrefixedName(propertyIRI);
@@ -165,7 +165,7 @@ public class DefaultSQWRLResultValueFactory implements SQWRLResultValueFactory
     return new DefaultSQWRLDatatypeResultValue(propertyIRI, prefixedName, shortForm);
   }
 
-  @NonNull @Override public SQWRLDatatypeResultValue getDatatypeValue(IRI propertyIRI)
+  @Override public @NonNull SQWRLDatatypeResultValue getDatatypeValue(IRI propertyIRI)
   {
     String prefixedName = iri2PrefixedName(propertyIRI);
     String shortForm = iri2ShortForm(propertyIRI);
@@ -173,104 +173,104 @@ public class DefaultSQWRLResultValueFactory implements SQWRLResultValueFactory
     return new DefaultSQWRLDatatypeResultValue(propertyIRI, prefixedName, shortForm);
   }
 
-  @NonNull @Override public SQWRLLiteralResultValue getLiteralValue(byte b)
+  @Override public @NonNull SQWRLLiteralResultValue getLiteralValue(byte b)
   {
     return new DefaultSQWRLLiteralResultValue(getOWLLiteralFactory().getOWLLiteral(b),
       XSDVocabulary.BYTE.getPrefixedName());
   }
 
-  @NonNull @Override public SQWRLLiteralResultValue getLiteralValue(short s)
+  @Override public @NonNull SQWRLLiteralResultValue getLiteralValue(short s)
   {
     return new DefaultSQWRLLiteralResultValue(getOWLLiteralFactory().getOWLLiteral(s),
       XSDVocabulary.SHORT.getPrefixedName());
   }
 
-  @NonNull @Override public SQWRLLiteralResultValue getLiteralValue(int i)
+  @Override public @NonNull SQWRLLiteralResultValue getLiteralValue(int i)
   {
     return new DefaultSQWRLLiteralResultValue(getOWLLiteralFactory().getOWLLiteral(i),
       XSDVocabulary.INT.getPrefixedName());
   }
 
-  @NonNull @Override public SQWRLLiteralResultValue getLiteralValue(long l)
+  @Override public @NonNull SQWRLLiteralResultValue getLiteralValue(long l)
   {
     return new DefaultSQWRLLiteralResultValue(getOWLLiteralFactory().getOWLLiteral(l),
       XSDVocabulary.LONG.getPrefixedName());
   }
 
-  @NonNull @Override public SQWRLLiteralResultValue getLiteralValue(float f)
+  @Override public @NonNull SQWRLLiteralResultValue getLiteralValue(float f)
   {
     return new DefaultSQWRLLiteralResultValue(getOWLLiteralFactory().getOWLLiteral(f),
       XSDVocabulary.FLOAT.getPrefixedName());
   }
 
-  @NonNull @Override public SQWRLLiteralResultValue getLiteralValue(double d)
+  @Override public @NonNull SQWRLLiteralResultValue getLiteralValue(double d)
   {
     return new DefaultSQWRLLiteralResultValue(getOWLLiteralFactory().getOWLLiteral(d),
       XSDVocabulary.DOUBLE.getPrefixedName());
   }
 
-  @NonNull @Override public SQWRLLiteralResultValue getLiteralValue(@NonNull String s)
+  @Override public @NonNull SQWRLLiteralResultValue getLiteralValue(@NonNull String s)
   {
     return new DefaultSQWRLLiteralResultValue(getOWLLiteralFactory().getOWLLiteral(s),
       XSDVocabulary.STRING.getPrefixedName());
   }
 
-  @NonNull @Override public SQWRLLiteralResultValue getLiteralValue(@NonNull BigDecimal d)
+  @Override public @NonNull SQWRLLiteralResultValue getLiteralValue(@NonNull BigDecimal d)
   {
     return new DefaultSQWRLLiteralResultValue(getOWLLiteralFactory().getOWLLiteral(d),
       XSDVocabulary.DECIMAL.getPrefixedName());
   }
 
-  @NonNull @Override public SQWRLLiteralResultValue getLiteralValue(@NonNull BigInteger i)
+  @Override public @NonNull SQWRLLiteralResultValue getLiteralValue(@NonNull BigInteger i)
   {
     return new DefaultSQWRLLiteralResultValue(getOWLLiteralFactory().getOWLLiteral(i),
       XSDVocabulary.INTEGER.getPrefixedName());
   }
 
-  @NonNull @Override public SQWRLLiteralResultValue getLiteralValue(boolean b)
+  @Override public @NonNull SQWRLLiteralResultValue getLiteralValue(boolean b)
   {
     return new DefaultSQWRLLiteralResultValue(getOWLLiteralFactory().getOWLLiteral(b),
       XSDVocabulary.BOOLEAN.getPrefixedName());
   }
 
-  @NonNull @Override public SQWRLLiteralResultValue getLiteralValue(@NonNull URI uri)
+  @Override public @NonNull SQWRLLiteralResultValue getLiteralValue(@NonNull URI uri)
   {
     return new DefaultSQWRLLiteralResultValue(getOWLLiteralFactory().getOWLLiteral(uri),
       XSDVocabulary.ANY_URI.getPrefixedName());
   }
 
-  @NonNull @Override public SQWRLLiteralResultValue getLiteralValue(@NonNull XSDTime time)
+  @Override public @NonNull SQWRLLiteralResultValue getLiteralValue(@NonNull XSDTime time)
   {
     return new DefaultSQWRLLiteralResultValue(getOWLLiteralFactory().getOWLLiteral(time),
       XSDVocabulary.TIME.getPrefixedName());
   }
 
-  @NonNull @Override public SQWRLLiteralResultValue getLiteralValue(@NonNull XSDDate date)
+  @Override public @NonNull SQWRLLiteralResultValue getLiteralValue(@NonNull XSDDate date)
   {
     return new DefaultSQWRLLiteralResultValue(getOWLLiteralFactory().getOWLLiteral(date),
       XSDVocabulary.DATE.getPrefixedName());
   }
 
-  @NonNull @Override public SQWRLLiteralResultValue getLiteralValue(@NonNull XSDDateTime dateTime)
+  @Override public @NonNull SQWRLLiteralResultValue getLiteralValue(@NonNull XSDDateTime dateTime)
   {
     return new DefaultSQWRLLiteralResultValue(getOWLLiteralFactory().getOWLLiteral(dateTime),
       XSDVocabulary.DATE_TIME.getPrefixedName());
   }
 
-  @NonNull @Override public SQWRLLiteralResultValue getLiteralValue(@NonNull XSDDuration duration)
+  @Override public @NonNull SQWRLLiteralResultValue getLiteralValue(@NonNull XSDDuration duration)
   {
     return new DefaultSQWRLLiteralResultValue(getOWLLiteralFactory().getOWLLiteral(duration),
       XSDVocabulary.DURATION.getPrefixedName());
   }
 
-  @NonNull @Override public SQWRLLiteralResultValue getLiteralValue(@NonNull OWLLiteral literal)
+  @Override public @NonNull SQWRLLiteralResultValue getLiteralValue(@NonNull OWLLiteral literal)
   {
     IRI datatypeIRI = literal.getDatatype().getIRI();
 
     return new DefaultSQWRLLiteralResultValue(literal, iri2PrefixedName(datatypeIRI));
   }
 
-  @NonNull @Override public SQWRLLiteralResultValue createLeastNarrowNumericLiteralValue(double value,
+  @Override public @NonNull SQWRLLiteralResultValue createLeastNarrowNumericLiteralValue(double value,
     @NonNull List<@NonNull SQWRLLiteralResultValue> inputResultValues)
   {
     List<@NonNull OWLLiteral> numericLiterals = inputResultValues.stream().filter(Literal::isNumeric)
@@ -281,7 +281,7 @@ public class DefaultSQWRLResultValueFactory implements SQWRLResultValueFactory
     return getLiteralValue(literal);
   }
 
-  @NonNull private String iri2PrefixedName(IRI iri)
+  private @NonNull String iri2PrefixedName(IRI iri)
   {
     Optional<@NonNull String> prefixedName = this.iriResolver.iri2PrefixedName(iri);
 
@@ -291,7 +291,7 @@ public class DefaultSQWRLResultValueFactory implements SQWRLResultValueFactory
       throw new IllegalArgumentException("could not get prefixed name for IRI " + iri);
   }
 
-  @NonNull private String iri2ShortForm(IRI iri)
+  private @NonNull String iri2ShortForm(IRI iri)
   {
     Optional<@NonNull String> shortshortForm = this.iriResolver.iri2ShortForm(iri);
 
@@ -301,12 +301,12 @@ public class DefaultSQWRLResultValueFactory implements SQWRLResultValueFactory
       throw new IllegalArgumentException("could not get short form for IRI " + iri);
   }
 
-  @NonNull private OWLLiteralFactory getOWLLiteralFactory()
+  private @NonNull OWLLiteralFactory getOWLLiteralFactory()
   {
     return this.owlLiteralFactory;
   }
 
-  @NonNull private IRIResolver getIRIResolver()
+  private @NonNull IRIResolver getIRIResolver()
   {
     return this.iriResolver;
   }

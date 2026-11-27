@@ -67,16 +67,16 @@ public class SWRLRuleEditorDialog extends JDialog implements SWRLAPIView
   private static final int RULE_EDIT_AREA_COLUMNS = 20;
   private static final int RULE_EDIT_AREA_ROWS = 60;
 
-  @NonNull private final SWRLRuleEngineModel swrlRuleEngineModel;
-  @NonNull private final SWRLRuleEngineDialogManager dialogManager;
-  @NonNull private final SWRLRuleEditorInitialDialogState initialDialogState = new SWRLRuleEditorInitialDialogState();
-  @NonNull private final JTextField ruleNameTextField, commentTextField, statusTextField;
-  @NonNull private final JTextArea ruleTextTextArea;
-  @NonNull private final JButton saveButton, cancelButton;
-  @NonNull private final Border loweredBevelBorder;
-  @NonNull private final Border yellowBorder;
+  private final @NonNull SWRLRuleEngineModel swrlRuleEngineModel;
+  private final @NonNull SWRLRuleEngineDialogManager dialogManager;
+  private final @NonNull SWRLRuleEditorInitialDialogState initialDialogState = new SWRLRuleEditorInitialDialogState();
+  private final @NonNull JTextField ruleNameTextField, commentTextField, statusTextField;
+  private final @NonNull JTextArea ruleTextTextArea;
+  private final @NonNull JButton saveButton, cancelButton;
+  private final @NonNull Border loweredBevelBorder;
+  private final @NonNull Border yellowBorder;
 
-  @NonNull private Optional<@NonNull SWRLRuleEditorAutoCompleteState> autoCompleteState = Optional.<@NonNull SWRLRuleEditorAutoCompleteState>empty(); // Present if auto-complete
+  private @NonNull Optional<@NonNull SWRLRuleEditorAutoCompleteState> autoCompleteState = Optional.<@NonNull SWRLRuleEditorAutoCompleteState>empty(); // Present if auto-complete
   private boolean editMode = false;
 
   public SWRLRuleEditorDialog(@NonNull SWRLRuleEngineModel swrlRuleEngineModel,
@@ -331,7 +331,7 @@ public class SWRLRuleEditorDialog extends JDialog implements SWRLAPIView
     }
   }
 
-  @NonNull private List<@NonNull String> getExpansions(@NonNull String prefix)
+  private @NonNull List<@NonNull String> getExpansions(@NonNull String prefix)
   {
     List<@NonNull String> expansions = new ArrayList<>();
 
@@ -341,7 +341,7 @@ public class SWRLRuleEditorDialog extends JDialog implements SWRLAPIView
     return expansions;
   }
 
-  @NonNull private SWRLAutoCompleter createSWRLAutoCompleter()
+  private @NonNull SWRLAutoCompleter createSWRLAutoCompleter()
   {
     return this.swrlRuleEngineModel.createSWRLAutoCompleter();
   }
@@ -376,34 +376,34 @@ public class SWRLRuleEditorDialog extends JDialog implements SWRLAPIView
     this.statusTextField.setText(status);
   }
 
-  @NonNull private String getRuleName()
+  private @NonNull String getRuleName()
   {
     return this.ruleNameTextField.getText().trim();
   }
 
-  @NonNull private String getComment()
+  private @NonNull String getComment()
   {
     return this.commentTextField.getText().trim();
   }
 
-  @NonNull private String getRuleText()
+  private @NonNull String getRuleText()
   { // We replace the Unicode characters when parsing
     return this.ruleTextTextArea.getText().replaceAll(Character.toString(SWRLParser.RING_CHAR), ".");
   }
 
-  @NonNull private SWRLRuleEngine getSWRLRuleEngine()
+  private @NonNull SWRLRuleEngine getSWRLRuleEngine()
   {
     return this.swrlRuleEngineModel.getSWRLRuleEngine();
   }
 
-  @NonNull private SWRLRuleEngineModel getSWRLRuleEngineModel()
+  private @NonNull SWRLRuleEngineModel getSWRLRuleEngineModel()
   {
     return this.swrlRuleEngineModel;
   }
 
-  @NonNull private SWRLRuleEditorInitialDialogState getInitialDialogState() { return this.initialDialogState; }
+  private @NonNull SWRLRuleEditorInitialDialogState getInitialDialogState() { return this.initialDialogState; }
 
-  @NonNull private SWRLParser createSWRLParser()
+  private @NonNull SWRLParser createSWRLParser()
   {
     return this.swrlRuleEngineModel.createSWRLParser();
   }
@@ -413,7 +413,7 @@ public class SWRLRuleEditorDialog extends JDialog implements SWRLAPIView
     return this.swrlRuleEngineModel.getSWRLRulesTableModel();
   }
 
-  @NonNull private SWRLRuleEngineDialogManager getDialogManager()
+  private @NonNull SWRLRuleEngineDialogManager getDialogManager()
   {
     return this.dialogManager;
   }
@@ -466,7 +466,7 @@ public class SWRLRuleEditorDialog extends JDialog implements SWRLAPIView
 
   class CloseWindowListener extends WindowAdapter
   {
-    @NonNull private final Component parent;
+    private final @NonNull Component parent;
 
     public CloseWindowListener(@NonNull Component parent)
     {
@@ -481,7 +481,7 @@ public class SWRLRuleEditorDialog extends JDialog implements SWRLAPIView
 
   private class CancelSWRLRuleEditActionListener implements ActionListener
   {
-    @NonNull private final Component parent;
+    private final @NonNull Component parent;
 
     public CancelSWRLRuleEditActionListener(@NonNull Component parent)
     {
@@ -496,7 +496,7 @@ public class SWRLRuleEditorDialog extends JDialog implements SWRLAPIView
 
   private class SaveSWRLRuleActionListener implements ActionListener
   {
-    @NonNull private final Component parent;
+    private final @NonNull Component parent;
 
     public SaveSWRLRuleActionListener(@NonNull Component parent)
     {

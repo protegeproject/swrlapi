@@ -39,14 +39,14 @@ public class SWRLBuiltInLibraryImpl extends AbstractSWRLBuiltInLibrary
    * A collection can be uniquely identified by its query name and collection name. A unique key is generated from this
    * combination. If a collection is grouped, each group will be have a unique key generated.
    */
-  @NonNull private final Map<@NonNull String, @NonNull Map<@NonNull String, @NonNull Collection<@NonNull SWRLBuiltInArgument>>> collectionsMap;
+  private final @NonNull Map<@NonNull String, @NonNull Map<@NonNull String, @NonNull Collection<@NonNull SWRLBuiltInArgument>>> collectionsMap;
 
   /**
    * A map of collection keys to group size (which will be 0 for ungrouped collections)
    */
-  @NonNull private final Map<@NonNull String, @NonNull Integer> collectionGroupElementNumbersMap;
+  private final @NonNull Map<@NonNull String, @NonNull Integer> collectionGroupElementNumbersMap;
 
-  @NonNull private final Set<@NonNull String> setKeys, bagKeys;
+  private final @NonNull Set<@NonNull String> setKeys, bagKeys;
 
   public SWRLBuiltInLibraryImpl()
   {
@@ -1549,7 +1549,7 @@ public class SWRLBuiltInLibraryImpl extends AbstractSWRLBuiltInLibrary
    * *******************************************************************************************************************
    */
 
-  @NonNull private String getCollectionGroupKeyInMake(@NonNull List<@NonNull SWRLBuiltInArgument> arguments)
+  private @NonNull String getCollectionGroupKeyInMake(@NonNull List<@NonNull SWRLBuiltInArgument> arguments)
     throws SWRLBuiltInException
   {
     // The collection is the first argument, the element is the second; subsequent arguments (if any) are group elements
@@ -1704,7 +1704,7 @@ public class SWRLBuiltInLibraryImpl extends AbstractSWRLBuiltInLibrary
     return getCollection(queryName, collectionName, collectionGroupKey);
   }
 
-  @NonNull private List<@NonNull SWRLBuiltInArgument> getSortedListInSingleOperandCollectionOperation(
+  private @NonNull List<@NonNull SWRLBuiltInArgument> getSortedListInSingleOperandCollectionOperation(
     @NonNull List<@NonNull SWRLBuiltInArgument> arguments, int sourceCollectionArgumentNumber,
     int coreNumberOfArguments) throws SWRLBuiltInException
   {
@@ -1717,7 +1717,7 @@ public class SWRLBuiltInLibraryImpl extends AbstractSWRLBuiltInLibrary
 
   // We do not cache because only one built-in will typically perform an operation on a particular collection per query.
   // Note: currently implementations may modify the returned collection.
-  @NonNull private List<@NonNull SWRLBuiltInArgument> getSortedList(@NonNull String queryName,
+  private @NonNull List<@NonNull SWRLBuiltInArgument> getSortedList(@NonNull String queryName,
     @NonNull String collectionName, @NonNull String collectionGroupKey) throws SWRLBuiltInException
   {
     Collection<SWRLBuiltInArgument> collection = getCollection(queryName, collectionName, collectionGroupKey);
@@ -1727,7 +1727,7 @@ public class SWRLBuiltInLibraryImpl extends AbstractSWRLBuiltInLibrary
     return result;
   }
 
-  @NonNull private List<@NonNull SWRLBuiltInArgument> createBag(@NonNull String queryName,
+  private @NonNull List<@NonNull SWRLBuiltInArgument> createBag(@NonNull String queryName,
     @NonNull String collectionName, @NonNull String collectionGroupKey) throws SWRLBuiltInException
   {
     List<@NonNull SWRLBuiltInArgument> bag = new ArrayList<>();
@@ -1737,7 +1737,7 @@ public class SWRLBuiltInLibraryImpl extends AbstractSWRLBuiltInLibrary
     return bag;
   }
 
-  @NonNull private Set<@NonNull SWRLBuiltInArgument> createSet(@NonNull String queryName,
+  private @NonNull Set<@NonNull SWRLBuiltInArgument> createSet(@NonNull String queryName,
     @NonNull String collectionName, @NonNull String collectionGroupKey) throws SWRLBuiltInException
   {
     Set<@NonNull SWRLBuiltInArgument> set = new HashSet<>();
@@ -1747,7 +1747,7 @@ public class SWRLBuiltInLibraryImpl extends AbstractSWRLBuiltInLibrary
     return set;
   }
 
-  @NonNull private String getCollectionName(@NonNull List<@NonNull SWRLBuiltInArgument> arguments,
+  private @NonNull String getCollectionName(@NonNull List<@NonNull SWRLBuiltInArgument> arguments,
     int collectionArgumentNumber) throws SWRLBuiltInException
   {
     return getVariableName(collectionArgumentNumber, arguments);
@@ -1805,7 +1805,7 @@ public class SWRLBuiltInLibraryImpl extends AbstractSWRLBuiltInLibrary
     }
   }
 
-  @NonNull private Collection<@NonNull SWRLBuiltInArgument> getCollection(@NonNull String queryName,
+  private @NonNull Collection<@NonNull SWRLBuiltInArgument> getCollection(@NonNull String queryName,
     @NonNull String collectionName, @NonNull String collectionGroupKey) throws SWRLBuiltInException
   {
     String collectionKey = queryName + ":" + collectionName;
@@ -1864,12 +1864,12 @@ public class SWRLBuiltInLibraryImpl extends AbstractSWRLBuiltInLibrary
     return (collection instanceof Set<?>);
   }
 
-  @NonNull private String createCollectionKey(@NonNull String queryName, @NonNull String collectionName)
+  private @NonNull String createCollectionKey(@NonNull String queryName, @NonNull String collectionName)
   {
     return queryName + ":" + collectionName;
   }
 
-  @NonNull @SuppressWarnings("unused") private Collection<@NonNull SWRLBuiltInArgument> ungroupCollection(
+  @SuppressWarnings("unused") private @NonNull Collection<@NonNull SWRLBuiltInArgument> ungroupCollection(
     @NonNull String queryName, @NonNull String collectionName) throws SWRLBuiltInException
   {
     if (!isCollectionRecorded(queryName, collectionName))

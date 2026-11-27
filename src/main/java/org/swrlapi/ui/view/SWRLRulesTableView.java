@@ -48,11 +48,11 @@ public class SWRLRulesTableView extends JPanel implements SWRLAPIView
   private static final int COMMENT_COLUMN_PREFERRED_WIDTH = 200;
   private static final int COMMENT_COLUMN_MAX_WIDTH = 300;
 
-  @NonNull private final SWRLRuleEngineModel swrlRuleEngineModel;
-  @NonNull private final SWRLRulesAndSQWRLQueriesTableModel tableModel;
-  @NonNull private final SWRLRuleEngineDialogManager dialogManager;
-  @NonNull private final JTable swrlRulesTable;
-  @NonNull private final JButton newButton, cloneButton, editButton, deleteButton;
+  private final @NonNull SWRLRuleEngineModel swrlRuleEngineModel;
+  private final @NonNull SWRLRulesAndSQWRLQueriesTableModel tableModel;
+  private final @NonNull SWRLRuleEngineDialogManager dialogManager;
+  private final @NonNull JTable swrlRulesTable;
+  private final @NonNull JButton newButton, cloneButton, editButton, deleteButton;
 
   public SWRLRulesTableView(@NonNull SWRLRuleEngineModel swrlRuleEngineModel,
     @NonNull SWRLRuleEngineDialogManager dialogManager)
@@ -250,15 +250,15 @@ public class SWRLRulesTableView extends JPanel implements SWRLAPIView
     return this.swrlRuleEngineModel.getSWRLRulesTableModel();
   }
 
-  @NonNull private SWRLRuleEngineModel getSWRLRuleEngineModel()
+  private @NonNull SWRLRuleEngineModel getSWRLRuleEngineModel()
   {
     return this.swrlRuleEngineModel;
   }
 
   private abstract class ActionListenerBase implements ActionListener
   {
-    @NonNull protected final SWRLRuleEngineDialogManager dialogManager;
-    @NonNull protected final Component parent;
+    protected final @NonNull SWRLRuleEngineDialogManager dialogManager;
+    protected final @NonNull Component parent;
 
     protected ActionListenerBase(@NonNull Component parent, @NonNull SWRLRuleEngineDialogManager dialogManager)
     {
@@ -342,7 +342,7 @@ public class SWRLRulesTableView extends JPanel implements SWRLAPIView
 
   private class PopupListener extends MouseAdapter
   {
-    @NonNull private final JPopupMenu popup;
+    private final @NonNull JPopupMenu popup;
 
     public PopupListener(@NonNull JPopupMenu popupMenu)
     {

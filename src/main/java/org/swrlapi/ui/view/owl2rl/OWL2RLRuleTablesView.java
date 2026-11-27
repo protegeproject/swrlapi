@@ -13,9 +13,9 @@ public class OWL2RLRuleTablesView extends JTabbedPane implements SWRLAPIView
 {
   private static final long serialVersionUID = 1L;
 
-  @NonNull private final OWL2RLModel owl2RLModel;
-  @NonNull private final OWL2RLControlView owl2RLControlView;
-  @NonNull private final List<@NonNull OWL2RLRuleTableView> owl2RLTableViews;
+  private final @NonNull OWL2RLModel owl2RLModel;
+  private final @NonNull OWL2RLControlView owl2RLControlView;
+  private final @NonNull List<@NonNull OWL2RLRuleTableView> owl2RLTableViews;
 
   public OWL2RLRuleTablesView(@NonNull OWL2RLModel owl2RLModel)
   {
@@ -45,7 +45,7 @@ public class OWL2RLRuleTablesView extends JTabbedPane implements SWRLAPIView
     this.owl2RLControlView.update();
   }
 
-  @NonNull private OWL2RLModel getOWL2RLModel()
+  private @NonNull OWL2RLModel getOWL2RLModel()
   {
     return this.owl2RLModel;
   }

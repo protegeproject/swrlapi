@@ -1,6 +1,5 @@
 package org.swrlapi.parser;
 
-import org.checkerframework.checker.initialization.qual.UnderInitialization;
 import org.checkerframework.checker.nullness.qual.NonNull;
 
 import java.io.IOException;
@@ -25,16 +24,18 @@ import java.util.Set;
  */
 class SWRLTokenizer
 {
-  @NonNull private static final char[] wordChars = { ':', '_', '-', '/', '#' };
-  @NonNull private static final char[] ordinaryChars = { '.', '^', '<', '>', '(', ')', '?' };
+  private static final char[] wordChars = { ':', '_', '-', '/', '#' };
+  private static final char[] ordinaryChars = { '.', '^', '<', '>', '(', ')', '?' };
 
-  @NonNull private final MyStreamTokenizer tokenizer;
+  private final @NonNull MyStreamTokenizer tokenizer;
 
-  @NonNull private final Set<@NonNull String> swrlVariables;
-  @NonNull private final List<@NonNull SWRLToken> tokens;
+  private final @NonNull Set<@NonNull String> swrlVariables;
+  private final @NonNull List<@NonNull SWRLToken> tokens = new ArrayList<>();
   private final boolean interactiveParseOnly;
   private int tokenPosition;
 
+  // Token generation uses the tokenizer and collections initialized above the call.
+  @SuppressWarnings("nullness:method.invocation")
   public SWRLTokenizer(@NonNull String input, boolean interactiveParseOnly) throws SWRLParseException
   {
     this.tokenizer = new MyStreamTokenizer(new StringReader(input));
@@ -50,7 +51,7 @@ class SWRLTokenizer
     for (char ordinaryChar : ordinaryChars)
       this.tokenizer.ordinaryChar(ordinaryChar);
 
-    this.tokens = generateTokens();
+    this.tokens.addAll(generateTokens());
     this.tokenPosition = 0;
   }
 
@@ -70,7 +71,7 @@ class SWRLTokenizer
     this.tokenPosition = 0;
   }
 
-  @NonNull public SWRLToken getToken(SWRLToken.SWRLTokenType expectedTokenType, @NonNull String unexpectedTokenMessage)
+  public @NonNull SWRLToken getToken(SWRLToken.SWRLTokenType expectedTokenType, @NonNull String unexpectedTokenMessage)
     throws SWRLParseException
   {
     if (hasMoreTokens()) {
@@ -84,7 +85,7 @@ class SWRLTokenizer
       throw generateEndOfRuleException(unexpectedTokenMessage);
   }
 
-  @NonNull public SWRLToken getToken(@NonNull String noTokenMessage) throws SWRLParseException
+  public @NonNull SWRLToken getToken(@NonNull String noTokenMessage) throws SWRLParseException
   {
     if (hasMoreTokens())
       return getToken();
@@ -97,7 +98,7 @@ class SWRLTokenizer
     return this.tokenPosition < this.tokens.size();
   }
 
-  @NonNull public SWRLToken peekToken(@NonNull String message) throws SWRLParseException
+  public @NonNull SWRLToken peekToken(@NonNull String message) throws SWRLParseException
   {
     if (this.tokenPosition < this.tokens.size())
       return this.tokens.get(this.tokenPosition);
@@ -152,7 +153,7 @@ class SWRLTokenizer
     return false;
   }
 
-  @NonNull private SWRLToken getToken() throws SWRLParseException
+  private @NonNull SWRLToken getToken() throws SWRLParseException
   {
     if (this.tokenPosition < this.tokens.size())
       return this.tokens.get(this.tokenPosition++);
@@ -172,7 +173,7 @@ class SWRLTokenizer
       throw generateEndOfRuleException(unexpectedTokenMessage);
   }
 
-  @UnderInitialization @NonNull private List<@NonNull SWRLToken> generateTokens() throws SWRLParseException
+  private @NonNull List<@NonNull SWRLToken> generateTokens() throws SWRLParseException
   {
     List<@NonNull SWRLToken> tokens = new ArrayList<>();
     SWRLToken token = generateToken();
@@ -183,7 +184,7 @@ class SWRLTokenizer
     return tokens;
   }
 
-  @NonNull private SWRLToken generateToken() throws SWRLParseException
+  private @NonNull SWRLToken generateToken() throws SWRLParseException
   {
     try {
       return convertToken2SWRLToken(this.tokenizer.nextToken());
@@ -192,7 +193,7 @@ class SWRLTokenizer
     }
   }
 
-  @NonNull private SWRLToken convertToken2SWRLToken(int tokenType) throws SWRLParseException, IOException
+  private @NonNull SWRLToken convertToken2SWRLToken(int tokenType) throws SWRLParseException, IOException
   {
     switch (tokenType) {
     case StreamTokenizer.TT_EOF:
@@ -291,7 +292,7 @@ class SWRLTokenizer
 
   }
 
-  @NonNull private SWRLParseException generateEndOfRuleException(@NonNull String message)
+  private @NonNull SWRLParseException generateEndOfRuleException(@NonNull String message)
   {
     if (!this.isInteractiveParseOnly())
       return new SWRLParseException(message);

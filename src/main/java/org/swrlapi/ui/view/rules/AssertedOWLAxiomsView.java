@@ -14,9 +14,9 @@ public class AssertedOWLAxiomsView extends JPanel implements SWRLAPIView
 {
   private static final long serialVersionUID = 1L;
 
-  @NonNull private final SWRLRuleEngineModel ruleEngineModel;
-  @NonNull private final AssertedAxiomsTableModel assertedAxiomsTableModel;
-  @NonNull private final JTable table;
+  private final @NonNull SWRLRuleEngineModel ruleEngineModel;
+  private final @NonNull AssertedAxiomsTableModel assertedAxiomsTableModel;
+  private final @NonNull JTable table;
 
   public AssertedOWLAxiomsView(@NonNull SWRLRuleEngineModel ruleEngineModel)
   {
@@ -49,7 +49,7 @@ public class AssertedOWLAxiomsView extends JPanel implements SWRLAPIView
     validate();
   }
 
-  @NonNull private SWRLRuleEngine getSWRLRuleEngine() { return this.ruleEngineModel.getSWRLRuleEngine(); }
+  private @NonNull SWRLRuleEngine getSWRLRuleEngine() { return this.ruleEngineModel.getSWRLRuleEngine(); }
 
   private class AssertedAxiomsTableModel extends AbstractTableModel
   {

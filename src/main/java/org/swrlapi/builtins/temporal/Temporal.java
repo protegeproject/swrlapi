@@ -85,7 +85,9 @@ class Temporal
       31 + 28 + 31 + 30 + 31 + 30 + 31 + 31 + 30 + 31 + 30, // to December
       365 };
 
-  private final ThreadLocal<@NonNull GregorianCalendar> gc = new ThreadLocal<>();
+  // The private supplier initializes a non-null value for every thread.
+  @SuppressWarnings("nullness:type.argument")
+  private final ThreadLocal<@NonNull GregorianCalendar> gc;
 
   /**
    * @param datetimeStringProcessor A datetime string processor
@@ -94,7 +96,8 @@ class Temporal
   {
     this.datetimeStringProcessor = datetimeStringProcessor;
 
-    this.gc.set(new GregorianCalendar());
+    GregorianCalendar prototype = new GregorianCalendar();
+    this.gc = ThreadLocal.withInitial(() -> (GregorianCalendar)prototype.clone());
   }
 
   /**
@@ -505,18 +508,18 @@ class Temporal
     return granuleCount2DatetimeString(this.nowGranuleCountInMillis, FINEST);
   }
 
-  @NonNull public String normalizeDatetimeString(@NonNull String datetimeString, int granularity, boolean roundUp)
+  public @NonNull String normalizeDatetimeString(@NonNull String datetimeString, int granularity, boolean roundUp)
       throws TemporalException
   {
     return getDatetimeStringProcessor().normalizeDatetimeString(datetimeString, granularity, roundUp);
   }
 
-  @NonNull public String normalizeDatetimeString(@NonNull String datetimeString, int granularity) throws TemporalException
+  public @NonNull String normalizeDatetimeString(@NonNull String datetimeString, int granularity) throws TemporalException
   {
     return normalizeDatetimeString(datetimeString, granularity, false);
   }
 
-  @NonNull public String stripDatetimeString(@NonNull String datetimeString, int granularity) throws TemporalException
+  public @NonNull String stripDatetimeString(@NonNull String datetimeString, int granularity) throws TemporalException
   {
     return getDatetimeStringProcessor().stripDatetimeString(datetimeString, granularity);
   }
@@ -527,7 +530,7 @@ class Temporal
     return getDatetimeStringProcessor().expressDatetimeStringAtGranularity(datetimeString, granularity, roundUp);
   }
 
-  @NonNull public String expressDatetimeStringAtGranularity(@NonNull String datetimeString, int granularity) throws TemporalException
+  public @NonNull String expressDatetimeStringAtGranularity(@NonNull String datetimeString, int granularity) throws TemporalException
   {
     return expressDatetimeStringAtGranularity(datetimeString, granularity, false);
   }

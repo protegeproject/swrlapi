@@ -18,6 +18,6 @@ import org.semanticweb.owlapi.model.SWRLVariable;
  */
 public interface SWRLNamedBuiltInArgument extends SWRLBuiltInArgument, SWRLVariable
 {
-  @NonNull @Override
+  @Override @NonNull
   IRI getIRI();
 }

@@ -4,9 +4,9 @@ import org.checkerframework.checker.nullness.qual.NonNull;
 
 class SWRLRuleEditorInitialDialogState
 {
-  @NonNull private String ruleName = "";
-  @NonNull private String comment = "";
-  @NonNull private String ruleText = "";
+  private @NonNull String ruleName = "";
+  private @NonNull String comment = "";
+  private @NonNull String ruleText = "";
 
   public void setState(@NonNull String ruleName, @NonNull String comment, @NonNull String ruleText)
   {
@@ -15,7 +15,7 @@ class SWRLRuleEditorInitialDialogState
     this.ruleText = ruleText.trim();
   }
 
-  @NonNull public String getRuleName()
+  public @NonNull String getRuleName()
   {
     return this.ruleName;
   }

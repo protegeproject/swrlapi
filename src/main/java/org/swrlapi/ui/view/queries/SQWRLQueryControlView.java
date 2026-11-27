@@ -31,11 +31,11 @@ public class SQWRLQueryControlView extends JPanel implements SWRLAPIView
   private static final int CONSOLE_COLUMNS = 80;
   private static final int MAXIMUM_OPEN_RESULT_VIEWS = 12;
 
-  @NonNull private final SQWRLQueryEngineModel queryEngineModel;
-  @NonNull private final SQWRLQuerySelector sqwrlQuerySelector;
-  @NonNull private final JTextArea console;
-  @NonNull private final JScrollPane consoleScrollPane;
-  @NonNull private final Map<@NonNull String, SQWRLResultView> sqwrlResultViews = new HashMap<>();
+  private final @NonNull SQWRLQueryEngineModel queryEngineModel;
+  private final @NonNull SQWRLQuerySelector sqwrlQuerySelector;
+  private final @NonNull JTextArea console;
+  private final @NonNull JScrollPane consoleScrollPane;
+  private final @NonNull Map<@NonNull String, SQWRLResultView> sqwrlResultViews = new HashMap<>();
 
   public SQWRLQueryControlView(@NonNull SQWRLQueryEngineModel queryEngineModel,
     @NonNull SQWRLQuerySelector sqwrlQuerySelector)
@@ -93,19 +93,22 @@ public class SQWRLQueryControlView extends JPanel implements SWRLAPIView
     if (this.sqwrlResultViews.containsKey(queryName)) {
       SQWRLResultView sqwrlResultView = this.sqwrlResultViews.get(queryName);
       this.sqwrlResultViews.remove(queryName);
-      getParent().remove(sqwrlResultView);
-      ((JTabbedPane)getParent()).setSelectedIndex(0);
+      java.awt.Container parent = getParent();
+      if (parent != null)
+        parent.remove(sqwrlResultView);
+      if (parent instanceof JTabbedPane)
+        ((JTabbedPane)parent).setSelectedIndex(0);
     }
   }
 
   public void removeAllSQWRLResultViews()
   {
     for (SQWRLResultView sqwrlResultView : this.sqwrlResultViews.values())
-      getParent().remove(sqwrlResultView);
+      Optional.ofNullable(getParent()).ifPresent(parent -> parent.remove(sqwrlResultView));
     this.sqwrlResultViews.clear();
   }
 
-  @NonNull private JButton createButton(@NonNull String text, @NonNull String toolTipText,
+  private @NonNull JButton createButton(@NonNull String text, @NonNull String toolTipText,
     @NonNull ActionListener listener)
   {
     JButton button = new JButton(text);
@@ -117,15 +120,15 @@ public class SQWRLQueryControlView extends JPanel implements SWRLAPIView
     return button;
   }
 
-  @NonNull private SQWRLQueryEngine getSQWRLQueryEngine()
+  private @NonNull SQWRLQueryEngine getSQWRLQueryEngine()
   {
     return this.queryEngineModel.getSQWRLQueryEngine();
   }
 
   private class ListenerBase
   {
-    @NonNull protected final SQWRLQueryControlView sqwrlQueryControlView;
-    @NonNull protected final JTextArea console;
+    protected final @NonNull SQWRLQueryControlView sqwrlQueryControlView;
+    protected final @NonNull JTextArea console;
 
     public ListenerBase(@NonNull JTextArea console, @NonNull SQWRLQueryControlView sqwrlQueryControlView)
     {
@@ -196,7 +199,7 @@ public class SQWRLQueryControlView extends JPanel implements SWRLAPIView
       if (SQWRLQueryControlView.this.sqwrlResultViews.containsKey(queryName)) {
         SQWRLResultView queryResultsView = SQWRLQueryControlView.this.sqwrlResultViews.get(queryName);
         SQWRLQueryControlView.this.sqwrlResultViews.remove(queryName);
-        getParent().remove(queryResultsView);
+        Optional.ofNullable(getParent()).ifPresent(parent -> parent.remove(queryResultsView));
       }
     }
 
@@ -221,17 +224,18 @@ public class SQWRLQueryControlView extends JPanel implements SWRLAPIView
           this.sqwrlQueryControlView);
         sqwrlResultView.initialize();
         SQWRLQueryControlView.this.sqwrlResultViews.put(queryName, sqwrlResultView);
-        ((JTabbedPane)getParent())
+        ((JTabbedPane)Optional.ofNullable(getParent())
+          .orElseThrow(() -> new IllegalStateException("Missing query tab parent")))
           .addTab(queryName, null, sqwrlResultView, "SQWRL Result for query '" + queryName + "'");
       }
 
       sqwrlResultView.validate();
-      this.sqwrlQueryControlView.getParent().validate();
+      Optional.ofNullable(this.sqwrlQueryControlView.getParent()).ifPresent(java.awt.Container::validate);
       this.console.validate();
     }
   }
 
-  @NonNull private String buildChainedErrorMessage(Throwable t)
+  private @NonNull String buildChainedErrorMessage(Throwable t)
   {
     String message = t.getMessage() != null ? t.getMessage() : "";
 

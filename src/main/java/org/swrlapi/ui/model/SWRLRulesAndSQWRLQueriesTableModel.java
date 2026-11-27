@@ -37,10 +37,10 @@ public class SWRLRulesAndSQWRLQueriesTableModel extends AbstractTableModel imple
   private static final String RULE_AND_QUERY_TEXT_COLUMN_TITLE = "Body";
   private static final String RULE_COMMENT_COLUMN_TITLE = "Comment";
 
-  @NonNull private SWRLRuleEngine swrlRuleEngine;
-  @NonNull private SWRLRuleRenderer swrlRuleRenderer;
-  @NonNull private final SortedMap<@NonNull String, @NonNull SWRLRuleModel> swrlRuleModels; // rule name -> SWRLRuleModel
-  @NonNull private Optional<@NonNull SWRLAPIView> view = Optional.<@NonNull SWRLAPIView>empty();
+  private @NonNull SWRLRuleEngine swrlRuleEngine;
+  private @NonNull SWRLRuleRenderer swrlRuleRenderer;
+  private final @NonNull SortedMap<@NonNull String, @NonNull SWRLRuleModel> swrlRuleModels; // rule name -> SWRLRuleModel
+  private @NonNull Optional<@NonNull SWRLAPIView> view = Optional.<@NonNull SWRLAPIView>empty();
   private ContentMode contentMode;
 
   private boolean isModified;
@@ -76,12 +76,12 @@ public class SWRLRulesAndSQWRLQueriesTableModel extends AbstractTableModel imple
     updateView();
   }
 
-  @NonNull public Set<@NonNull SWRLRuleModel> getSWRLRuleModels()
+  public @NonNull Set<@NonNull SWRLRuleModel> getSWRLRuleModels()
   {
     return new HashSet<>(this.swrlRuleModels.values());
   }
 
-  @NonNull public Set<@NonNull SWRLRuleModel> getSWRLRuleModels(boolean isActiveFlag)
+  public @NonNull Set<@NonNull SWRLRuleModel> getSWRLRuleModels(boolean isActiveFlag)
   {
     Set<@NonNull SWRLRuleModel> swrlRuleModels = new HashSet<>();
     for (SWRLRuleModel swrlRuleModel : this.swrlRuleModels.values()) {
@@ -96,7 +96,7 @@ public class SWRLRulesAndSQWRLQueriesTableModel extends AbstractTableModel imple
     return !this.swrlRuleModels.isEmpty();
   }
 
-  @NonNull public String getSWRLRuleNameByIndex(int ruleIndex)
+  public @NonNull String getSWRLRuleNameByIndex(int ruleIndex)
   {
     Optional<@NonNull SWRLRuleModel> swrlRuleModel = getSWRLRuleModelByIndex(ruleIndex);
 
@@ -106,7 +106,7 @@ public class SWRLRulesAndSQWRLQueriesTableModel extends AbstractTableModel imple
       return "<INVALID_INDEX>";
   }
 
-  @NonNull public String getSWRLRuleTextByIndex(int ruleIndex)
+  public @NonNull String getSWRLRuleTextByIndex(int ruleIndex)
   {
     Optional<@NonNull SWRLRuleModel> swrlRuleModel = getSWRLRuleModelByIndex(ruleIndex);
 
@@ -116,7 +116,7 @@ public class SWRLRulesAndSQWRLQueriesTableModel extends AbstractTableModel imple
       return "<INVALID_INDEX>";
   }
 
-  @NonNull public String getSWRLRuleCommentByIndex(int ruleIndex)
+  public @NonNull String getSWRLRuleCommentByIndex(int ruleIndex)
   {
     Optional<@NonNull SWRLRuleModel> swrlRuleModel = getSWRLRuleModelByIndex(ruleIndex);
 
@@ -181,7 +181,7 @@ public class SWRLRulesAndSQWRLQueriesTableModel extends AbstractTableModel imple
     return getNumberOfColumns();
   }
 
-  @NonNull @Override public String getColumnName(int column)
+  @Override public @NonNull String getColumnName(int column)
   {
     if (column == getRuleNameColumnNumber())
       return RULE_NAME_COLUMN_TITLE;
@@ -204,7 +204,7 @@ public class SWRLRulesAndSQWRLQueriesTableModel extends AbstractTableModel imple
       return "";
   }
 
-  @NonNull @Override public Object getValueAt(int row, int column)
+  @Override public @NonNull Object getValueAt(int row, int column)
   {
     if ((row < 0 || row >= getRowCount()) || ((column < 0 || column >= getColumnCount())))
       return "<OUT OF BOUNDS>";
@@ -257,9 +257,9 @@ public class SWRLRulesAndSQWRLQueriesTableModel extends AbstractTableModel imple
     }
   }
 
-  @NonNull private SWRLRuleRenderer getSWRLRuleRenderer() { return this.swrlRuleRenderer; }
+  private @NonNull SWRLRuleRenderer getSWRLRuleRenderer() { return this.swrlRuleRenderer; }
 
-  @NonNull private Optional<@NonNull SWRLRuleModel> getSWRLRuleModelByIndex(int ruleIndex)
+  private @NonNull Optional<@NonNull SWRLRuleModel> getSWRLRuleModelByIndex(int ruleIndex)
   {
     if (ruleIndex >= 0 && ruleIndex < this.swrlRuleModels.values().size())
       return Optional.of(((SWRLRuleModel)this.swrlRuleModels.values().toArray()[ruleIndex]));
@@ -291,7 +291,7 @@ public class SWRLRulesAndSQWRLQueriesTableModel extends AbstractTableModel imple
 
   private class SWRLRuleModel
   {
-    @NonNull private final SWRLAPIRule rule;
+    private final @NonNull SWRLAPIRule rule;
 
     public SWRLRuleModel(@NonNull SWRLAPIRule rule)
     {
@@ -313,22 +313,22 @@ public class SWRLRulesAndSQWRLQueriesTableModel extends AbstractTableModel imple
       return this.rule.isSQWRLQuery();
     }
 
-    @NonNull public String getRuleText()
+    public @NonNull String getRuleText()
     {
       return getSWRLRuleRenderer().renderSWRLRule(this.rule);
     }
 
-    @NonNull public String getRuleName()
+    public @NonNull String getRuleName()
     {
       return this.rule.getRuleName();
     }
 
-    @NonNull public String getComment()
+    public @NonNull String getComment()
     {
       return this.rule.getComment();
     }
 
-     @NonNull @SideEffectFree @Override public String toString()
+     @SideEffectFree @Override public @NonNull String toString()
     {
       return "(ruleName: " + getRuleName() + ", ruleText: " + getRuleText() + ", comment: " + getComment()
         + ", active: " + isActive() + ")";

@@ -35,9 +35,11 @@ public class OWLLiteralValidator
         Long.parseLong(literal);
         return true;
       } else if (datatype.getIRI().equals(XSDVocabulary.FLOAT.getIRI())) {
+        if (literal.equals("INF") || literal.equals("-INF")) return true;
         Float.parseFloat(literal);
         return true;
       } else if (datatype.getIRI().equals(XSDVocabulary.DOUBLE.getIRI())) {
+        if (literal.equals("INF") || literal.equals("-INF")) return true;
         Double.parseDouble(literal);
         return true;
       } else if (datatype.getIRI().equals(XSDVocabulary.BOOLEAN.getIRI())) {

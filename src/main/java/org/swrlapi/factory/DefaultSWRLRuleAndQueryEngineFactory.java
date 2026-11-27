@@ -21,7 +21,7 @@ import java.util.Optional;
 
 public class DefaultSWRLRuleAndQueryEngineFactory implements SWRLRuleAndQueryEngineFactory
 {
-  @NonNull private final SWRLRuleEngineManager ruleEngineManager;
+  private final @NonNull SWRLRuleEngineManager ruleEngineManager;
 
   public DefaultSWRLRuleAndQueryEngineFactory()
   {
@@ -33,7 +33,7 @@ public class DefaultSWRLRuleAndQueryEngineFactory implements SWRLRuleAndQueryEng
     this.ruleEngineManager.registerRuleEngine(ruleEngineCreator);
   }
 
-  @NonNull @Override public SWRLRuleEngine createSWRLRuleEngine(@NonNull OWLOntology ontology,
+  @Override public @NonNull SWRLRuleEngine createSWRLRuleEngine(@NonNull OWLOntology ontology,
     @NonNull IRIResolver iriResolver)
   {
     if (this.ruleEngineManager.hasRegisteredRuleEngines()) {
@@ -46,7 +46,7 @@ public class DefaultSWRLRuleAndQueryEngineFactory implements SWRLRuleAndQueryEng
       throw new NoRegisteredSWRLRuleEnginesException();
   }
 
-  @NonNull @Override public SWRLRuleEngine createSWRLRuleEngine(@NonNull String ruleEngineName,
+  @Override public @NonNull SWRLRuleEngine createSWRLRuleEngine(@NonNull String ruleEngineName,
     @NonNull OWLOntology ontology, @NonNull IRIResolver iriResolver)
   {
     if (this.ruleEngineManager.isRuleEngineRegistered(ruleEngineName)) {
@@ -76,7 +76,7 @@ public class DefaultSWRLRuleAndQueryEngineFactory implements SWRLRuleAndQueryEng
       throw new InvalidSWRLRuleEngineNameException(ruleEngineName);
   }
 
-  @NonNull @Override public SQWRLQueryEngine createSQWRLQueryEngine(@NonNull OWLOntology ontology,
+  @Override public @NonNull SQWRLQueryEngine createSQWRLQueryEngine(@NonNull OWLOntology ontology,
     @NonNull IRIResolver iriResolver)
   {
     Optional<@NonNull String> ruleEngineName = this.ruleEngineManager.getAnyRegisteredRuleEngineName();
@@ -86,7 +86,7 @@ public class DefaultSWRLRuleAndQueryEngineFactory implements SWRLRuleAndQueryEng
       throw new NoRegisteredSWRLRuleEnginesException();
   }
 
-  @NonNull @Override public SQWRLQueryEngine createSQWRLQueryEngine(@NonNull String queryEngineName,
+  @Override public @NonNull SQWRLQueryEngine createSQWRLQueryEngine(@NonNull String queryEngineName,
     @NonNull OWLOntology ontology, @NonNull IRIResolver iriResolver)
   {
     if (this.ruleEngineManager.isRuleEngineRegistered(queryEngineName)) {
@@ -134,7 +134,7 @@ public class DefaultSWRLRuleAndQueryEngineFactory implements SWRLRuleAndQueryEng
     return createClass("org.swrlapi.drools.core.DroolsSWRLRuleEngineCreator", TargetSWRLRuleEngineCreator.class);
   }
 
-  private <T> Optional<@NonNull T> createClass(@NonNull String className, @NonNull Class<T> interfaceClass)
+  private <T extends @NonNull Object> Optional<@NonNull T> createClass(@NonNull String className, @NonNull Class<T> interfaceClass)
   {
     try {
       Class<? extends @NonNull T> clazz = Class.forName(className).asSubclass(interfaceClass);
@@ -145,7 +145,7 @@ public class DefaultSWRLRuleAndQueryEngineFactory implements SWRLRuleAndQueryEng
     }
   }
 
-  private <T> Optional<@NonNull T> createInstance(@NonNull Class<? extends @NonNull T> classToCreate)
+  private <T extends @NonNull Object> Optional<@NonNull T> createInstance(@NonNull Class<? extends @NonNull T> classToCreate)
   {
     try {
       Constructor<? extends @NonNull T> constructor = classToCreate.getDeclaredConstructor();

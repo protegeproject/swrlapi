@@ -14,7 +14,7 @@ class DefaultSQWRLClassExpressionResultValue extends DefaultSQWRLExpressionResul
 
   @Override public boolean isClassExpression() { return true; }
 
-  @NonNull @Override public SQWRLClassExpressionResultValue asClassExpressionResult() throws SQWRLException
+  @Override public @NonNull SQWRLClassExpressionResultValue asClassExpressionResult() throws SQWRLException
   {
     return this;
   }

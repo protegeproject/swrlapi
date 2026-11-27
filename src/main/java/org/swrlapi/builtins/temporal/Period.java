@@ -15,8 +15,8 @@ import java.util.List;
 public class Period
 {
   // Both instants will have the same granularity so we do not store the granularity separately.
-  @NonNull private final Instant startInstant, finishInstant;
-  @NonNull private final Temporal temporal;
+  private final @NonNull Instant startInstant, finishInstant;
+  private final @NonNull Temporal temporal;
 
   public Period(@NonNull Temporal temporal, long startGranuleCount, long finishGranuleCount, int granularity)
     throws TemporalException
@@ -310,12 +310,12 @@ public class Period
     return (intersection(p2, granularity) != null);
   }
 
-  @Nullable public Period intersection(@NonNull Period p2) throws TemporalException
+  public @Nullable Period intersection(@NonNull Period p2) throws TemporalException
   {
     return intersection(p2, Temporal.FINEST);
   }
 
-  @Nullable public Period intersection(@NonNull Period p2, int granularity) throws TemporalException
+  public @Nullable Period intersection(@NonNull Period p2, int granularity) throws TemporalException
   {
     Period result;
 
@@ -350,12 +350,12 @@ public class Period
     return result;
   }
 
-  @NonNull public Period merge(@NonNull Period p2) throws TemporalException
+  public @NonNull Period merge(@NonNull Period p2) throws TemporalException
   {
     return merge(p2, Temporal.FINEST);
   }
 
-  @NonNull public Period merge(@NonNull Period p2, int granularity) throws TemporalException
+  public @NonNull Period merge(@NonNull Period p2, int granularity) throws TemporalException
   {
     Instant resultStartInstant, resultFinishInstant;
     Period result;
@@ -398,7 +398,7 @@ public class Period
   // other, producing a new period list.
 
   // This routine modifies the periods list that it has been passed so this list should not be used again.
-  @NonNull public List<@NonNull Period> coalesce(@NonNull List<@NonNull Period> periods, int granularity) throws TemporalException
+  public @NonNull List<@NonNull Period> coalesce(@NonNull List<@NonNull Period> periods, int granularity) throws TemporalException
   {
     Iterator<@NonNull Period> iterator;
     Period p1, p2;
@@ -466,7 +466,7 @@ public class Period
     this.finishInstant.subtractGranuleCount(granuleCount, granularity);
   }
 
-  @Nullable public Period coalesce(@NonNull Period p2, int granularity) throws TemporalException
+  public @Nullable Period coalesce(@NonNull Period p2, int granularity) throws TemporalException
   {
     Period result = null;
 
@@ -541,12 +541,12 @@ public class Period
     return this.startInstant.equals(this.finishInstant, Temporal.FINEST);
   }
 
-   @NonNull @SideEffectFree public String toString(int granularity) throws TemporalException
+   @SideEffectFree public @NonNull String toString(int granularity) throws TemporalException
   {
     return "(" + this.startInstant.toString(granularity) + ", " + this.finishInstant.toString(granularity) + ")";
   }
 
-   @NonNull @SideEffectFree @Override public String toString()
+   @SideEffectFree @Override public @NonNull String toString()
   {
     try {
       return toString(Temporal.FINEST);

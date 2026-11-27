@@ -18,22 +18,22 @@ class DefaultSWRLAnnotationPropertyBuiltInArgument extends DefaultSWRLNamedBuilt
     super(property);
   }
 
-  @NonNull @Override public SWRLBuiltInArgumentType<?> getSWRLBuiltInArgumentType()
+  @Override public @NonNull SWRLBuiltInArgumentType<?> getSWRLBuiltInArgumentType()
   {
     return SWRLBuiltInArgumentType.ANNOTATION_PROPERTY;
   }
 
-  @NonNull @Override public OWLAnnotationProperty getOWLAnnotationProperty()
+  @Override public @NonNull OWLAnnotationProperty getOWLAnnotationProperty()
   {
     return getOWLEntity().asOWLAnnotationProperty();
   }
 
-  @NonNull @Override public <@NonNull T> T accept(@NonNull SWRLBuiltInArgumentVisitorEx<@NonNull T> visitor)
+  @Override public @NonNull <@NonNull T> T accept(@NonNull SWRLBuiltInArgumentVisitorEx<@NonNull T> visitor)
   {
     return visitor.visit(this);
   }
 
-  @NonNull @Override public SWRLAnnotationPropertyBuiltInArgument asSWRLAnnotationPropertyBuiltInArgument()
+  @Override public @NonNull SWRLAnnotationPropertyBuiltInArgument asSWRLAnnotationPropertyBuiltInArgument()
     throws SWRLBuiltInException
   {
     return this;

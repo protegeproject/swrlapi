@@ -51,7 +51,7 @@ public class SWRLParser
   private static final String SAME_AS_PREDICATE = "sameAs";
   private static final String DIFFERENT_FROM_PREDICATE = "differentFrom";
 
-  @NonNull private final SWRLParserSupport swrlParserSupport;
+  private final @NonNull SWRLParserSupport swrlParserSupport;
 
   public SWRLParser(@NonNull SWRLAPIOWLOntology swrlapiOWLOntology)
   {
@@ -480,7 +480,7 @@ public class SWRLParser
     return dArguments;
   }
 
-  @NonNull private SWRLParseException generateEndOfRuleException(@NonNull String message,
+  private @NonNull SWRLParseException generateEndOfRuleException(@NonNull String message,
     @NonNull SWRLTokenizer tokenizer)
   {
     if (tokenizer.hasMoreTokens() || !tokenizer.isInteractiveParseOnly())

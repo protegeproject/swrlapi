@@ -125,19 +125,19 @@ public class SQWRLNames
     SumAggregateFunction, AvgAggregateFunction, MedianAggregateFunction, CountAggregateFunction,
     CountDistinctAggregateFunction };
 
-  @NonNull private static final Set<@NonNull String> sqwrlBuiltInNames;
-  @NonNull private static final Set<@NonNull String> headBuiltInNames;
-  @NonNull private static final Set<@NonNull String> headSelectionBuiltInNames;
-  @NonNull private static final Set<@NonNull String> headAggregationBuiltInNames;
-  @NonNull private static final Set<@NonNull String> headSlicingBuiltInNames;
-  @NonNull private static final Set<@NonNull String> collectionMakeBuiltInNames;
-  @NonNull private static final Set<@NonNull String> collectionGroupByBuiltInNames;
-  @NonNull private static final Set<@NonNull String> collectionCreateOperationBuiltInNames;
-  @NonNull private static final Set<@NonNull String> collectionOperationBuiltInNames;
-  @NonNull private static final Set<@NonNull String> singleCollectionOperationWithCollectionCreateBuiltInNames;
-  @NonNull private static final Set<@NonNull String> singleCollectionOperationWithoutCollectionCreateBuiltInNames;
-  @NonNull private static final Set<@NonNull String> multiCollectionOperationWithCollectionCreateBuiltInNames;
-  @NonNull private static final Set<@NonNull String> multiCollectionOperationWithoutCollectionCreateBuiltInNames;
+  private static final @NonNull Set<@NonNull String> sqwrlBuiltInNames;
+  private static final @NonNull Set<@NonNull String> headBuiltInNames;
+  private static final @NonNull Set<@NonNull String> headSelectionBuiltInNames;
+  private static final @NonNull Set<@NonNull String> headAggregationBuiltInNames;
+  private static final @NonNull Set<@NonNull String> headSlicingBuiltInNames;
+  private static final @NonNull Set<@NonNull String> collectionMakeBuiltInNames;
+  private static final @NonNull Set<@NonNull String> collectionGroupByBuiltInNames;
+  private static final @NonNull Set<@NonNull String> collectionCreateOperationBuiltInNames;
+  private static final @NonNull Set<@NonNull String> collectionOperationBuiltInNames;
+  private static final @NonNull Set<@NonNull String> singleCollectionOperationWithCollectionCreateBuiltInNames;
+  private static final @NonNull Set<@NonNull String> singleCollectionOperationWithoutCollectionCreateBuiltInNames;
+  private static final @NonNull Set<@NonNull String> multiCollectionOperationWithCollectionCreateBuiltInNames;
+  private static final @NonNull Set<@NonNull String> multiCollectionOperationWithoutCollectionCreateBuiltInNames;
 
   static {
     sqwrlBuiltInNames = new HashSet<>();
@@ -195,42 +195,42 @@ public class SQWRLNames
     sqwrlBuiltInNames.addAll(multiCollectionOperationWithoutCollectionCreateBuiltInNames);
   }
 
-  @NonNull public static Set<@NonNull String> getSQWRLBuiltInNames()
+  public static @NonNull Set<@NonNull String> getSQWRLBuiltInNames()
   {
     return sqwrlBuiltInNames;
   }
 
-  @NonNull public static Set<@NonNull String> getHeadBuiltInNames()
+  public static @NonNull Set<@NonNull String> getHeadBuiltInNames()
   {
     return headBuiltInNames;
   }
 
-  @NonNull public static Set<@NonNull String> getHeadSlicingBuiltInNames()
+  public static @NonNull Set<@NonNull String> getHeadSlicingBuiltInNames()
   {
     return headSlicingBuiltInNames;
   }
 
-  @NonNull public static Set<@NonNull String> getHeadSelectionBuiltInNames()
+  public static @NonNull Set<@NonNull String> getHeadSelectionBuiltInNames()
   {
     return headSelectionBuiltInNames;
   }
 
-  @NonNull public static Set<@NonNull String> getCollectionMakeBuiltInNames()
+  public static @NonNull Set<@NonNull String> getCollectionMakeBuiltInNames()
   {
     return collectionMakeBuiltInNames;
   }
 
-  @NonNull public static Set<@NonNull String> getCollectionGroupByBuiltInNames()
+  public static @NonNull Set<@NonNull String> getCollectionGroupByBuiltInNames()
   {
     return collectionGroupByBuiltInNames;
   }
 
-  @NonNull public static Set<@NonNull String> getCollectionCreateBuiltInNames()
+  public static @NonNull Set<@NonNull String> getCollectionCreateBuiltInNames()
   {
     return collectionCreateOperationBuiltInNames;
   }
 
-  @NonNull public static Set<@NonNull String> getCollectionOperationBuiltInNames()
+  public static @NonNull Set<@NonNull String> getCollectionOperationBuiltInNames()
   {
     return collectionOperationBuiltInNames;
   }

@@ -14,9 +14,9 @@ import java.util.Optional;
  */
 public class OWL2RLModel implements SWRLAPIModel
 {
-  @NonNull private OWL2RLEngine owl2RLEngine;
+  private @NonNull OWL2RLEngine owl2RLEngine;
 
-  @NonNull private Optional<@NonNull OWL2RLRuleTablesView> view = Optional.empty();
+  private @NonNull Optional<@NonNull OWL2RLRuleTablesView> view = Optional.empty();
 
   public OWL2RLModel(@NonNull OWL2RLEngine owl2RLEngine)
   {
@@ -34,7 +34,7 @@ public class OWL2RLModel implements SWRLAPIModel
     this.view = Optional.of(view);
   }
 
-  @NonNull public OWL2RLEngine getOWL2RLEngine()
+  public @NonNull OWL2RLEngine getOWL2RLEngine()
   {
     return this.owl2RLEngine;
   }

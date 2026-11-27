@@ -32,10 +32,10 @@ class DefaultSWRLVariableBuiltInArgument extends DefaultSWRLBuiltInArgument impl
   // There is an equals methods defined for this class.
   private static final long serialVersionUID = 1L;
 
-  @NonNull private final IRI variableIRI;
-  @NonNull private final String variableName;
+  private final @NonNull IRI variableIRI;
+  private final @NonNull String variableName;
 
-  @Nullable private SWRLBuiltInArgument builtInResult; // Used to store result of binding for unbound arguments
+  private @Nullable SWRLBuiltInArgument builtInResult; // Used to store result of binding for unbound arguments
   private boolean isBound;
 
   public DefaultSWRLVariableBuiltInArgument(@NonNull IRI variableIRI)
@@ -53,37 +53,37 @@ class DefaultSWRLVariableBuiltInArgument extends DefaultSWRLBuiltInArgument impl
     this.isBound = true;
   }
 
-  @NonNull @Override public SWRLBuiltInArgumentType<?> getSWRLBuiltInArgumentType()
+  @Override public @NonNull SWRLBuiltInArgumentType<?> getSWRLBuiltInArgumentType()
   {
     return SWRLBuiltInArgumentType.VARIABLE;
   }
 
-  @NonNull @Override public IRI getIRI()
+  @Override public @NonNull IRI getIRI()
   {
     return this.variableIRI;
   }
 
-  @NonNull @Override public SWRLVariableBuiltInArgument asVariable()
+  @Override public @NonNull SWRLVariableBuiltInArgument asVariable()
   {
     return this;
   }
 
-  @NonNull @Override public SWRLMultiValueVariableBuiltInArgument asMultiValueVariable()
+  @Override public @NonNull SWRLMultiValueVariableBuiltInArgument asMultiValueVariable()
   {
     throw new SWRLAPIException("not a SWRLMultiVariableBuiltInArgument");
   }
 
-  @NonNull @Override public SWRLLiteralBuiltInArgument asSWRLLiteralBuiltInArgument()
+  @Override public @NonNull SWRLLiteralBuiltInArgument asSWRLLiteralBuiltInArgument()
   {
     throw new SWRLAPIException("Not a SWRLLiteralBuiltInArgument");
   }
 
-  @NonNull @Override public SWRLNamedBuiltInArgument asSWRLNamedBuiltInArgument()
+  @Override public @NonNull SWRLNamedBuiltInArgument asSWRLNamedBuiltInArgument()
   {
     throw new SWRLAPIException("Not a SWRLNamedBuiltInArgument");
   }
 
-  @NonNull @Override public String getVariableName()
+  @Override public @NonNull String getVariableName()
   {
     return this.variableName;
   }
@@ -98,7 +98,7 @@ class DefaultSWRLVariableBuiltInArgument extends DefaultSWRLBuiltInArgument impl
     this.builtInResult = builtInResult;
   }
 
-  @NonNull @Override public Optional<@NonNull SWRLBuiltInArgument> getBuiltInResult()
+  @Override public @NonNull Optional<@NonNull SWRLBuiltInArgument> getBuiltInResult()
   {
     if (this.builtInResult != null)
       return Optional.of(this.builtInResult);
@@ -131,7 +131,7 @@ class DefaultSWRLVariableBuiltInArgument extends DefaultSWRLBuiltInArgument impl
     this.isBound = true;
   }
 
-  @NonNull @Override public <@NonNull T> T accept(@NonNull SWRLBuiltInArgumentVisitorEx<@NonNull T> visitor)
+  @Override public @NonNull <@NonNull T> T accept(@NonNull SWRLBuiltInArgumentVisitorEx<@NonNull T> visitor)
   {
     return visitor.visit(this);
   }
@@ -146,7 +146,7 @@ class DefaultSWRLVariableBuiltInArgument extends DefaultSWRLBuiltInArgument impl
     visitor.visit(this);
   }
 
-  @NonNull @Override public <@NonNull O> O accept(@NonNull SWRLObjectVisitorEx<@NonNull O> visitor)
+  @Override public <O> O accept(@NonNull SWRLObjectVisitorEx<O> visitor)
   {
     return visitor.visit(this);
   }
@@ -156,7 +156,7 @@ class DefaultSWRLVariableBuiltInArgument extends DefaultSWRLBuiltInArgument impl
     visitor.visit(this);
   }
 
-  @NonNull @Override public <@NonNull O> O accept(@NonNull OWLObjectVisitorEx<@NonNull O> visitor)
+  @Override public <O> O accept(@NonNull OWLObjectVisitorEx<O> visitor)
   {
     return visitor.visit(this);
   }

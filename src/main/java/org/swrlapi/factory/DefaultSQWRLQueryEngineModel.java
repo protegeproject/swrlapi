@@ -7,7 +7,7 @@ import org.swrlapi.ui.model.SWRLRulesAndSQWRLQueriesTableModel;
 
 class DefaultSQWRLQueryEngineModel extends DefaultSWRLRuleEngineModel implements SQWRLQueryEngineModel
 {
-  @NonNull private SQWRLQueryEngine queryEngine;
+  private @NonNull SQWRLQueryEngine queryEngine;
 
   public DefaultSQWRLQueryEngineModel(@NonNull SQWRLQueryEngine sqwrlQueryEngine)
   {
@@ -23,7 +23,7 @@ class DefaultSQWRLQueryEngineModel extends DefaultSWRLRuleEngineModel implements
     super.updateModel(queryEngine);
   }
 
-  @NonNull @Override public SQWRLQueryEngine getSQWRLQueryEngine()
+  @Override public @NonNull SQWRLQueryEngine getSQWRLQueryEngine()
   {
     return this.queryEngine;
   }

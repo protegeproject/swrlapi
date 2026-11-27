@@ -19,33 +19,33 @@ class DefaultSWRLClassBuiltInArgument extends DefaultSWRLNamedBuiltInArgument im
     super(cls);
   }
 
-  @NonNull @Override public OWLClass getOWLClass()
+  @Override public @NonNull OWLClass getOWLClass()
   {
     return getOWLEntity().asOWLClass();
   }
 
-  @NonNull @Override public <@NonNull T> T accept(@NonNull SWRLBuiltInArgumentVisitorEx<@NonNull T> visitor)
+  @Override public @NonNull <@NonNull T> T accept(@NonNull SWRLBuiltInArgumentVisitorEx<@NonNull T> visitor)
   {
     return visitor.visit(this);
   }
 
-  @NonNull @Override public SWRLBuiltInArgumentType<?> getSWRLBuiltInArgumentType()
+  @Override public @NonNull SWRLBuiltInArgumentType<?> getSWRLBuiltInArgumentType()
   {
     return SWRLBuiltInArgumentType.CLASS;
   }
 
-  @NonNull @Override public SWRLClassBuiltInArgument asSWRLClassBuiltInArgument() throws SWRLBuiltInException
+  @Override public @NonNull SWRLClassBuiltInArgument asSWRLClassBuiltInArgument() throws SWRLBuiltInException
   {
     return this;
   }
 
-  @NonNull @Override public SWRLClassExpressionBuiltInArgument asSWRLClassExpressionBuiltInArgument()
+  @Override public @NonNull SWRLClassExpressionBuiltInArgument asSWRLClassExpressionBuiltInArgument()
     throws SWRLBuiltInException
   {
     return this;
   }
 
-  @NonNull @Override public OWLClassExpression getOWLClassExpression()
+  @Override public @NonNull OWLClassExpression getOWLClassExpression()
   {
     return getOWLClass();
   }

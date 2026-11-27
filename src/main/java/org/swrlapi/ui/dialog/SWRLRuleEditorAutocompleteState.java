@@ -7,8 +7,8 @@ import java.util.List;
 
 class SWRLRuleEditorAutoCompleteState
 {
-  @NonNull private final String prefix;
-  @NonNull private final List<@NonNull String> expansions;
+  private final @NonNull String prefix;
+  private final @NonNull List<@NonNull String> expansions;
   private final int textPosition;
   private int expansionIndex;
 
@@ -25,12 +25,12 @@ class SWRLRuleEditorAutoCompleteState
     return this.textPosition;
   }
 
-  @NonNull public String getPrefix()
+  public @NonNull String getPrefix()
   {
     return this.prefix;
   }
 
-  @NonNull public String getCurrentExpansion()
+  public @NonNull String getCurrentExpansion()
   {
     if (!this.expansions.isEmpty()) {
       return this.expansions.get(this.expansionIndex);
@@ -38,7 +38,7 @@ class SWRLRuleEditorAutoCompleteState
       return "";
   }
 
-  @NonNull public String getNextExpansion()
+  public @NonNull String getNextExpansion()
   {
     if (!this.expansions.isEmpty()) {
       this.expansionIndex++;

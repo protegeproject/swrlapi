@@ -24,9 +24,9 @@ import java.util.Comparator;
  */
 public final class OWLLiteralComparator implements Comparator<OWLLiteral>
 {
-  @NonNull private static final Comparator<String> naturalOrderComparator = NaturalOrderComparator.NUMERICAL_ORDER;
+  private static final @NonNull Comparator<String> naturalOrderComparator = NaturalOrderComparator.NUMERICAL_ORDER;
 
-  @NonNull public static final Comparator<OWLLiteral> COMPARATOR = new OWLLiteralComparator();
+  public static final @NonNull Comparator<OWLLiteral> COMPARATOR = new OWLLiteralComparator();
 
   @Override public int compare(@NonNull OWLLiteral l1, @NonNull OWLLiteral l2)
   {

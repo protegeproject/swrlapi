@@ -20,12 +20,12 @@ public class DefaultSWRLAPIOWLDataFactory extends OWLDataFactoryImpl implements 
 {
   private static final long serialVersionUID = 1L;
 
-  @NonNull private final IRIResolver iriResolver;
-  @NonNull private final OWLLiteralFactory owlLiteralFactory;
-  @NonNull private final OWLDatatypeFactory owlDatatypeFactory;
-  @NonNull private final LiteralFactory literalFactory;
-  @NonNull private final SWRLBuiltInArgumentFactory swrlBuiltInArgumentFactory;
-  @NonNull private final SQWRLResultValueFactory sqwrlResultValueFactory;
+  private final @NonNull IRIResolver iriResolver;
+  private final @NonNull OWLLiteralFactory owlLiteralFactory;
+  private final @NonNull OWLDatatypeFactory owlDatatypeFactory;
+  private final @NonNull LiteralFactory literalFactory;
+  private final @NonNull SWRLBuiltInArgumentFactory swrlBuiltInArgumentFactory;
+  private final @NonNull SQWRLResultValueFactory sqwrlResultValueFactory;
 
   public DefaultSWRLAPIOWLDataFactory(@NonNull IRIResolver iriResolver)
   {
@@ -37,76 +37,76 @@ public class DefaultSWRLAPIOWLDataFactory extends OWLDataFactoryImpl implements 
     this.sqwrlResultValueFactory = SWRLAPIInternalFactory.createSQWRLResultValueFactory(this.iriResolver);
   }
 
-  @NonNull @Override public SWRLBuiltInArgumentFactory getSWRLBuiltInArgumentFactory()
+  @Override public @NonNull SWRLBuiltInArgumentFactory getSWRLBuiltInArgumentFactory()
   {
     return this.swrlBuiltInArgumentFactory;
   }
 
-  @NonNull @Override public SWRLAPIBuiltInAtom getSWRLAPIBuiltInAtom(@NonNull String ruleName, @NonNull IRI builtInIRI,
+  @Override public @NonNull SWRLAPIBuiltInAtom getSWRLAPIBuiltInAtom(@NonNull String ruleName, @NonNull IRI builtInIRI,
     @NonNull String builtInPrefixedName, @NonNull List<@NonNull SWRLBuiltInArgument> arguments)
   {
     return SWRLAPIInternalFactory.createSWRLAPIBuiltInAtom(ruleName, builtInIRI, builtInPrefixedName, arguments);
   }
 
-  @NonNull @Override public SQWRLResultValueFactory getSQWRLResultValueFactory()
+  @Override public @NonNull SQWRLResultValueFactory getSQWRLResultValueFactory()
   {
     return this.sqwrlResultValueFactory;
   }
 
-  @NonNull @Override public OWLDeclarationAxiom getOWLClassDeclarationAxiom(@NonNull OWLClass cls)
+  @Override public @NonNull OWLDeclarationAxiom getOWLClassDeclarationAxiom(@NonNull OWLClass cls)
   {
     return getOWLDeclarationAxiom(cls);
   }
 
-  @NonNull @Override public OWLDeclarationAxiom getOWLIndividualDeclarationAxiom(OWLNamedIndividual individual)
+  @Override public @NonNull OWLDeclarationAxiom getOWLIndividualDeclarationAxiom(OWLNamedIndividual individual)
   {
     return getOWLDeclarationAxiom(individual);
   }
 
-  @NonNull @Override public OWLDeclarationAxiom getOWLObjectPropertyDeclarationAxiom(
+  @Override public @NonNull OWLDeclarationAxiom getOWLObjectPropertyDeclarationAxiom(
     @NonNull OWLObjectProperty property)
   {
     return getOWLDeclarationAxiom(property);
   }
 
-  @NonNull @Override public OWLDeclarationAxiom getOWLDataPropertyDeclarationAxiom(@NonNull OWLDataProperty property)
+  @Override public @NonNull OWLDeclarationAxiom getOWLDataPropertyDeclarationAxiom(@NonNull OWLDataProperty property)
   {
     return getOWLDeclarationAxiom(property);
   }
 
-  @NonNull @Override public OWLDeclarationAxiom getOWLAnnotationPropertyDeclarationAxiom(
+  @Override public @NonNull OWLDeclarationAxiom getOWLAnnotationPropertyDeclarationAxiom(
     @NonNull OWLAnnotationProperty property)
   {
     return getOWLDeclarationAxiom(property);
   }
 
-  @NonNull @Override public OWLDeclarationAxiom getOWLDatatypeDeclarationAxiom(@NonNull OWLDatatype datatype)
+  @Override public @NonNull OWLDeclarationAxiom getOWLDatatypeDeclarationAxiom(@NonNull OWLDatatype datatype)
   {
     return getOWLDeclarationAxiom(datatype);
   }
 
-  @NonNull @Override public OWLDatatypeFactory getOWLDatatypeFactory()
+  @Override public @NonNull OWLDatatypeFactory getOWLDatatypeFactory()
   {
     return this.owlDatatypeFactory;
   }
 
-  @NonNull @Override public OWLLiteralFactory getOWLLiteralFactory()
+  @Override public @NonNull OWLLiteralFactory getOWLLiteralFactory()
   {
     return this.owlLiteralFactory;
   }
 
-  @NonNull @Override public LiteralFactory getLiteralFactory()
+  @Override public @NonNull LiteralFactory getLiteralFactory()
   {
     return this.literalFactory;
   }
 
-  @NonNull @Override public OWLClass getInjectedOWLClass()
+  @Override public @NonNull OWLClass getInjectedOWLClass()
   {
     IRI iri = this.iriResolver.generateIRI();
     return getOWLClass(iri);
   }
 
-  @NonNull @Override public OWLNamedIndividual getInjectedOWLNamedIndividual()
+  @Override public @NonNull OWLNamedIndividual getInjectedOWLNamedIndividual()
   {
     IRI iri = this.iriResolver.generateIRI();
     return getOWLNamedIndividual(iri);

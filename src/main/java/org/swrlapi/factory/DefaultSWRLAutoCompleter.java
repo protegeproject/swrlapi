@@ -26,7 +26,7 @@ class DefaultSWRLAutoCompleter implements SWRLAutoCompleter
 {
   private static final Logger log = LoggerFactory.getLogger(DefaultSWRLAutoCompleter.class);
 
-  @NonNull private final List<@NonNull String> renderings;
+  private final @NonNull List<@NonNull String> renderings;
 
   public DefaultSWRLAutoCompleter(@NonNull SWRLAPIOWLOntology swrlapiowlOntology)
   {
@@ -73,7 +73,7 @@ class DefaultSWRLAutoCompleter implements SWRLAutoCompleter
     Collections.sort(this.renderings);
   }
 
-  @NonNull @Override public List<@NonNull String> getCompletions(@NonNull String prefix)
+  @Override public @NonNull List<@NonNull String> getCompletions(@NonNull String prefix)
   { // TODO Look at - not very efficient
     List<@NonNull String> completions = new ArrayList<>();
 

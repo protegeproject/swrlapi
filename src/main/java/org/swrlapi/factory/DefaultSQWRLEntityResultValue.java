@@ -10,9 +10,9 @@ import org.swrlapi.sqwrl.values.SQWRLEntityResultValue;
 
 abstract class DefaultSQWRLEntityResultValue extends DefaultSQWRLResultValue implements SQWRLEntityResultValue
 {
-  @NonNull private final IRI iri;
-  @NonNull private final String prefixedName;
-  @NonNull private final String shortForm;
+  private final @NonNull IRI iri;
+  private final @NonNull String prefixedName;
+  private final @NonNull String shortForm;
 
   DefaultSQWRLEntityResultValue(@NonNull IRI iri, @NonNull String prefixedName, @NonNull String shortForm)
   {
@@ -21,17 +21,17 @@ abstract class DefaultSQWRLEntityResultValue extends DefaultSQWRLResultValue imp
     this.shortForm = shortForm;
   }
 
-  @NonNull @Override public IRI getIRI()
+  @Override public @NonNull IRI getIRI()
   {
     return this.iri;
   }
 
-  @NonNull @Override public String getPrefixedName()
+  @Override public @NonNull String getPrefixedName()
   {
     return this.prefixedName;
   }
 
-  @NonNull @Override public String getShortName()
+  @Override public @NonNull String getShortName()
   {
     return this.shortForm;
   }
@@ -41,7 +41,7 @@ abstract class DefaultSQWRLEntityResultValue extends DefaultSQWRLResultValue imp
     return true;
   }
 
-  @NonNull @Override public SQWRLEntityResultValue asEntityResult() throws SQWRLException
+  @Override public @NonNull SQWRLEntityResultValue asEntityResult() throws SQWRLException
   {
     return this;
   }
@@ -72,7 +72,7 @@ abstract class DefaultSQWRLEntityResultValue extends DefaultSQWRLResultValue imp
     return this.iri.compareTo(o.getIRI());
   }
 
-   @NonNull @SideEffectFree @Override public String toString()
+   @SideEffectFree @Override public @NonNull String toString()
   {
     return this.prefixedName;
   }

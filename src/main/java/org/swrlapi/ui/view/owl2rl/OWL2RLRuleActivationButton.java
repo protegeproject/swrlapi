@@ -17,7 +17,7 @@ public class OWL2RLRuleActivationButton extends JCheckBox implements ActionListe
   private static final int TOOLTIP_PREFERRED_WIDTH = 160;
   private static final int TOOLTIP_PREFERRED_HEIGHT = 30;
 
-  @NonNull private final OWL2RLModel owl2RLModel;
+  private final @NonNull OWL2RLModel owl2RLModel;
   private final OWL2RLNames.OWL2RLRule rule;
 
   public OWL2RLRuleActivationButton(@NonNull OWL2RLModel owl2RLModel, OWL2RLNames.OWL2RLRule rule)
@@ -64,7 +64,7 @@ public class OWL2RLRuleActivationButton extends JCheckBox implements ActionListe
     getOWL2RLModel().updateView();
   }
 
-  @NonNull private OWL2RLModel getOWL2RLModel()
+  private @NonNull OWL2RLModel getOWL2RLModel()
   {
     return this.owl2RLModel;
   }

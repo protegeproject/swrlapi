@@ -1,5 +1,6 @@
 package org.swrlapi.factory;
 
+import org.checkerframework.checker.nullness.qual.Nullable;
 import org.checkerframework.checker.nullness.qual.NonNull;
 import org.semanticweb.owlapi.model.IRI;
 import org.semanticweb.owlapi.model.SWRLArgument;
@@ -26,11 +27,11 @@ public class DefaultSWRLAPIRule extends SWRLRuleImpl implements SWRLAPIRule
 {
   private static final long serialVersionUID = 1L;
 
-  @NonNull private final String ruleName;
-  @NonNull private final String comment;
-  @NonNull private final List<@NonNull SWRLAtom> bodyAtoms;
-  @NonNull private final List<@NonNull SWRLAtom> headAtoms;
-  @NonNull private boolean active;
+  private final @NonNull String ruleName;
+  private final @NonNull String comment;
+  private final @NonNull List<@NonNull SWRLAtom> bodyAtoms;
+  private final @NonNull List<@NonNull SWRLAtom> headAtoms;
+  private boolean active;
 
   public DefaultSWRLAPIRule(@NonNull String ruleName, @NonNull List<? extends @NonNull SWRLAtom> bodyAtoms,
     @NonNull List<? extends @NonNull SWRLAtom> headAtoms, @NonNull String comment, boolean isActive)
@@ -45,7 +46,7 @@ public class DefaultSWRLAPIRule extends SWRLRuleImpl implements SWRLAPIRule
     processBodyAtoms(bodyAtoms);
   }
 
-  @NonNull @Override public String getRuleName()
+  @Override public @NonNull String getRuleName()
   {
     return this.ruleName;
   }
@@ -66,48 +67,48 @@ public class DefaultSWRLAPIRule extends SWRLRuleImpl implements SWRLAPIRule
       SQWRLNames.getSQWRLBuiltInNames()).isEmpty();
   }
 
-  @NonNull @Override public String getComment()
+  @Override public @NonNull String getComment()
   {
     return this.comment;
   }
 
-  @NonNull @Override public List<@NonNull SWRLAtom> getHeadAtoms()
+  @Override public @NonNull List<@NonNull SWRLAtom> getHeadAtoms()
   {
     return this.headAtoms;
   }
 
-  @NonNull @Override public List<@NonNull SWRLAtom> getBodyAtoms()
+  @Override public @NonNull List<@NonNull SWRLAtom> getBodyAtoms()
   {
     return this.bodyAtoms;
   }
 
-  @NonNull @Override public List<@NonNull SWRLAtom> getNonBuiltInAtomsFromBody()
+  @Override public @NonNull List<@NonNull SWRLAtom> getNonBuiltInAtomsFromBody()
   {
     return getNonBuiltInAtoms(getBodyAtoms());
   }
 
-  @NonNull @Override public List<@NonNull SWRLAPIBuiltInAtom> getBuiltInAtomsFromHead()
+  @Override public @NonNull List<@NonNull SWRLAPIBuiltInAtom> getBuiltInAtomsFromHead()
   {
     return getBuiltInAtoms(getHeadAtoms());
   }
 
-  @NonNull @Override public List<@NonNull SWRLAtom> getNonBuiltInAtomsFromHead()
+  @Override public @NonNull List<@NonNull SWRLAtom> getNonBuiltInAtomsFromHead()
   {
     return getNonBuiltInAtoms(getHeadAtoms());
   }
 
-  @NonNull @Override public List<@NonNull SWRLAPIBuiltInAtom> getBuiltInAtomsFromHead(
+  @Override public @NonNull List<@NonNull SWRLAPIBuiltInAtom> getBuiltInAtomsFromHead(
     @NonNull Set<@NonNull String> builtInNames)
   {
     return getBuiltInAtoms(getHeadAtoms(), builtInNames);
   }
 
-  @NonNull @Override public List<@NonNull SWRLAPIBuiltInAtom> getBuiltInAtomsFromBody()
+  @Override public @NonNull List<@NonNull SWRLAPIBuiltInAtom> getBuiltInAtomsFromBody()
   {
     return getBuiltInAtoms(getBodyAtoms());
   }
 
-  @NonNull @Override public List<@NonNull SWRLAPIBuiltInAtom> getBuiltInAtomsFromBody(
+  @Override public @NonNull List<@NonNull SWRLAPIBuiltInAtom> getBuiltInAtomsFromBody(
     @NonNull Set<@NonNull String> builtInNames)
   {
     return getBuiltInAtoms(getBodyAtoms(), builtInNames);
@@ -162,7 +163,7 @@ public class DefaultSWRLAPIRule extends SWRLRuleImpl implements SWRLAPIRule
   /**
    * Reorganize body non-built atoms so that class atoms appear firsts, followed by other atom types.
    */
-  @NonNull private static List<@NonNull SWRLAtom> reorganizeBodyNonBuiltInAtoms(
+  private static @NonNull List<@NonNull SWRLAtom> reorganizeBodyNonBuiltInAtoms(
     @NonNull List<@NonNull SWRLAtom> bodyNonBuiltInAtoms)
   {
     List<@NonNull SWRLAtom> bodyClassAtoms = new ArrayList<>();
@@ -182,7 +183,7 @@ public class DefaultSWRLAPIRule extends SWRLRuleImpl implements SWRLAPIRule
     return result;
   }
 
-  @NonNull private List<@NonNull SWRLAPIBuiltInAtom> getBuiltInAtoms(@NonNull List<@NonNull SWRLAtom> atoms)
+  private @NonNull List<@NonNull SWRLAPIBuiltInAtom> getBuiltInAtoms(@NonNull List<@NonNull SWRLAtom> atoms)
   {
     List<@NonNull SWRLAPIBuiltInAtom> result = new ArrayList<>();
 
@@ -195,7 +196,7 @@ public class DefaultSWRLAPIRule extends SWRLRuleImpl implements SWRLAPIRule
     return result;
   }
 
-  @NonNull private List<@NonNull SWRLAtom> getNonBuiltInAtoms(@NonNull List<@NonNull SWRLAtom> atoms)
+  private @NonNull List<@NonNull SWRLAtom> getNonBuiltInAtoms(@NonNull List<@NonNull SWRLAtom> atoms)
   {
     List<@NonNull SWRLAtom> result = new ArrayList<>();
 
@@ -207,7 +208,7 @@ public class DefaultSWRLAPIRule extends SWRLRuleImpl implements SWRLAPIRule
     return result;
   }
 
-  @NonNull private List<@NonNull SWRLAPIBuiltInAtom> getBuiltInAtoms(@NonNull List<@NonNull SWRLAtom> atoms,
+  private @NonNull List<@NonNull SWRLAPIBuiltInAtom> getBuiltInAtoms(@NonNull List<@NonNull SWRLAtom> atoms,
     @NonNull Set<@NonNull String> builtInNames)
   {
     List<@NonNull SWRLAPIBuiltInAtom> result = new ArrayList<>();
@@ -222,7 +223,7 @@ public class DefaultSWRLAPIRule extends SWRLRuleImpl implements SWRLAPIRule
     return result;
   }
 
-  @NonNull private static Set<@NonNull IRI> getReferencedVariableIRIs(@NonNull SWRLAtom atom)
+  private static @NonNull Set<@NonNull IRI> getReferencedVariableIRIs(@NonNull SWRLAtom atom)
   {
     Set<@NonNull IRI> referencedVariableIRIs = new HashSet<>();
 
@@ -235,7 +236,7 @@ public class DefaultSWRLAPIRule extends SWRLRuleImpl implements SWRLAPIRule
     return referencedVariableIRIs;
   }
 
-  @Override public boolean equals(Object o)
+  @Override public boolean equals(@Nullable Object o)
   {
     if (this == o)
       return true;

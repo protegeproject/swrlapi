@@ -1,5 +1,6 @@
 package org.swrlapi.owl2rl;
 
+import java.util.Optional;
 import org.checkerframework.checker.nullness.qual.NonNull;
 
 import java.util.ArrayList;
@@ -18,16 +19,16 @@ import java.util.Set;
  */
 public abstract class AbstractOWL2RLEngine implements OWL2RLEngine
 {
-  @NonNull private final Set<OWL2RLRule> rules;
-  @NonNull private final List<OWL2RLRuleTable> ruleTables;
-  @NonNull private final OWL2RLPersistenceLayer persistenceLayer;
-  @NonNull private final Map<OWL2RLRuleTable, @NonNull List<OWL2RLRule>> table2RulesMap;
-  @NonNull private final Set<@NonNull Set<OWL2RLRule>> groupedRuleSets;
-  @NonNull private final Set<OWL2RLRule> unsupportedRules;
-  @NonNull private final Set<OWL2RLRule> permanentlyOnRules;
-  @NonNull private final Set<OWL2RLRule> switchableRules;
+  private final @NonNull Set<OWL2RLRule> rules;
+  private final @NonNull List<OWL2RLRuleTable> ruleTables;
+  private final @NonNull OWL2RLPersistenceLayer persistenceLayer;
+  private final @NonNull Map<OWL2RLRuleTable, @NonNull List<OWL2RLRule>> table2RulesMap;
+  private final @NonNull Set<@NonNull Set<OWL2RLRule>> groupedRuleSets;
+  private final @NonNull Set<OWL2RLRule> unsupportedRules;
+  private final @NonNull Set<OWL2RLRule> permanentlyOnRules;
+  private final @NonNull Set<OWL2RLRule> switchableRules;
 
-  @NonNull private Set<OWL2RLRule> enabledRules;
+  private @NonNull Set<OWL2RLRule> enabledRules;
   private boolean ruleSelectionChanged;
 
   protected AbstractOWL2RLEngine(@NonNull OWL2RLPersistenceLayer persistenceLayer,
@@ -81,7 +82,7 @@ public abstract class AbstractOWL2RLEngine implements OWL2RLEngine
     return this.ruleSelectionChanged;
   }
 
-  @NonNull @Override public List<OWL2RLRuleTable> getRuleTables()
+  @Override public @NonNull List<OWL2RLRuleTable> getRuleTables()
   {
     return this.ruleTables;
   }
@@ -96,32 +97,33 @@ public abstract class AbstractOWL2RLEngine implements OWL2RLEngine
     return this.ruleTables.size();
   }
 
-  @NonNull @Override public List<OWL2RLRule> getRules()
+  @Override public @NonNull List<OWL2RLRule> getRules()
   {
     return new ArrayList<>(this.rules);
   }
 
-  @NonNull @Override public List<OWL2RLRule> getRules(OWL2RLRuleTable table)
+  @Override public @NonNull List<OWL2RLRule> getRules(OWL2RLRuleTable table)
   {
-    return this.table2RulesMap.get(table);
+    return Optional.ofNullable(this.table2RulesMap.get(table))
+      .orElseThrow(() -> new IllegalStateException("missing internal map entry"));
   }
 
-  @NonNull @Override public Set<OWL2RLRule> getEnabledRules()
+  @Override public @NonNull Set<OWL2RLRule> getEnabledRules()
   {
     return this.enabledRules;
   }
 
-  @NonNull @Override public Set<OWL2RLRule> getUnsupportedRules()
+  @Override public @NonNull Set<OWL2RLRule> getUnsupportedRules()
   {
     return this.unsupportedRules;
   }
 
-  @NonNull @Override public Set<OWL2RLRule> getPermanentlyOnRules()
+  @Override public @NonNull Set<OWL2RLRule> getPermanentlyOnRules()
   {
     return this.permanentlyOnRules;
   }
 
-  @NonNull @Override public Set<OWL2RLRule> getSwitchableRules()
+  @Override public @NonNull Set<OWL2RLRule> getSwitchableRules()
   {
     return this.switchableRules;
   }
@@ -145,7 +147,8 @@ public abstract class AbstractOWL2RLEngine implements OWL2RLEngine
   @Override public void enableTables(OWL2RLRuleTable... enabledTables)
   {
     for (OWL2RLRuleTable table : enabledTables) {
-      this.enabledRules.addAll(new ArrayList<>(this.table2RulesMap.get(table)));
+      this.enabledRules.addAll(new ArrayList<>(Optional.ofNullable(this.table2RulesMap.get(table))
+        .orElseThrow(() -> new IllegalStateException("missing internal map entry"))));
     }
     setRuleSelectionChanged();
     getOWL2RLPersistenceLayer().setEnabledRules(this.enabledRules);
@@ -156,7 +159,8 @@ public abstract class AbstractOWL2RLEngine implements OWL2RLEngine
     Set<OWL2RLRule> disabledRules = new HashSet<>();
 
     for (OWL2RLRuleTable table : disabledTables)
-      disabledRules.addAll(new ArrayList<>(this.table2RulesMap.get(table)));
+      disabledRules.addAll(new ArrayList<>(Optional.ofNullable(this.table2RulesMap.get(table))
+        .orElseThrow(() -> new IllegalStateException("missing internal map entry"))));
 
     this.enabledRules.removeAll(disabledRules);
 
@@ -173,7 +177,7 @@ public abstract class AbstractOWL2RLEngine implements OWL2RLEngine
     getOWL2RLPersistenceLayer().setEnabledRules(this.enabledRules);
   }
 
-  @NonNull @Override public OWL2RLPersistenceLayer getOWL2RLPersistenceLayer()
+  @Override public @NonNull OWL2RLPersistenceLayer getOWL2RLPersistenceLayer()
   {
     return this.persistenceLayer;
   }
@@ -238,7 +242,7 @@ public abstract class AbstractOWL2RLEngine implements OWL2RLEngine
    * Find other rules that are grouped with this rule. Grouped rules are enabled and disabled together. The rule itself
    * is added to the group and associated rules (if any) are then found and added.
    */
-  @NonNull private Set<OWL2RLRule> getGroup(OWL2RLRule rule)
+  private @NonNull Set<OWL2RLRule> getGroup(OWL2RLRule rule)
   {
     Set<OWL2RLRule> result = new HashSet<>();
 

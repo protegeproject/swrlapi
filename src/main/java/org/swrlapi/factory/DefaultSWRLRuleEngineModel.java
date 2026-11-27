@@ -25,13 +25,13 @@ public class DefaultSWRLRuleEngineModel implements SWRLRuleEngineModel
 {
   private static final Logger log = LoggerFactory.getLogger(DefaultSWRLRuleEngineModel.class);
 
-  @NonNull private final OWLOntologyManager ontologyManager;
-  @NonNull private SWRLAPIOWLOntology swrlapiOWLOntology;
-  @NonNull private SWRLRuleEngine swrlRuleEngine;
-  @NonNull private OWL2RLEngine owl2RLEngine;
+  private final @NonNull OWLOntologyManager ontologyManager;
+  private @NonNull SWRLAPIOWLOntology swrlapiOWLOntology;
+  private @NonNull SWRLRuleEngine swrlRuleEngine;
+  private @NonNull OWL2RLEngine owl2RLEngine;
 
-  @NonNull protected final SWRLRulesAndSQWRLQueriesTableModel swrlRulesAndSQWRLQueriesTableModel;
-  @NonNull private final OWL2RLModel owl2RLModel;
+  protected final @NonNull SWRLRulesAndSQWRLQueriesTableModel swrlRulesAndSQWRLQueriesTableModel;
+  private final @NonNull OWL2RLModel owl2RLModel;
 
   public DefaultSWRLRuleEngineModel(@NonNull SWRLRuleEngine swrlRuleEngine)
   {
@@ -75,7 +75,7 @@ public class DefaultSWRLRuleEngineModel implements SWRLRuleEngineModel
     updateView();
   }
 
-  @NonNull protected OWLOntology createOWLOntology() throws OWLOntologyCreationException
+  protected @NonNull OWLOntology createOWLOntology() throws OWLOntologyCreationException
   {
     this.ontologyManager.removeOntology(this.swrlRuleEngine.getOWLOntology());
     return this.ontologyManager.createOntology();
@@ -86,38 +86,38 @@ public class DefaultSWRLRuleEngineModel implements SWRLRuleEngineModel
     this.getOWLOntology().getOWLOntologyManager().saveOntology(getOWLOntology(), IRI.create(file.toURI()));
   }
 
-  @NonNull protected OWLOntology createOWLOntology(@NonNull File file) throws OWLOntologyCreationException
+  protected @NonNull OWLOntology createOWLOntology(@NonNull File file) throws OWLOntologyCreationException
   {
     this.ontologyManager.removeOntology(this.swrlRuleEngine.getOWLOntology());
     return this.ontologyManager.loadOntologyFromOntologyDocument(file);
   }
 
-  @NonNull @Override public SWRLRuleEngine getSWRLRuleEngine()
+  @Override public @NonNull SWRLRuleEngine getSWRLRuleEngine()
   {
     return this.swrlRuleEngine;
   }
 
-  @NonNull @Override public SWRLParser createSWRLParser()
+  @Override public @NonNull SWRLParser createSWRLParser()
   {
     return this.swrlRuleEngine.createSWRLParser();
   }
 
-  @NonNull @Override public SWRLAutoCompleter createSWRLAutoCompleter()
+  @Override public @NonNull SWRLAutoCompleter createSWRLAutoCompleter()
   {
     return this.swrlRuleEngine.createSWRLAutoCompleter();
   }
 
-  @NonNull @Override public SWRLRuleRenderer createSWRLRuleRenderer()
+  @Override public @NonNull SWRLRuleRenderer createSWRLRuleRenderer()
   {
     return this.swrlRuleEngine.createSWRLRuleRenderer();
   }
 
-  @NonNull @Override public SWRLRulesAndSQWRLQueriesTableModel getSWRLRulesTableModel()
+  @Override public @NonNull SWRLRulesAndSQWRLQueriesTableModel getSWRLRulesTableModel()
   {
     return this.swrlRulesAndSQWRLQueriesTableModel;
   }
 
-  @NonNull @Override public OWL2RLModel getOWL2RLModel()
+  @Override public @NonNull OWL2RLModel getOWL2RLModel()
   {
     return this.owl2RLModel;
   }
@@ -149,7 +149,7 @@ public class DefaultSWRLRuleEngineModel implements SWRLRuleEngineModel
 
   @Override public void updateView() { this.swrlRulesAndSQWRLQueriesTableModel.updateView(); }
 
-  @NonNull private OWLOntology getOWLOntology()
+  private @NonNull OWLOntology getOWLOntology()
   {
     return this.swrlRuleEngine.getOWLOntology();
   }

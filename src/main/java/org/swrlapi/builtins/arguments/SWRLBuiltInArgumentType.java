@@ -8,21 +8,21 @@ import java.util.List;
 
 public final class SWRLBuiltInArgumentType<E extends SWRLBuiltInArgument>
 {
-  @NonNull public static final SWRLBuiltInArgumentType<SWRLVariableBuiltInArgument> VARIABLE;
-  @NonNull public static final SWRLBuiltInArgumentType<SWRLMultiValueVariableBuiltInArgument> MULTI_VALUE_VARIABLE;
-  @NonNull public static final SWRLBuiltInArgumentType<SQWRLCollectionVariableBuiltInArgument> COLLECTION_VARIABLE;
-  @NonNull public static final SWRLBuiltInArgumentType<SWRLLiteralBuiltInArgument> LITERAL;
-  @NonNull public static final SWRLBuiltInArgumentType<SWRLClassBuiltInArgument> CLASS;
-  @NonNull public static final SWRLBuiltInArgumentType<SWRLClassExpressionBuiltInArgument> CLASS_EXPRESSION;
-  @NonNull public static final SWRLBuiltInArgumentType<SWRLNamedIndividualBuiltInArgument> NAMED_INDIVIDUAL;
-  @NonNull public static final SWRLBuiltInArgumentType<SWRLObjectPropertyBuiltInArgument> OBJECT_PROPERTY;
-  @NonNull public static final SWRLBuiltInArgumentType<SWRLObjectPropertyExpressionBuiltInArgument> OBJECT_PROPERTY_EXPRESSION;
-  @NonNull public static final SWRLBuiltInArgumentType<SWRLDataPropertyBuiltInArgument> DATA_PROPERTY;
-  @NonNull public static final SWRLBuiltInArgumentType<SWRLDataPropertyExpressionBuiltInArgument> DATA_PROPERTY_EXPRESSION;
-  @NonNull public static final SWRLBuiltInArgumentType<SWRLAnnotationPropertyBuiltInArgument> ANNOTATION_PROPERTY;
-  @NonNull public static final SWRLBuiltInArgumentType<SWRLDatatypeBuiltInArgument> DATATYPE;
+  public static final @NonNull SWRLBuiltInArgumentType<SWRLVariableBuiltInArgument> VARIABLE;
+  public static final @NonNull SWRLBuiltInArgumentType<SWRLMultiValueVariableBuiltInArgument> MULTI_VALUE_VARIABLE;
+  public static final @NonNull SWRLBuiltInArgumentType<SQWRLCollectionVariableBuiltInArgument> COLLECTION_VARIABLE;
+  public static final @NonNull SWRLBuiltInArgumentType<SWRLLiteralBuiltInArgument> LITERAL;
+  public static final @NonNull SWRLBuiltInArgumentType<SWRLClassBuiltInArgument> CLASS;
+  public static final @NonNull SWRLBuiltInArgumentType<SWRLClassExpressionBuiltInArgument> CLASS_EXPRESSION;
+  public static final @NonNull SWRLBuiltInArgumentType<SWRLNamedIndividualBuiltInArgument> NAMED_INDIVIDUAL;
+  public static final @NonNull SWRLBuiltInArgumentType<SWRLObjectPropertyBuiltInArgument> OBJECT_PROPERTY;
+  public static final @NonNull SWRLBuiltInArgumentType<SWRLObjectPropertyExpressionBuiltInArgument> OBJECT_PROPERTY_EXPRESSION;
+  public static final @NonNull SWRLBuiltInArgumentType<SWRLDataPropertyBuiltInArgument> DATA_PROPERTY;
+  public static final @NonNull SWRLBuiltInArgumentType<SWRLDataPropertyExpressionBuiltInArgument> DATA_PROPERTY_EXPRESSION;
+  public static final @NonNull SWRLBuiltInArgumentType<SWRLAnnotationPropertyBuiltInArgument> ANNOTATION_PROPERTY;
+  public static final @NonNull SWRLBuiltInArgumentType<SWRLDatatypeBuiltInArgument> DATATYPE;
 
-  @NonNull public static final List<SWRLBuiltInArgumentType<?>> VALUES;
+  public static final @NonNull List<SWRLBuiltInArgumentType<?>> VALUES;
 
   private SWRLBuiltInArgumentType() {}
 

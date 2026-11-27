@@ -19,33 +19,33 @@ class DefaultSWRLDataPropertyBuiltInArgument extends DefaultSWRLNamedBuiltInArgu
     super(property);
   }
 
-  @NonNull @Override public SWRLBuiltInArgumentType<?> getSWRLBuiltInArgumentType()
+  @Override public @NonNull SWRLBuiltInArgumentType<?> getSWRLBuiltInArgumentType()
   {
     return SWRLBuiltInArgumentType.DATA_PROPERTY;
   }
 
-  @NonNull @Override public OWLDataProperty getOWLDataProperty()
+  @Override public @NonNull OWLDataProperty getOWLDataProperty()
   {
     return getOWLEntity().asOWLDataProperty();
   }
 
-  @NonNull @Override public OWLDataPropertyExpression getOWLDataPropertyExpression()
+  @Override public @NonNull OWLDataPropertyExpression getOWLDataPropertyExpression()
   {
     return getOWLDataProperty();
   }
 
-  @NonNull @Override public <@NonNull T> T accept(@NonNull SWRLBuiltInArgumentVisitorEx<@NonNull T> visitor)
+  @Override public @NonNull <@NonNull T> T accept(@NonNull SWRLBuiltInArgumentVisitorEx<@NonNull T> visitor)
   {
     return visitor.visit(this);
   }
 
-  @NonNull @Override public SWRLDataPropertyBuiltInArgument asSWRLDataPropertyBuiltInArgument()
+  @Override public @NonNull SWRLDataPropertyBuiltInArgument asSWRLDataPropertyBuiltInArgument()
     throws SWRLBuiltInException
   {
     return this;
   }
 
-  @NonNull @Override public SWRLDataPropertyBuiltInArgument asSWRLDataPropertyExpressionBuiltInArgument()
+  @Override public @NonNull SWRLDataPropertyBuiltInArgument asSWRLDataPropertyExpressionBuiltInArgument()
     throws SWRLBuiltInException
   {
     return this;

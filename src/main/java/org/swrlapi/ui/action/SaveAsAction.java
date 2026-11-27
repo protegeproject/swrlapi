@@ -18,9 +18,9 @@ public class SaveAsAction implements ActionListener
   private static final String FILE_EXTENSION = "owl";
   private static final String ERROR_TITLE = "Error";
 
-  @NonNull private final Component parent;
-  @NonNull private final SWRLRuleEngineDialogManager dialogManager;
-  @NonNull private final FileBackedOntologyModel ontologyModel;
+  private final @NonNull Component parent;
+  private final @NonNull SWRLRuleEngineDialogManager dialogManager;
+  private final @NonNull FileBackedOntologyModel ontologyModel;
 
   public SaveAsAction(@NonNull Component parent, @NonNull FileBackedOntologyModel ontologyModel,
       @NonNull SWRLRuleEngineDialogManager dialogManager)
@@ -42,6 +42,8 @@ public class SaveAsAction implements ActionListener
 
     if (fileChooser.showSaveDialog(this.parent) == JFileChooser.APPROVE_OPTION) {
       File file = fileChooser.getSelectedFile();
+      if (file == null)
+        return;
 
       try {
         this.ontologyModel.saveAs(file);

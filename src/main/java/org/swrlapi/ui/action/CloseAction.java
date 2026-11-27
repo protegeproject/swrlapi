@@ -16,9 +16,9 @@ public class CloseAction implements ActionListener
   private static final String MESSAGE = "Do you really want to close the ontology?";
   private static final String ERROR_TITLE = "Error";
 
-  @NonNull private final Component parent;
-  @NonNull private final FileBackedOntologyModel ontologyModel;
-  @NonNull private final SWRLRuleEngineDialogManager dialogManager;
+  private final @NonNull Component parent;
+  private final @NonNull FileBackedOntologyModel ontologyModel;
+  private final @NonNull SWRLRuleEngineDialogManager dialogManager;
 
   public CloseAction(@NonNull Component parent, @NonNull FileBackedOntologyModel ontologyModel,
       @NonNull SWRLRuleEngineDialogManager dialogManager)

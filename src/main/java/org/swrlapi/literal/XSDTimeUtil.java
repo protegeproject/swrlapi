@@ -13,20 +13,28 @@ import javax.xml.namespace.QName;
 
 public class XSDTimeUtil
 {
-  @NonNull private static final String xsdDateTimeFormatString = "yyyy-MM-dd'T'HH:mm:ss.SSSXXX";
-  @NonNull private static final String xsdDateFormatString = "yyyy-MM-dd";
-  @NonNull private static final String jdbcDateTimeFormatString = "y-M-d h:m:s.S";
-  @NonNull private static final String jdbcDateFormatString = "y-M-d";
+  private static final @NonNull String xsdDateTimeFormatString = "yyyy-MM-dd'T'HH:mm:ss.SSSXXX";
+  private static final @NonNull String xsdDateFormatString = "yyyy-MM-dd";
+  private static final @NonNull String jdbcDateTimeFormatString = "y-M-d h:m:s.S";
+  private static final @NonNull String jdbcDateFormatString = "y-M-d";
 
+  // The private supplier initializes a non-null value for every thread.
+  @SuppressWarnings("nullness:type.argument")
   private static final ThreadLocal<@NonNull SimpleDateFormat> xsdDateTimeFormat = ThreadLocal
     .withInitial(() -> new SimpleDateFormat(xsdDateTimeFormatString));
 
+  // The private supplier initializes a non-null value for every thread.
+  @SuppressWarnings("nullness:type.argument")
   private static final ThreadLocal<@NonNull SimpleDateFormat> xsdDateFormat = ThreadLocal
     .withInitial(() -> new SimpleDateFormat(xsdDateFormatString));
 
+  // The private supplier initializes a non-null value for every thread.
+  @SuppressWarnings("nullness:type.argument")
   private static final ThreadLocal<@NonNull SimpleDateFormat> jdbcDateTimeFormat = ThreadLocal
     .withInitial(() -> new SimpleDateFormat(jdbcDateTimeFormatString));
 
+  // The private supplier initializes a non-null value for every thread.
+  @SuppressWarnings("nullness:type.argument")
   private static final ThreadLocal<@NonNull SimpleDateFormat> jdbcDateFormat = ThreadLocal
     .withInitial(() -> new SimpleDateFormat(jdbcDateFormatString));
 
@@ -298,20 +306,22 @@ public class XSDTimeUtil
   {
     Calendar result = new GregorianCalendar();
     result.setTime(date);
-    int months = Math.addExact(Math.multiplyExact(getYearsFromAxisDuration(duration), 12),
-      getMonthsFromAxisDuration(duration));
-    result.add(Calendar.MONTH, Math.multiplyExact(direction, months));
-    return result.getTime();
+    int months = totalMonths(duration).multiply(java.math.BigDecimal.valueOf(direction)).intValueExact();
+    long year = result.get(Calendar.ERA) == GregorianCalendar.BC ? 1L - result.get(Calendar.YEAR) : result.get(Calendar.YEAR);
+    long expectedYear = Math.floorDiv(year * 12 + result.get(Calendar.MONTH) + months, 12);
+    result.add(Calendar.MONTH, months);
+    java.util.Date shifted = result.getTime();
+    long actualYear = result.get(Calendar.ERA) == GregorianCalendar.BC ? 1L - result.get(Calendar.YEAR) : result.get(Calendar.YEAR);
+    if (actualYear != expectedYear)
+      throw new ArithmeticException("Date exceeds the millisecond range");
+    return shifted;
   }
 
   private static java.util.Date shiftDayDuration(java.util.Date date,
     org.apache.axis.types.Duration duration, int direction)
   {
-    java.math.BigDecimal seconds = java.math.BigDecimal.valueOf(getDaysFromAxisDuration(duration)).multiply(java.math.BigDecimal.valueOf(86400))
-      .add(java.math.BigDecimal.valueOf(getHoursFromAxisDuration(duration)).multiply(java.math.BigDecimal.valueOf(3600)))
-      .add(java.math.BigDecimal.valueOf(getMinutesFromAxisDuration(duration)).multiply(java.math.BigDecimal.valueOf(60)))
-      .add(java.math.BigDecimal.valueOf(getSecondsFromAxisDuration(duration)));
-    long millis = seconds.multiply(java.math.BigDecimal.valueOf(1000)).longValue();
+    // Date has millisecond precision; retain truncation but reject integer overflow.
+    long millis = totalSeconds(duration).movePointRight(3).setScale(0, java.math.RoundingMode.DOWN).longValueExact();
     return new java.util.Date(Math.addExact(date.getTime(), Math.multiplyExact(direction, millis)));
   }
 
@@ -335,17 +345,17 @@ public class XSDTimeUtil
     return subtractDates(date1, date2);
   }
 
-  @NonNull public static String utilDate2XSDDateTimeString(java.util.@NonNull Date date)
+  public static @NonNull String utilDate2XSDDateTimeString(java.util.@NonNull Date date)
   {
     return xsdDateTimeFormat.get().format(date);
   }
 
-  @NonNull public static String utilDate2XSDDateString(java.util.@NonNull Date date)
+  public static @NonNull String utilDate2XSDDateString(java.util.@NonNull Date date)
   {
     return xsdDateFormat.get().format(date);
   }
 
-  @NonNull public static String utilDate2XSDTimeString(java.util.@NonNull Date date)
+  public static @NonNull String utilDate2XSDTimeString(java.util.@NonNull Date date)
   {
     Calendar calendar = new GregorianCalendar();
     calendar.setTime(date);
@@ -367,7 +377,7 @@ public class XSDTimeUtil
 
   public static java.util.@NonNull Date xsdDateTimeString2UtilDate(@NonNull String content)
   {
-    return parseXSDCalendar(content, DatatypeConstants.DATETIME).toGregorianCalendar().getTime();
+    return checkedUtilDate(parseXSDCalendar(content, DatatypeConstants.DATETIME));
   }
 
   public static java.util.@NonNull Date xsdDate2UtilDate(@NonNull XSDDate date)
@@ -377,7 +387,7 @@ public class XSDTimeUtil
 
   public static java.util.@NonNull Date xsdDateString2UtilDate(@NonNull String content)
   {
-    return parseXSDCalendar(content, DatatypeConstants.DATE).toGregorianCalendar().getTime();
+    return checkedUtilDate(parseXSDCalendar(content, DatatypeConstants.DATE));
   }
 
   public static java.util.@NonNull Date xsdTimeString2UtilDate(@NonNull String content)
@@ -413,12 +423,12 @@ public class XSDTimeUtil
     return new PreciseDuration(content);
   }
 
-  @NonNull public static String date2JDBCDateTimeString(java.util.@NonNull Date date)
+  public static @NonNull String date2JDBCDateTimeString(java.util.@NonNull Date date)
   {
     return jdbcDateTimeFormat.get().format(date);
   }
 
-  @NonNull public static String date2JDBCDateString(java.util.Date date)
+  public static @NonNull String date2JDBCDateString(java.util.Date date)
   {
     return jdbcDateFormat.get().format(date);
   }
@@ -439,6 +449,17 @@ public class XSDTimeUtil
     } catch (ParseException e) {
       throw new IllegalArgumentException("Invalid JDBC date " + content);
     }
+  }
+
+  private static java.util.Date checkedUtilDate(XMLGregorianCalendar value)
+  {
+    GregorianCalendar calendar = value.toGregorianCalendar();
+    java.util.Date date = calendar.getTime();
+    java.math.BigInteger year = java.math.BigInteger.valueOf(calendar.get(Calendar.YEAR));
+    if (calendar.get(Calendar.ERA) == GregorianCalendar.BC) year = year.negate();
+    if (!year.equals(value.getEonAndYear()))
+      throw new IllegalArgumentException("Date exceeds the millisecond range: " + value);
+    return date;
   }
 
   private static XMLGregorianCalendar parseXSDCalendar(String content, QName expectedType)

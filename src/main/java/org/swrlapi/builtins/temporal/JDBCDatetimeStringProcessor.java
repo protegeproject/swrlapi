@@ -1,6 +1,6 @@
 package org.swrlapi.builtins.temporal;
 
-import org.jetbrains.annotations.NotNull;
+import org.checkerframework.checker.nullness.qual.NonNull;
 
 import java.sql.Timestamp;
 import java.text.SimpleDateFormat;
@@ -31,8 +31,8 @@ class JDBCDatetimeStringProcessor extends DatetimeStringProcessor
     super(new SimpleDateFormat("y-M-d h:m:s.S"), _delimiters, _gTokenIndex, _datetimeRoundDownPadding, _datetimeRoundUpPadding);
   }
 
-  @NotNull @Override
-  protected String constructDatetimeStringFromMillisecondsFrom1970Count(long millisecondsFrom1970)
+  @Override protected
+  @NonNull String constructDatetimeStringFromMillisecondsFrom1970Count(long millisecondsFrom1970)
   {
     Timestamp ts = new Timestamp(millisecondsFrom1970);
 

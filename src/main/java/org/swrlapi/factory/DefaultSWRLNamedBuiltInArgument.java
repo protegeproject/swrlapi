@@ -22,7 +22,7 @@ abstract class DefaultSWRLNamedBuiltInArgument extends DefaultSWRLBuiltInArgumen
 {
   private static final long serialVersionUID = 1L;
 
-  @NonNull private final OWLEntity entity;
+  private final @NonNull OWLEntity entity;
 
   protected DefaultSWRLNamedBuiltInArgument(@NonNull OWLEntity entity)
   {
@@ -34,12 +34,12 @@ abstract class DefaultSWRLNamedBuiltInArgument extends DefaultSWRLBuiltInArgumen
     return this.entity;
   }
 
-  @NonNull @Override public IRI getIRI()
+  @Override public @NonNull IRI getIRI()
   {
     return this.entity.getIRI();
   }
 
-  @NonNull @Override public SWRLNamedBuiltInArgument asSWRLNamedBuiltInArgument()
+  @Override public @NonNull SWRLNamedBuiltInArgument asSWRLNamedBuiltInArgument()
   {
     return this;
   }
@@ -82,7 +82,7 @@ abstract class DefaultSWRLNamedBuiltInArgument extends DefaultSWRLBuiltInArgumen
     visitor.visit(this);
   }
 
-  @NonNull @Override public <O> O accept(@NonNull SWRLObjectVisitorEx<@NonNull O> visitor)
+  @Override public <O> O accept(@NonNull SWRLObjectVisitorEx<O> visitor)
   {
     return visitor.visit(this);
   }
@@ -92,12 +92,12 @@ abstract class DefaultSWRLNamedBuiltInArgument extends DefaultSWRLBuiltInArgumen
     visitor.visit(this);
   }
 
-  @NonNull @Override public <O> O accept(@NonNull OWLObjectVisitorEx<@NonNull O> visitor)
+  @Override public <O> O accept(@NonNull OWLObjectVisitorEx<O> visitor)
   {
     return visitor.visit(this);
   }
 
-   @NonNull @SideEffectFree @Override public String toString()
+   @SideEffectFree @Override public @NonNull String toString()
   {
     return this.entity.toString();
   }

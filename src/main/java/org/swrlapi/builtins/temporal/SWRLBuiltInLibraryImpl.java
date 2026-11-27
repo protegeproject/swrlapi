@@ -64,7 +64,7 @@ public class SWRLBuiltInLibraryImpl extends AbstractSWRLBuiltInLibrary
   private static final String HasStartTimePropertyName = NAMESPACE + "hasStartTime";
   private static final String HasFinishTimePropertyName = NAMESPACE + "hasFinishTime";
 
-  @NonNull private final Temporal temporal;
+  private final @NonNull Temporal temporal;
 
   public SWRLBuiltInLibraryImpl()
   {
@@ -662,7 +662,7 @@ public class SWRLBuiltInLibraryImpl extends AbstractSWRLBuiltInLibrary
     }
   }
 
-  @NonNull private Period getTwoInstantArgumentsAsAPeriod(int firstArgumentNumber, int secondArgumentNumber,
+  private @NonNull Period getTwoInstantArgumentsAsAPeriod(int firstArgumentNumber, int secondArgumentNumber,
     @NonNull List<@NonNull SWRLBuiltInArgument> arguments, int granularity)
     throws SWRLBuiltInException, TemporalException
   {
@@ -677,7 +677,7 @@ public class SWRLBuiltInLibraryImpl extends AbstractSWRLBuiltInLibrary
     return new Period(this.temporal, i1, i2, granularity);
   }
 
-  @NonNull private Period getArgumentAsAPeriod(int argumentNumber,
+  private @NonNull Period getArgumentAsAPeriod(int argumentNumber,
     @NonNull List<@NonNull SWRLBuiltInArgument> arguments, int granularity)
     throws SWRLBuiltInException, TemporalException
   {
@@ -714,7 +714,7 @@ public class SWRLBuiltInLibraryImpl extends AbstractSWRLBuiltInLibrary
           + ExtendedPropositionClassName + " individual, got " + arguments.get(argumentNumber));
   }
 
-  @NonNull private Instant getArgumentAsAnInstant(int argumentNumber,
+  private @NonNull Instant getArgumentAsAnInstant(int argumentNumber,
     @NonNull List<@NonNull SWRLBuiltInArgument> arguments, int granularity)
     throws SWRLBuiltInException, TemporalException
   {
@@ -787,7 +787,7 @@ public class SWRLBuiltInLibraryImpl extends AbstractSWRLBuiltInLibrary
       return false;
   }
 
-  @NonNull private Instant validInstantIndividual2Instant(@NonNull IRI individualIRI, int granularity)
+  private @NonNull Instant validInstantIndividual2Instant(@NonNull IRI individualIRI, int granularity)
     throws SWRLBuiltInException, TemporalException
   {
     String datetimeString = getDataPropertyValueAsAString(getBuiltInBridge(), individualIRI,
@@ -796,7 +796,7 @@ public class SWRLBuiltInLibraryImpl extends AbstractSWRLBuiltInLibrary
     return new Instant(this.temporal, datetimeString, granularity);
   }
 
-  @NonNull private Period validPeriodIndividual2Period(@NonNull IRI individualIRI, int granularity)
+  private @NonNull Period validPeriodIndividual2Period(@NonNull IRI individualIRI, int granularity)
     throws SWRLBuiltInException, TemporalException
   {
     String startDatetimeString = getDataPropertyValueAsAString(getBuiltInBridge(), individualIRI,
@@ -807,7 +807,7 @@ public class SWRLBuiltInLibraryImpl extends AbstractSWRLBuiltInLibrary
     return new Period(this.temporal, startDatetimeString, finishDatetimeString, granularity);
   }
 
-  @NonNull private Period extendedPropositionIndividual2Period(@NonNull IRI extendedPropositionIRI, int granularity)
+  private @NonNull Period extendedPropositionIndividual2Period(@NonNull IRI extendedPropositionIRI, int granularity)
     throws SWRLBuiltInException, TemporalException
   {
     IRI validTimeIRI = getObjectPropertyValueAsIRI(getBuiltInBridge(), extendedPropositionIRI,
@@ -819,7 +819,7 @@ public class SWRLBuiltInLibraryImpl extends AbstractSWRLBuiltInLibrary
       throw new SWRLBuiltInException("expecting valid period value for extended proposition " + extendedPropositionIRI);
   }
 
-  @NonNull private Instant extendedPropositionIndividual2Instant(@NonNull IRI extendedPropositionIRI, int granularity)
+  private @NonNull Instant extendedPropositionIndividual2Instant(@NonNull IRI extendedPropositionIRI, int granularity)
     throws SWRLBuiltInException, TemporalException
   {
     IRI validTimeIRI = getObjectPropertyValueAsIRI(getBuiltInBridge(), extendedPropositionIRI,
@@ -832,7 +832,7 @@ public class SWRLBuiltInLibraryImpl extends AbstractSWRLBuiltInLibrary
         "expecting valid instant value for extended proposition " + extendedPropositionIRI);
   }
 
-  @NonNull private IRI getObjectPropertyValueAsIRI(@NonNull SWRLBuiltInBridge bridge, @NonNull IRI individualIRI,
+  private @NonNull IRI getObjectPropertyValueAsIRI(@NonNull SWRLBuiltInBridge bridge, @NonNull IRI individualIRI,
     @NonNull IRI propertyIRI)
   {
     Set<@NonNull OWLObjectPropertyAssertionAxiom> axioms = new HashSet<>(); // TODO Get assertions for this individual/property
@@ -848,7 +848,7 @@ public class SWRLBuiltInLibraryImpl extends AbstractSWRLBuiltInLibrary
     return true; // TODO Implement isOWLIndividualOfType
   }
 
-  @NonNull private String getDataPropertyValueAsAString(@NonNull SWRLBuiltInBridge bridge, @NonNull IRI individualIRI,
+  private @NonNull String getDataPropertyValueAsAString(@NonNull SWRLBuiltInBridge bridge, @NonNull IRI individualIRI,
     @NonNull IRI propertyIRI)
   {
     Set<@NonNull OWLDataPropertyAssertionAxiom> axioms = new HashSet<>(); // TODO Get assertions for this individual/property
@@ -915,7 +915,7 @@ public class SWRLBuiltInLibraryImpl extends AbstractSWRLBuiltInLibrary
     return integerValue.longValue();
   }
 
-  @NonNull private IRI createIRI(@NonNull String fullName) throws SWRLBuiltInException
+  private @NonNull IRI createIRI(@NonNull String fullName) throws SWRLBuiltInException
   {
     try {
       return IRI.create(fullName);

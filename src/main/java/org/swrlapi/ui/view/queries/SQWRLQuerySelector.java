@@ -13,7 +13,7 @@ import java.util.Optional;
  */
 class SQWRLQuerySelector
 {
-  @NonNull private final SWRLRulesTableView swrlRulesTableView;
+  private final @NonNull SWRLRulesTableView swrlRulesTableView;
 
   public SQWRLQuerySelector(@NonNull SWRLRulesTableView swrlRulesTableView)
   {

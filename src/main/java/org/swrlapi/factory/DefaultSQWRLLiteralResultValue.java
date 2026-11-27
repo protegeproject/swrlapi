@@ -46,7 +46,7 @@ class DefaultSQWRLLiteralResultValue extends DefaultLiteral implements SQWRLLite
     return true;
   }
 
-  @NonNull @Override public SQWRLLiteralResultValue asLiteralResult()
+  @Override public @NonNull SQWRLLiteralResultValue asLiteralResult()
   {
     return this;
   }
@@ -116,71 +116,71 @@ class DefaultSQWRLLiteralResultValue extends DefaultLiteral implements SQWRLLite
     return false;
   }
 
-  @NonNull @Override public SQWRLEntityResultValue asEntityResult() throws SQWRLException
+  @Override public @NonNull SQWRLEntityResultValue asEntityResult() throws SQWRLException
   {
     throw new SQWRLException(getClass().getName() + " is not a " + SQWRLEntityResultValue.class.getName());
   }
 
-  @NonNull @Override public SQWRLExpressionResultValue asExpressionResult() throws SQWRLException
+  @Override public @NonNull SQWRLExpressionResultValue asExpressionResult() throws SQWRLException
   {
     throw new SQWRLException(getClass().getName() + " is not a " + SQWRLExpressionResultValue.class.getName());
   }
 
-  @NonNull @Override public SQWRLClassResultValue asClassResult() throws SQWRLException
+  @Override public @NonNull SQWRLClassResultValue asClassResult() throws SQWRLException
   {
     throw new SQWRLException(getClass().getName() + " is not a " + SQWRLClassResultValue.class.getName());
   }
 
-  @NonNull @Override public SQWRLClassExpressionResultValue asClassExpressionResult() throws SQWRLException
+  @Override public @NonNull SQWRLClassExpressionResultValue asClassExpressionResult() throws SQWRLException
   {
     throw new SQWRLException(getClass().getName() + " is not a " + SQWRLClassExpressionResultValue.class.getName());
   }
 
-  @NonNull @Override public SQWRLNamedIndividualResultValue asNamedIndividualResult() throws SQWRLException
+  @Override public @NonNull SQWRLNamedIndividualResultValue asNamedIndividualResult() throws SQWRLException
   {
     throw new SQWRLException(getClass().getName() + " is not a " + SQWRLNamedIndividualResultValue.class.getName());
   }
 
-  @NonNull @Override public SQWRLIndividualResultValue asIndividualResult() throws SQWRLException
+  @Override public @NonNull SQWRLIndividualResultValue asIndividualResult() throws SQWRLException
   {
     throw new SQWRLException(getClass().getName() + " is not a " + SQWRLIndividualResultValue.class.getName());
   }
 
-  @NonNull @Override public SQWRLObjectPropertyResultValue asObjectPropertyResult() throws SQWRLException
+  @Override public @NonNull SQWRLObjectPropertyResultValue asObjectPropertyResult() throws SQWRLException
   {
     throw new SQWRLException(getClass().getName() + " is not an " + SQWRLObjectPropertyResultValue.class.getName());
   }
 
-  @NonNull @Override public SQWRLObjectPropertyExpressionResultValue asObjectPropertyExpressionResult()
+  @Override public @NonNull SQWRLObjectPropertyExpressionResultValue asObjectPropertyExpressionResult()
     throws SQWRLException
   {
     throw new SQWRLException(
       getClass().getName() + " is not an " + SQWRLObjectPropertyExpressionResultValue.class.getName());
   }
 
-  @NonNull @Override public SQWRLDataPropertyResultValue asDataPropertyResult() throws SQWRLException
+  @Override public @NonNull SQWRLDataPropertyResultValue asDataPropertyResult() throws SQWRLException
   {
     throw new SQWRLException(getClass().getName() + " is not an " + SQWRLDataPropertyResultValue.class.getName());
   }
 
-  @NonNull @Override public SQWRLDataPropertyExpressionResultValue asDataPropertyExpressionResult()
+  @Override public @NonNull SQWRLDataPropertyExpressionResultValue asDataPropertyExpressionResult()
     throws SQWRLException
   {
     throw new SQWRLException(
       getClass().getName() + " is not an " + SQWRLDataPropertyExpressionResultValue.class.getName());
   }
 
-  @NonNull @Override public SQWRLAnnotationPropertyResultValue asAnnotationPropertyResult() throws SQWRLException
+  @Override public @NonNull SQWRLAnnotationPropertyResultValue asAnnotationPropertyResult() throws SQWRLException
   {
     throw new SQWRLException(getClass().getName() + " is not an " + SQWRLAnnotationPropertyResultValue.class.getName());
   }
 
-  @NonNull @Override public SQWRLDatatypeResultValue asDatatypeResult() throws SQWRLException
+  @Override public @NonNull SQWRLDatatypeResultValue asDatatypeResult() throws SQWRLException
   {
     throw new SQWRLException(getClass().getName() + " is not a " + SQWRLDatatypeResultValue.class.getName());
   }
 
-  @NonNull @Override public SQWRLDataRangeResultValue asDataRangeResult() throws SQWRLException
+  @Override public @NonNull SQWRLDataRangeResultValue asDataRangeResult() throws SQWRLException
   {
     throw new SQWRLException(getClass().getName() + " is not a " + SQWRLDataRangeResultValue.class.getName());
   }

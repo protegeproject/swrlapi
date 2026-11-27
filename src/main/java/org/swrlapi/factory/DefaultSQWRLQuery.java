@@ -34,18 +34,20 @@ import static org.semanticweb.owlapi.util.OWLAPIStreamUtils.asList;
 
 class DefaultSQWRLQuery implements SQWRLQuery
 {
-  @NonNull private final String queryName;
-  @NonNull private final List<@NonNull SWRLAtom> bodyAtoms;
-  @NonNull private final List<@NonNull SWRLAtom> headAtoms;
-  @NonNull private final SQWRLResultManager sqwrlResult;
+  private final @NonNull String queryName;
+  private final @NonNull List<@NonNull SWRLAtom> bodyAtoms;
+  private final @NonNull List<@NonNull SWRLAtom> headAtoms;
+  private final @NonNull SQWRLResultManager sqwrlResult;
   // Map of collection name to group arguments. Applies only to grouped collections.
-  @NonNull private final Map<@NonNull String, @NonNull List<@NonNull SWRLBuiltInArgument>> collectionGroupArgumentsMap;
-  @NonNull private final IRIResolver iriResolver;
-  @NonNull private final LiteralFactory literalFactory;
-  @NonNull private final String comment;
+  private final @NonNull Map<@NonNull String, @NonNull List<@NonNull SWRLBuiltInArgument>> collectionGroupArgumentsMap;
+  private final @NonNull IRIResolver iriResolver;
+  private final @NonNull LiteralFactory literalFactory;
+  private final @NonNull String comment;
 
   private boolean active; // Like a SWRL rule, a SQWRL query can also be active or inactive.
 
+  // Private query preprocessing uses the fields initialized before these calls.
+  @SuppressWarnings("nullness:method.invocation")
   public DefaultSQWRLQuery(@NonNull String queryName, @NonNull List<@NonNull SWRLAtom> bodyAtoms,
     @NonNull List<@NonNull SWRLAtom> headAtoms, boolean active, @NonNull String comment,
     @NonNull LiteralFactory literalFactory, @NonNull IRIResolver iriResolver) throws SWRLBuiltInException
@@ -64,22 +66,22 @@ class DefaultSQWRLQuery implements SQWRLQuery
     generateBuiltInAtomVariableDependencies();
   }
 
-  @NonNull @Override public String getQueryName()
+  @Override public @NonNull String getQueryName()
   {
     return this.queryName;
   }
 
-  @NonNull @Override public List<@NonNull SWRLAtom> getHeadAtoms()
+  @Override public @NonNull List<@NonNull SWRLAtom> getHeadAtoms()
   {
     return Collections.unmodifiableList(this.headAtoms);
   }
 
-  @NonNull @Override public List<@NonNull SWRLAtom> getBodyAtoms()
+  @Override public @NonNull List<@NonNull SWRLAtom> getBodyAtoms()
   {
     return Collections.unmodifiableList(this.bodyAtoms);
   }
 
-  @NonNull @Override public SQWRLResult getSQWRLResult() throws SQWRLException
+  @Override public @NonNull SQWRLResult getSQWRLResult() throws SQWRLException
   {
     if (!this.sqwrlResult.isPrepared()) {
       this.sqwrlResult.prepared();
@@ -88,7 +90,7 @@ class DefaultSQWRLQuery implements SQWRLQuery
     return this.sqwrlResult;
   }
 
-  @NonNull @Override public SQWRLResultGenerator getSQWRLResultGenerator()
+  @Override public @NonNull SQWRLResultGenerator getSQWRLResultGenerator()
   {
     return this.sqwrlResult;
   }
@@ -98,7 +100,7 @@ class DefaultSQWRLQuery implements SQWRLQuery
     return !getBuiltInAtomsFromBody(SQWRLNames.getCollectionMakeBuiltInNames()).isEmpty();
   }
 
-  @NonNull @Override public List<@NonNull SWRLAPIBuiltInAtom> getBuiltInAtomsFromBody(
+  @Override public @NonNull List<@NonNull SWRLAPIBuiltInAtom> getBuiltInAtomsFromBody(
     @NonNull Set<@NonNull String> builtInNames)
   {
     return getBuiltInAtoms(getBodyAtoms(), builtInNames);
@@ -109,7 +111,7 @@ class DefaultSQWRLQuery implements SQWRLQuery
     this.active = isActive;
   }
 
-  @NonNull @Override public String getComment()
+  @Override public @NonNull String getComment()
   {
     return this.comment;
   }
@@ -119,7 +121,7 @@ class DefaultSQWRLQuery implements SQWRLQuery
     return this.active;
   }
 
-  @NonNull @Override public List<@NonNull SWRLAtom> getSQWRLPhase1BodyAtoms()
+  @Override public @NonNull List<@NonNull SWRLAtom> getSQWRLPhase1BodyAtoms()
   {
     List<@NonNull SWRLAtom> result = new ArrayList<>();
 
@@ -135,7 +137,7 @@ class DefaultSQWRLQuery implements SQWRLQuery
     return result;
   }
 
-  @NonNull @Override public List<@NonNull SWRLAtom> getSQWRLPhase2BodyAtoms()
+  @Override public @NonNull List<@NonNull SWRLAtom> getSQWRLPhase2BodyAtoms()
   {
     List<@NonNull SWRLAtom> result = new ArrayList<>();
 
@@ -172,18 +174,18 @@ class DefaultSQWRLQuery implements SQWRLQuery
     return getBuiltInAtoms(getHeadAtoms());
   }
 
-  @NonNull private List<@NonNull SWRLAPIBuiltInAtom> getBuiltInAtomsFromHead(@NonNull Set<@NonNull String> builtInNames)
+  private @NonNull List<@NonNull SWRLAPIBuiltInAtom> getBuiltInAtomsFromHead(@NonNull Set<@NonNull String> builtInNames)
   {
     return getBuiltInAtoms(getHeadAtoms(), builtInNames);
   }
 
-  @NonNull private List<@NonNull SWRLAPIBuiltInAtom> getBuiltInAtoms(@NonNull List<@NonNull SWRLAtom> atoms)
+  private @NonNull List<@NonNull SWRLAPIBuiltInAtom> getBuiltInAtoms(@NonNull List<@NonNull SWRLAtom> atoms)
   {
     return atoms.stream().filter(atom -> atom instanceof SWRLAPIBuiltInAtom).map(atom -> (SWRLAPIBuiltInAtom)atom)
       .collect(Collectors.toList());
   }
 
-  @NonNull private List<@NonNull SWRLAPIBuiltInAtom> getBuiltInAtoms(@NonNull List<@NonNull SWRLAtom> atoms,
+  private @NonNull List<@NonNull SWRLAPIBuiltInAtom> getBuiltInAtoms(@NonNull List<@NonNull SWRLAtom> atoms,
     @NonNull Set<@NonNull String> builtInNames)
   {
     List<@NonNull SWRLAPIBuiltInAtom> result = new ArrayList<>();
@@ -657,9 +659,11 @@ class DefaultSQWRLQuery implements SQWRLQuery
         variableName -> collectionNames.contains(variableName) && this.collectionGroupArgumentsMap
           .containsKey(variableName)).forEach(variableName -> {
         // The variable refers to a grouped collection.
-        builtInAtom.addArguments(this.collectionGroupArgumentsMap.get(variableName));
+        builtInAtom.addArguments(Optional.ofNullable(this.collectionGroupArgumentsMap.get(variableName))
+          .orElseThrow(() -> new IllegalStateException("missing internal map entry")));
         // Append each collections's group arguments to built-in.
-        allOperandCollectionGroupArguments.addAll(this.collectionGroupArgumentsMap.get(variableName));
+        allOperandCollectionGroupArguments.addAll(Optional.ofNullable(this.collectionGroupArgumentsMap.get(variableName))
+          .orElseThrow(() -> new IllegalStateException("missing internal map entry")));
       });
 
       if (isSQWRLCollectionCreateOperation(builtInAtom)) {
@@ -782,7 +786,8 @@ class DefaultSQWRLQuery implements SQWRLQuery
           Set<@NonNull String> pathVariableNames = new HashSet<>();
 
           for (String rootVariableName : pathMap.keySet()) {
-            pathMap.get(rootVariableName).stream()
+            Optional.ofNullable(pathMap.get(rootVariableName))
+              .orElseThrow(() -> new IllegalStateException("missing internal map entry")).stream()
               .filter(path -> !Collections.disjoint(path, thisAtomReferencedVariableNames)).forEach(path -> {
               pathVariableNames.addAll(path);
               pathVariableNames.add(rootVariableName);
@@ -840,7 +845,8 @@ class DefaultSQWRLQuery implements SQWRLQuery
           if (!matchingRootVariableNames.isEmpty()) { // Found existing path(s) that use these variables - add them to
             // existing path(s)
             for (String matchingRootVariableName : matchingRootVariableNames) {
-              Set<@NonNull Set<@NonNull String>> paths = pathMap.get(matchingRootVariableName);
+              Set<@NonNull Set<@NonNull String>> paths = Optional.ofNullable(pathMap.get(matchingRootVariableName))
+                .orElseThrow(() -> new IllegalStateException("missing internal map entry"));
               Set<@NonNull Set<@NonNull String>> matchedPaths = paths.stream()
                 .filter(path -> !Collections.disjoint(path, dependentVariables)).collect(Collectors.toSet());
               for (Set<@NonNull String> matchedPath : matchedPaths) {
@@ -853,7 +859,8 @@ class DefaultSQWRLQuery implements SQWRLQuery
           } else {
             // Did not loadExternalSWRLBuiltInLibraries existing path for this root using these variables - add
             // dependent variables as new path
-            Set<@NonNull Set<@NonNull String>> paths = pathMap.get(rootVariableName);
+            Set<@NonNull Set<@NonNull String>> paths = Optional.ofNullable(pathMap.get(rootVariableName))
+              .orElseThrow(() -> new IllegalStateException("missing internal map entry"));
             paths.add(Collections.unmodifiableSet(dependentVariables));
           }
         }
@@ -863,7 +870,8 @@ class DefaultSQWRLQuery implements SQWRLQuery
           // Found existing paths that use the atom's variables - add all the variables (none of which is a root) to
           // each path
           for (String matchingRootVariableName : matchingRootVariableNames) {
-            Set<@NonNull Set<@NonNull String>> paths = pathMap.get(matchingRootVariableName);
+            Set<@NonNull Set<@NonNull String>> paths = Optional.ofNullable(pathMap.get(matchingRootVariableName))
+              .orElseThrow(() -> new IllegalStateException("missing internal map entry"));
             Set<@NonNull Set<@NonNull String>> matchedPaths = paths.stream()
               .filter(path -> !Collections.disjoint(path, currentAtomReferencedVariableNames))
               .collect(Collectors.toSet());
@@ -892,20 +900,21 @@ class DefaultSQWRLQuery implements SQWRLQuery
     }
   }
 
-  @NonNull private Set<@NonNull String> getMatchingPaths(
+  private @NonNull Set<@NonNull String> getMatchingPaths(
     @NonNull Map<@NonNull String, @NonNull Set<@NonNull Set<@NonNull String>>> pathMap, @NonNull String variableName)
   {
     return getMatchingRootVariableNames(pathMap, Collections.singleton(variableName));
   }
 
-  @NonNull private Set<@NonNull String> getMatchingRootVariableNames(
+  private @NonNull Set<@NonNull String> getMatchingRootVariableNames(
     @NonNull Map<@NonNull String, @NonNull Set<@NonNull Set<@NonNull String>>> pathMap,
     @NonNull Set<@NonNull String> variableNames)
   {
     Set<@NonNull String> matchingRootVariableNames = new HashSet<>();
 
     for (String rootVariableName : pathMap.keySet()) {
-      Set<@NonNull Set<@NonNull String>> pathsWithSameRoot = pathMap.get(rootVariableName);
+      Set<@NonNull Set<@NonNull String>> pathsWithSameRoot = Optional.ofNullable(pathMap.get(rootVariableName))
+        .orElseThrow(() -> new IllegalStateException("missing internal map entry"));
       matchingRootVariableNames.addAll(
         pathsWithSameRoot.stream().filter(path -> !Collections.disjoint(path, variableNames))
           .map(path -> rootVariableName).collect(Collectors.toList()));
@@ -913,7 +922,7 @@ class DefaultSQWRLQuery implements SQWRLQuery
     return matchingRootVariableNames;
   }
 
-  @NonNull private Set<@NonNull String> getReferencedVariableNames(@NonNull SWRLAtom atom) throws SWRLBuiltInException
+  private @NonNull Set<@NonNull String> getReferencedVariableNames(@NonNull SWRLAtom atom) throws SWRLBuiltInException
   {
     Set<@NonNull String> referencedVariableNames = new HashSet<>();
 

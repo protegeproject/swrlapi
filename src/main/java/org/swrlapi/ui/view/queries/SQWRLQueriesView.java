@@ -21,8 +21,8 @@ public class SQWRLQueriesView extends JSplitPane implements SWRLAPIView
 
   private static final double SPLIT_PANE_RESIZE_WEIGHT = 0.6;
 
-  @NonNull private final SWRLRulesTableView swrlRulesTableView;
-  @NonNull private final SQWRLQueryExecutionView sqwrlQueryExecutionView;
+  private final @NonNull SWRLRulesTableView swrlRulesTableView;
+  private final @NonNull SQWRLQueryExecutionView sqwrlQueryExecutionView;
 
   public SQWRLQueriesView(@NonNull SQWRLQueryEngineModel queryEngineModel,
     @NonNull SWRLRuleEngineDialogManager dialogManager) throws SWRLAPIException

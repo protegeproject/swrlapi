@@ -14,7 +14,7 @@ class DefaultSQWRLDataPropertyExpressionResultValue extends DefaultSQWRLExpressi
 
   @Override public boolean isDataPropertyExpression() { return true; }
 
-  @NonNull @Override public SQWRLDataPropertyExpressionResultValue asDataPropertyExpressionResult()
+  @Override public @NonNull SQWRLDataPropertyExpressionResultValue asDataPropertyExpressionResult()
     throws SQWRLException
   {
     return this;

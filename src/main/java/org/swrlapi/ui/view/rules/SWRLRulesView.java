@@ -22,8 +22,8 @@ public class SWRLRulesView extends JSplitPane implements SWRLAPIView
 
 	private static final double SPLIT_PANE_RESIZE_WEIGHT = 0.6;
 
-	@NonNull private final SWRLRulesTableView ruleTablesView;
-	@NonNull private final SWRLRuleExecutionView ruleExecutionView;
+	private final @NonNull SWRLRulesTableView ruleTablesView;
+	private final @NonNull SWRLRuleExecutionView ruleExecutionView;
 
 	public SWRLRulesView(@NonNull SWRLRuleEngineModel ruleEngineModel, @NonNull SWRLRuleEngineDialogManager dialogManager)
 			throws SWRLAPIException

@@ -12,79 +12,79 @@ import java.net.URI;
 
 class DefaultLiteralFactory implements LiteralFactory
 {
-  @NonNull private final OWLLiteralFactory owlLiteralFactory;
+  private final @NonNull OWLLiteralFactory owlLiteralFactory;
 
   public DefaultLiteralFactory()
   {
     this.owlLiteralFactory = SWRLAPIInternalFactory.createOWLLiteralFactory();
   }
 
-  @NonNull @Override public Literal getLiteral(byte b)
+  @Override public @NonNull Literal getLiteral(byte b)
   {
     return SWRLAPIInternalFactory.createLiteral(getOWLLiteralFactory().getOWLLiteral(b));
   }
 
-  @NonNull @Override public Literal getLiteral(short s)
+  @Override public @NonNull Literal getLiteral(short s)
   {
     return SWRLAPIInternalFactory.createLiteral(getOWLLiteralFactory().getOWLLiteral(s));
   }
 
-  @NonNull @Override public Literal getLiteral(float value)
+  @Override public @NonNull Literal getLiteral(float value)
   {
     return SWRLAPIInternalFactory.createLiteral(getOWLLiteralFactory().getOWLLiteral(value));
   }
 
-  @NonNull @Override public Literal getLiteral(int value)
+  @Override public @NonNull Literal getLiteral(int value)
   {
     return SWRLAPIInternalFactory.createLiteral(getOWLLiteralFactory().getOWLLiteral(value));
   }
 
-  @NonNull @Override public Literal getLiteral(double value)
+  @Override public @NonNull Literal getLiteral(double value)
   {
     return SWRLAPIInternalFactory.createLiteral(getOWLLiteralFactory().getOWLLiteral(value));
   }
 
-  @NonNull @Override public Literal getLiteral(@NonNull String value)
+  @Override public @NonNull Literal getLiteral(@NonNull String value)
   {
     return SWRLAPIInternalFactory.createLiteral(getOWLLiteralFactory().getOWLLiteral(value));
   }
 
-  @NonNull @Override public Literal getLiteral(boolean value)
+  @Override public @NonNull Literal getLiteral(boolean value)
   {
     return SWRLAPIInternalFactory.createLiteral(getOWLLiteralFactory().getOWLLiteral(value));
   }
 
-  @NonNull @Override public Literal getLiteral(@NonNull URI uri)
+  @Override public @NonNull Literal getLiteral(@NonNull URI uri)
   {
     return SWRLAPIInternalFactory.createLiteral(getOWLLiteralFactory().getOWLLiteral(uri));
   }
 
-  @NonNull @Override public Literal getLiteral(@NonNull XSDDate date)
+  @Override public @NonNull Literal getLiteral(@NonNull XSDDate date)
   {
     return SWRLAPIInternalFactory.createLiteral(getOWLLiteralFactory().getOWLLiteral(date));
   }
 
-  @NonNull @Override public Literal getLiteral(@NonNull XSDTime time)
+  @Override public @NonNull Literal getLiteral(@NonNull XSDTime time)
   {
     return SWRLAPIInternalFactory.createLiteral(getOWLLiteralFactory().getOWLLiteral(time));
   }
 
-  @NonNull @Override public Literal getLiteral(@NonNull XSDDateTime datetime)
+  @Override public @NonNull Literal getLiteral(@NonNull XSDDateTime datetime)
   {
     return SWRLAPIInternalFactory.createLiteral(getOWLLiteralFactory().getOWLLiteral(datetime));
   }
 
-  @NonNull @Override public Literal getLiteral(@NonNull XSDDuration duration)
+  @Override public @NonNull Literal getLiteral(@NonNull XSDDuration duration)
   {
     return SWRLAPIInternalFactory.createLiteral(getOWLLiteralFactory().getOWLLiteral(duration));
   }
 
-  @NonNull @Override public Literal getLiteral(@NonNull OWLLiteral literal)
+  @Override public @NonNull Literal getLiteral(@NonNull OWLLiteral literal)
   {
     return SWRLAPIInternalFactory.createLiteral(literal);
   }
 
-  @NonNull private OWLLiteralFactory getOWLLiteralFactory()
+  private @NonNull OWLLiteralFactory getOWLLiteralFactory()
   {
     return this.owlLiteralFactory;
   }

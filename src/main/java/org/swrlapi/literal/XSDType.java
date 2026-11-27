@@ -7,10 +7,10 @@ import org.semanticweb.owlapi.model.IRI;
 /**
  * Base class for the small set of temporal XSD types provided by the SWRLAPI.
  */
-abstract class XSDType<T> implements Comparable<T>
+abstract class XSDType<T extends @NonNull Object> implements Comparable<T>
 {
-  @NonNull private final String content;
-  @NonNull private final IRI iri;
+  private final @NonNull String content;
+  private final @NonNull IRI iri;
 
   protected XSDType(@NonNull String content, @NonNull IRI iri)
   {
@@ -18,14 +18,14 @@ abstract class XSDType<T> implements Comparable<T>
     this.iri = iri;
   }
 
-  @NonNull public String getContent() { return this.content; }
+  public @NonNull String getContent() { return this.content; }
 
-   @NonNull @SideEffectFree @Override public String toString()
+   @SideEffectFree @Override public @NonNull String toString()
   {
     return this.content;
   }
 
-  @NonNull public IRI getIRI()
+  public @NonNull IRI getIRI()
   {
     return this.iri;
   }

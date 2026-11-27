@@ -22,7 +22,7 @@ public class DefaultOWL2RLPersistenceLayer implements OWL2RLPersistenceLayer
     this.disabledRules = new HashSet<>();
   }
 
-  @NonNull @Override public Set<OWL2RLNames.OWL2RLRule> getEnabledRules()
+  @Override public @NonNull Set<OWL2RLNames.OWL2RLRule> getEnabledRules()
   {
     // If not explicitly disabled, assume enabled
     Set<OWL2RLNames.OWL2RLRule> enabledRules = new HashSet<>();

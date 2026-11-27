@@ -63,6 +63,19 @@ public class SWRLBuiltInArgumentContractTest
     return values;
   }
 
+  @Test public void everyArgumentKindHonorsNullableEqualsAndVisitorResults() throws Exception
+  {
+    List<SWRLBuiltInArgument> values = examples();
+    assertFalse(values.isEmpty());
+    OWLObjectVisitorEx<Object> owlVisitor = new OWLObjectVisitorEx<Object>() { };
+    SWRLObjectVisitorEx<Object> swrlVisitor = new SWRLObjectVisitorEx<Object>() { };
+    for (SWRLBuiltInArgument value : values) {
+      assertFalse(value.equals(null));
+      assertNull(value.accept(owlVisitor));
+      assertNull(value.accept(swrlVisitor));
+    }
+  }
+
   @Test public void comparisonIsReflexiveAntisymmetricTransitiveAndConsistentWithEquals() throws Exception
   {
     List<SWRLBuiltInArgument> values = examples();

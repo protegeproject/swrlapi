@@ -18,7 +18,7 @@ class DefaultSQWRLCollectionVariableBuiltInArgument extends DefaultSWRLVariableB
 {
   private static final long serialVersionUID = 1L;
 
-  @NonNull private final String queryName, collectionName, collectionGroupID;
+  private final @NonNull String queryName, collectionName, collectionGroupID;
 
   public DefaultSQWRLCollectionVariableBuiltInArgument(@NonNull IRI variableIRI, @NonNull String queryName,
     @NonNull String collectionName, @NonNull String collectionGroupID)
@@ -29,7 +29,7 @@ class DefaultSQWRLCollectionVariableBuiltInArgument extends DefaultSWRLVariableB
     this.collectionGroupID = collectionGroupID;
   }
 
-  @NonNull @Override public SWRLBuiltInArgumentType<?> getSWRLBuiltInArgumentType()
+  @Override public @NonNull SWRLBuiltInArgumentType<?> getSWRLBuiltInArgumentType()
   {
     return SWRLBuiltInArgumentType.COLLECTION_VARIABLE;
   }
@@ -39,22 +39,22 @@ class DefaultSQWRLCollectionVariableBuiltInArgument extends DefaultSWRLVariableB
     return this.collectionGroupID;
   }
 
-  @NonNull @Override public String getQueryName()
+  @Override public @NonNull String getQueryName()
   {
     return this.queryName;
   }
 
-  @NonNull @Override public String getCollectionName()
+  @Override public @NonNull String getCollectionName()
   {
     return this.collectionName;
   }
 
-  @NonNull @Override public SQWRLCollectionVariableBuiltInArgument asCollectionVariable() throws SWRLBuiltInException
+  @Override public @NonNull SQWRLCollectionVariableBuiltInArgument asCollectionVariable() throws SWRLBuiltInException
   {
     return this;
   }
 
-  @NonNull @Override public <@NonNull T> T accept(@NonNull SWRLBuiltInArgumentVisitorEx<@NonNull T> visitor)
+  @Override public @NonNull <@NonNull T> T accept(@NonNull SWRLBuiltInArgumentVisitorEx<@NonNull T> visitor)
   {
     return visitor.visit(this);
   }

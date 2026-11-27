@@ -17,8 +17,8 @@ public class OWL2RLTablesControlView extends JPanel implements SWRLAPIView
 {
   private static final long serialVersionUID = 1L;
 
-  @NonNull private final OWL2RLModel owl2RLModel;
-  @NonNull private final List<@NonNull OWL2RLRuleTableActivationButton> ruleTableActivationButtons;
+  private final @NonNull OWL2RLModel owl2RLModel;
+  private final @NonNull List<@NonNull OWL2RLRuleTableActivationButton> ruleTableActivationButtons;
 
   public OWL2RLTablesControlView(@NonNull OWL2RLModel owl2RLModel)
   {

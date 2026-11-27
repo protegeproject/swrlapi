@@ -59,7 +59,7 @@ public class SWRLBuiltInLibraryImpl extends AbstractSWRLBuiltInLibrary
     "subtractYearMonthDurationFromDateTime", "subtractDayTimeDurationFromDateTime", "addYearMonthDurationToDate",
     "addDayTimeDurationToDate", "subtractYearMonthDurationFromDate", "subtractDayTimeDurationFromDate",
     "addDayTimeDurationToTime", "subtractDayTimeDurationFromTime", "subtractDateTimesYieldingYearMonthDuration",
-    "subtractDateTimesYieldingYearMonthDuration", "resolveURI", "anyURI", "listConcat", "listIntersection",
+    "subtractDateTimesYieldingDayTimeDuration", "resolveURI", "anyURI", "listConcat", "listIntersection",
     "listSubtraction", "member", "length", "first", "rest", "sublist", "empty" };
 
   private static final String SWRLBPrefix = "swrlb:";
@@ -1014,18 +1014,7 @@ public class SWRLBuiltInLibraryImpl extends AbstractSWRLBuiltInLibrary
   public boolean multiplyYearMonthDuration(@NonNull List<@NonNull SWRLBuiltInArgument> arguments)
     throws SWRLBuiltInException
   {
-    checkNumberOfArgumentsEqualTo(3, arguments.size());
-
-    org.apache.axis.types.Duration duration2 = getArgumentAsAnAxisDuration(1, arguments);
-    BigDecimal factor = getArgumentAsADecimal(2, arguments);
-    org.apache.axis.types.Duration operationDuration;
-    try {
-      operationDuration = XSDTimeUtil.multiplyYearMonthDuration(duration2, factor);
-    } catch (IllegalArgumentException | ArithmeticException e) {
-      throw new SWRLBuiltInException("Invalid duration arithmetic: " + e.getMessage(), e);
-    }
-
-    return processResultArgument(arguments, 0, axisDuration2XSDDuration(operationDuration));
+    return scaleDuration(arguments, true, false);
   }
 
   /**
@@ -1036,18 +1025,7 @@ public class SWRLBuiltInLibraryImpl extends AbstractSWRLBuiltInLibrary
   public boolean divideYearMonthDuration(@NonNull List<@NonNull SWRLBuiltInArgument> arguments)
     throws SWRLBuiltInException
   {
-    checkNumberOfArgumentsEqualTo(3, arguments.size());
-
-    org.apache.axis.types.Duration duration2 = getArgumentAsAnAxisDuration(1, arguments);
-    BigDecimal factor = getArgumentAsADecimal(2, arguments);
-    org.apache.axis.types.Duration operationDuration;
-    try {
-      operationDuration = XSDTimeUtil.divideYearMonthDuration(duration2, factor);
-    } catch (IllegalArgumentException | ArithmeticException e) {
-      throw new SWRLBuiltInException("Invalid duration arithmetic: " + e.getMessage(), e);
-    }
-
-    return processResultArgument(arguments, 0, axisDuration2XSDDuration(operationDuration));
+    return scaleDuration(arguments, true, true);
   }
 
   /**
@@ -1094,18 +1072,7 @@ public class SWRLBuiltInLibraryImpl extends AbstractSWRLBuiltInLibrary
   public boolean multiplyDayTimeDuration(@NonNull List<@NonNull SWRLBuiltInArgument> arguments)
     throws SWRLBuiltInException
   {
-    checkNumberOfArgumentsEqualTo(3, arguments.size());
-
-    org.apache.axis.types.Duration duration2 = getArgumentAsAnAxisDuration(1, arguments);
-    BigDecimal factor = getArgumentAsADecimal(2, arguments);
-    org.apache.axis.types.Duration operationDuration;
-    try {
-      operationDuration = XSDTimeUtil.multiplyDayTimeDuration(duration2, factor);
-    } catch (IllegalArgumentException | ArithmeticException e) {
-      throw new SWRLBuiltInException("Invalid duration arithmetic: " + e.getMessage(), e);
-    }
-
-    return processResultArgument(arguments, 0, axisDuration2XSDDuration(operationDuration));
+    return scaleDuration(arguments, false, false);
   }
 
   /**
@@ -1116,18 +1083,7 @@ public class SWRLBuiltInLibraryImpl extends AbstractSWRLBuiltInLibrary
   public boolean divideDayTimeDuration(@NonNull List<@NonNull SWRLBuiltInArgument> arguments)
     throws SWRLBuiltInException
   {
-    checkNumberOfArgumentsEqualTo(3, arguments.size());
-
-    org.apache.axis.types.Duration duration2 = getArgumentAsAnAxisDuration(1, arguments);
-    BigDecimal factor = getArgumentAsADecimal(2, arguments);
-    org.apache.axis.types.Duration operationDuration;
-    try {
-      operationDuration = XSDTimeUtil.divideDayTimeDuration(duration2, factor);
-    } catch (IllegalArgumentException | ArithmeticException e) {
-      throw new SWRLBuiltInException("Invalid duration arithmetic: " + e.getMessage(), e);
-    }
-
-    return processResultArgument(arguments, 0, axisDuration2XSDDuration(operationDuration));
+    return scaleDuration(arguments, false, true);
   }
 
   /**
@@ -1170,13 +1126,7 @@ public class SWRLBuiltInLibraryImpl extends AbstractSWRLBuiltInLibrary
   public boolean addYearMonthDurationToDateTime(@NonNull List<@NonNull SWRLBuiltInArgument> arguments)
     throws SWRLBuiltInException
   {
-    checkNumberOfArgumentsEqualTo(3, arguments.size());
-
-    java.util.Date date = getXSDDateTimeArgumentAsAUtilDate(1, arguments);
-    org.apache.axis.types.Duration duration = getArgumentAsAnAxisDuration(2, arguments);
-    java.util.Date operationUtilDate = XSDTimeUtil.addYearMonthDurationToUtilDate(date, duration);
-
-    return processResultArgument(arguments, 0, utilDate2XSDDateTime(operationUtilDate));
+    return shiftCalendar(arguments, "DateTime", true, false);
   }
 
   /**
@@ -1187,13 +1137,7 @@ public class SWRLBuiltInLibraryImpl extends AbstractSWRLBuiltInLibrary
   public boolean subtractYearMonthDurationFromDateTime(@NonNull List<@NonNull SWRLBuiltInArgument> arguments)
     throws SWRLBuiltInException
   {
-    checkNumberOfArgumentsEqualTo(3, arguments.size());
-
-    java.util.Date date = getXSDDateTimeArgumentAsAUtilDate(1, arguments);
-    org.apache.axis.types.Duration duration = getArgumentAsAnAxisDuration(2, arguments);
-    java.util.Date operationUtilDate = XSDTimeUtil.subtractYearMonthDurationFromUtilDate(date, duration);
-
-    return processResultArgument(arguments, 0, utilDate2XSDDateTime(operationUtilDate));
+    return shiftCalendar(arguments, "DateTime", true, true);
   }
 
   /**
@@ -1204,13 +1148,7 @@ public class SWRLBuiltInLibraryImpl extends AbstractSWRLBuiltInLibrary
   public boolean addDayTimeDurationToDateTime(@NonNull List<@NonNull SWRLBuiltInArgument> arguments)
     throws SWRLBuiltInException
   {
-    checkNumberOfArgumentsEqualTo(3, arguments.size());
-
-    java.util.Date date = getXSDDateTimeArgumentAsAUtilDate(1, arguments);
-    org.apache.axis.types.Duration duration = getArgumentAsAnAxisDuration(2, arguments);
-    java.util.Date operationUtilDate = XSDTimeUtil.addDayTimeDurationToUtilDate(date, duration);
-
-    return processResultArgument(arguments, 0, utilDate2XSDDateTime(operationUtilDate));
+    return shiftCalendar(arguments, "DateTime", false, false);
   }
 
   /**
@@ -1221,13 +1159,7 @@ public class SWRLBuiltInLibraryImpl extends AbstractSWRLBuiltInLibrary
   public boolean subtractDayTimeDurationFromDateTime(@NonNull List<@NonNull SWRLBuiltInArgument> arguments)
     throws SWRLBuiltInException
   {
-    checkNumberOfArgumentsEqualTo(3, arguments.size());
-
-    java.util.Date date = getXSDDateTimeArgumentAsAUtilDate(1, arguments);
-    org.apache.axis.types.Duration duration = getArgumentAsAnAxisDuration(2, arguments);
-    java.util.Date operationUtilDate = XSDTimeUtil.subtractDayTimeDurationFromUtilDate(date, duration);
-
-    return processResultArgument(arguments, 0, utilDate2XSDDateTime(operationUtilDate));
+    return shiftCalendar(arguments, "DateTime", false, true);
   }
 
   /**
@@ -1238,13 +1170,7 @@ public class SWRLBuiltInLibraryImpl extends AbstractSWRLBuiltInLibrary
   public boolean addYearMonthDurationToDate(@NonNull List<@NonNull SWRLBuiltInArgument> arguments)
     throws SWRLBuiltInException
   {
-    checkNumberOfArgumentsEqualTo(3, arguments.size());
-
-    java.util.Date date = getXSDDateArgumentAsAUtilDate(1, arguments);
-    org.apache.axis.types.Duration duration = getArgumentAsAnAxisDuration(2, arguments);
-    java.util.Date operationUtilDate = XSDTimeUtil.addYearMonthDurationToUtilDate(date, duration);
-
-    return processResultArgument(arguments, 0, utilDate2XSDDate(operationUtilDate));
+    return shiftCalendar(arguments, "Date", true, false);
   }
 
   /**
@@ -1255,13 +1181,7 @@ public class SWRLBuiltInLibraryImpl extends AbstractSWRLBuiltInLibrary
   public boolean subtractYearMonthDurationFromDate(@NonNull List<@NonNull SWRLBuiltInArgument> arguments)
     throws SWRLBuiltInException
   {
-    checkNumberOfArgumentsEqualTo(3, arguments.size());
-
-    java.util.Date date = getXSDDateArgumentAsAUtilDate(1, arguments);
-    org.apache.axis.types.Duration duration = getArgumentAsAnAxisDuration(2, arguments);
-    java.util.Date operationUtilDate = XSDTimeUtil.subtractYearMonthDurationFromUtilDate(date, duration);
-
-    return processResultArgument(arguments, 0, utilDate2XSDDate(operationUtilDate));
+    return shiftCalendar(arguments, "Date", true, true);
   }
 
   /**
@@ -1272,13 +1192,7 @@ public class SWRLBuiltInLibraryImpl extends AbstractSWRLBuiltInLibrary
   public boolean addDayTimeDurationToDate(@NonNull List<@NonNull SWRLBuiltInArgument> arguments)
     throws SWRLBuiltInException
   {
-    checkNumberOfArgumentsEqualTo(3, arguments.size());
-
-    java.util.Date date = getXSDDateArgumentAsAUtilDate(1, arguments);
-    org.apache.axis.types.Duration duration = getArgumentAsAnAxisDuration(2, arguments);
-    java.util.Date operationUtilDate = XSDTimeUtil.addDayTimeDurationToUtilDate(date, duration);
-
-    return processResultArgument(arguments, 0, utilDate2XSDDate(operationUtilDate));
+    return shiftCalendar(arguments, "Date", false, false);
   }
 
   /**
@@ -1289,13 +1203,7 @@ public class SWRLBuiltInLibraryImpl extends AbstractSWRLBuiltInLibrary
   public boolean subtractDayTimeDurationFromDate(@NonNull List<@NonNull SWRLBuiltInArgument> arguments)
     throws SWRLBuiltInException
   {
-    checkNumberOfArgumentsEqualTo(3, arguments.size());
-
-    java.util.Date date = getXSDDateArgumentAsAUtilDate(1, arguments);
-    org.apache.axis.types.Duration duration = getArgumentAsAnAxisDuration(2, arguments);
-    java.util.Date operationUtilDate = XSDTimeUtil.subtractDayTimeDurationFromUtilDate(date, duration);
-
-    return processResultArgument(arguments, 0, utilDate2XSDDate(operationUtilDate));
+    return shiftCalendar(arguments, "Date", false, true);
   }
 
   /**
@@ -1306,13 +1214,7 @@ public class SWRLBuiltInLibraryImpl extends AbstractSWRLBuiltInLibrary
   public boolean addDayTimeDurationToTime(@NonNull List<@NonNull SWRLBuiltInArgument> arguments)
     throws SWRLBuiltInException
   {
-    checkNumberOfArgumentsEqualTo(3, arguments.size());
-
-    org.apache.axis.types.Time time = getArgumentAsAnAxisTime(1, arguments);
-    org.apache.axis.types.Duration duration = getArgumentAsAnAxisDuration(2, arguments);
-    org.apache.axis.types.Time operationTime = XSDTimeUtil.addDayTimeDurationToTime(time, duration);
-
-    return processResultArgument(arguments, 0, axisTime2XSDTime(operationTime));
+    return shiftCalendar(arguments, "Time", false, false);
   }
 
   /**
@@ -1323,13 +1225,7 @@ public class SWRLBuiltInLibraryImpl extends AbstractSWRLBuiltInLibrary
   public boolean subtractDayTimeDurationFromTime(@NonNull List<@NonNull SWRLBuiltInArgument> arguments)
     throws SWRLBuiltInException
   {
-    checkNumberOfArgumentsEqualTo(3, arguments.size());
-
-    org.apache.axis.types.Time time = getArgumentAsAnAxisTime(1, arguments);
-    org.apache.axis.types.Duration duration = getArgumentAsAnAxisDuration(2, arguments);
-    org.apache.axis.types.Time operationTime = XSDTimeUtil.subtractDayTimeDurationFromTime(time, duration);
-
-    return processResultArgument(arguments, 0, axisTime2XSDTime(operationTime));
+    return shiftCalendar(arguments, "Time", false, true);
   }
 
   /**
@@ -1589,6 +1485,97 @@ public class SWRLBuiltInLibraryImpl extends AbstractSWRLBuiltInLibrary
       return (argument1.equals(operationResult));
   }
 
+  private boolean scaleDuration(List<SWRLBuiltInArgument> arguments, boolean months, boolean divide)
+    throws SWRLBuiltInException
+  {
+    checkNumberOfArgumentsEqualTo(3, arguments.size());
+    org.apache.axis.types.Duration result;
+    try {
+      org.apache.axis.types.Duration duration = getArgumentAsAnAxisDuration(1, arguments);
+      OWLLiteral literal = getArgumentAsAnOWLLiteral(2, arguments);
+      BigDecimal factor;
+      if (literal.isFloat() || literal.isDouble()) {
+        String lexical = literal.getLiteral().trim();
+        String number = lexical.equals("INF") ? "Infinity" : lexical.equals("-INF") ? "-Infinity" : lexical;
+        double value = literal.isFloat() ? Float.parseFloat(number) : Double.parseDouble(number);
+        if (Double.isNaN(value))
+          throw new IllegalArgumentException("NaN is not a duration scaling factor");
+        if (Double.isInfinite(value)) {
+          if (!divide)
+            throw new ArithmeticException("infinite duration result");
+          // Multiplication by zero also validates the duration subtype.
+          result = months ? XSDTimeUtil.multiplyYearMonthDuration(duration, BigDecimal.ZERO)
+            : XSDTimeUtil.multiplyDayTimeDuration(duration, BigDecimal.ZERO);
+          return processResultArgument(arguments, 0, axisDuration2XSDDuration(result));
+        }
+        factor = value == 0 ? BigDecimal.ZERO : getArgumentAsADecimal(2, arguments);
+      } else
+        factor = getArgumentAsADecimal(2, arguments);
+      if (months)
+        result = divide ? XSDTimeUtil.divideYearMonthDuration(duration, factor)
+          : XSDTimeUtil.multiplyYearMonthDuration(duration, factor);
+      else
+        result = divide ? XSDTimeUtil.divideDayTimeDuration(duration, factor)
+          : XSDTimeUtil.multiplyDayTimeDuration(duration, factor);
+    } catch (SWRLBuiltInException | IllegalArgumentException | ArithmeticException e) {
+      throw new SWRLBuiltInException("Invalid duration arithmetic: " + e.getMessage(), e);
+    }
+    return processResultArgument(arguments, 0, axisDuration2XSDDuration(result));
+  }
+
+  private boolean shiftCalendar(List<SWRLBuiltInArgument> arguments, String type, boolean months, boolean subtract)
+    throws SWRLBuiltInException
+  {
+    checkNumberOfArgumentsEqualTo(3, arguments.size());
+    try {
+      String lexical = type.equals("DateTime") ? getArgumentAsADateTime(1, arguments).getContent()
+        : type.equals("Date") ? getArgumentAsADate(1, arguments).getContent() : getArgumentAsATime(1, arguments).getContent();
+      javax.xml.datatype.DatatypeFactory factory = javax.xml.datatype.DatatypeFactory.newDefaultInstance();
+      javax.xml.datatype.XMLGregorianCalendar calendar = factory.newXMLGregorianCalendar(lexical);
+      javax.xml.datatype.Duration duration = factory.newDuration(getArgumentAsADuration(2, arguments).getContent());
+      if (months ? duration.getDays() != 0 || duration.getHours() != 0 || duration.getMinutes() != 0
+        || duration.getField(javax.xml.datatype.DatatypeConstants.SECONDS) != null
+        && ((BigDecimal)duration.getField(javax.xml.datatype.DatatypeConstants.SECONDS)).signum() != 0
+        : duration.getYears() != 0 || duration.getMonths() != 0)
+        throw new IllegalArgumentException("Expected a " + (months ? "year-month" : "day-time") + " duration");
+      // XML calendar arithmetic retains the input offset (or its absence), independent of the JVM timezone.
+      javax.xml.datatype.Duration shift = subtract ? duration.negate() : duration;
+      if (months) calendar.add(shift);
+      else addCalendarDayTime(calendar, shift, factory);
+      String value = calendar.toXMLFormat();
+      if (type.equals("DateTime")) return processResultArgument(arguments, 0, new XSDDateTime(value));
+      if (type.equals("Date")) return processResultArgument(arguments, 0, new XSDDate(value));
+      return processResultArgument(arguments, 0, new XSDTime(value));
+    } catch (IllegalArgumentException | ArithmeticException | java.time.DateTimeException e) {
+      throw new SWRLBuiltInException("Invalid calendar arithmetic: " + e.getMessage(), e);
+    }
+  }
+
+  private void addCalendarDayTime(javax.xml.datatype.XMLGregorianCalendar calendar,
+    javax.xml.datatype.Duration duration, javax.xml.datatype.DatatypeFactory factory)
+  {
+    BigDecimal seconds = BigDecimal.valueOf(duration.getDays()).multiply(BigDecimal.valueOf(86400))
+      .add(BigDecimal.valueOf(duration.getHours()).multiply(BigDecimal.valueOf(3600)))
+      .add(BigDecimal.valueOf(duration.getMinutes()).multiply(BigDecimal.valueOf(60)));
+    Number fraction = duration.getField(javax.xml.datatype.DatatypeConstants.SECONDS);
+    if (fraction != null) seconds = seconds.add((BigDecimal)fraction);
+    seconds = seconds.multiply(BigDecimal.valueOf(duration.getSign()));
+    BigDecimal[] daysAndSeconds = seconds.divideAndRemainder(BigDecimal.valueOf(86400));
+    // XMLGregorianCalendar.add walks one month at a time for large day counts.
+    // Shift whole days directly, leaving at most one day for its precise fractional arithmetic.
+    if (calendar.getYear() != javax.xml.datatype.DatatypeConstants.FIELD_UNDEFINED) {
+      int year = calendar.getEonAndYear().intValueExact();
+      java.time.LocalDate date = java.time.LocalDate.of(year < 0 ? year + 1 : year,
+        calendar.getMonth(), calendar.getDay()).plusDays(daysAndSeconds[0].longValueExact());
+      calendar.setYear(date.getYear() <= 0 ? date.getYear() - 1 : date.getYear());
+      calendar.setMonth(date.getMonthValue());
+      calendar.setDay(date.getDayOfMonth());
+    }
+    BigDecimal remainder = daysAndSeconds[1];
+    calendar.add(factory.newDuration(remainder.signum() >= 0, null, null,
+      BigInteger.ZERO, BigInteger.ZERO, BigInteger.ZERO, remainder.abs()));
+  }
+
   private org.apache.axis.types.Duration getArgumentAsAnAxisDuration(int argumentNumber,
     @NonNull List<@NonNull SWRLBuiltInArgument> arguments) throws SWRLBuiltInException
   {
@@ -1636,42 +1623,42 @@ public class SWRLBuiltInLibraryImpl extends AbstractSWRLBuiltInLibrary
     }
   }
 
-  @NonNull private XSDDate utilDate2XSDDate(java.util.Date utilDate)
+  private @NonNull XSDDate utilDate2XSDDate(java.util.Date utilDate)
   {
     return new XSDDate(XSDTimeUtil.utilDate2XSDDateString(utilDate));
   }
 
-  @NonNull private XSDDate dateString2XSDDate(@NonNull String date)
+  private @NonNull XSDDate dateString2XSDDate(@NonNull String date)
   {
     return new XSDDate(date);
   }
 
-  @NonNull private XSDDateTime utilDate2XSDDateTime(java.util.@NonNull Date utilDate)
+  private @NonNull XSDDateTime utilDate2XSDDateTime(java.util.@NonNull Date utilDate)
   {
     return new XSDDateTime(XSDTimeUtil.utilDate2XSDDateTimeString(utilDate));
   }
 
-  @NonNull private XSDDateTime dateTimeString2XSDDateTime(@NonNull String dateTime)
+  private @NonNull XSDDateTime dateTimeString2XSDDateTime(@NonNull String dateTime)
   {
     return new XSDDateTime(dateTime);
   }
 
-  @NonNull private XSDDuration axisDuration2XSDDuration(org.apache.axis.types.@NonNull Duration duration)
+  private @NonNull XSDDuration axisDuration2XSDDuration(org.apache.axis.types.@NonNull Duration duration)
   {
     return new XSDDuration(XSDTimeUtil.axisDuration2XSDDurationString(duration));
   }
 
-  @NonNull private XSDTime axisTime2XSDTime(org.apache.axis.types.@NonNull Time time)
+  private @NonNull XSDTime axisTime2XSDTime(org.apache.axis.types.@NonNull Time time)
   {
     return new XSDTime(time.toString());
   }
 
-  @NonNull private XSDTime timeString2XSDTime(@NonNull String time)
+  private @NonNull XSDTime timeString2XSDTime(@NonNull String time)
   {
     return new XSDTime(time);
   }
 
-  @Nullable private String substringAfter(@Nullable String str, @Nullable String separator)
+  private @Nullable String substringAfter(@Nullable String str, @Nullable String separator)
   {
     if (str == null || str.length() == 0) {
       return str;
@@ -1686,7 +1673,7 @@ public class SWRLBuiltInLibraryImpl extends AbstractSWRLBuiltInLibrary
     return str.substring(pos + separator.length());
   }
 
-  @Nullable private String substringBefore(@Nullable String str, @Nullable String separator)
+  private @Nullable String substringBefore(@Nullable String str, @Nullable String separator)
   {
     if (str == null || str.length() == 0 || separator == null) {
       return str;

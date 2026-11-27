@@ -13,7 +13,7 @@ import java.util.List;
  */
 class Instant
 {
-  @NonNull private final Temporal temporal;
+  private final @NonNull Temporal temporal;
   private long granuleCount; // Granule count since 1 C.E.
   private int granularity;
 
@@ -171,12 +171,12 @@ class Instant
     return resultGranuleCount;
   }
 
-  @NonNull public String getDatetimeString() throws TemporalException
+  public @NonNull String getDatetimeString() throws TemporalException
   {
     return getDatetimeString(Temporal.FINEST);
   }
 
-  @NonNull public String getDatetimeString(int g) throws TemporalException
+  public @NonNull String getDatetimeString(int g) throws TemporalException
   {
     long localGranuleCount = getGranuleCount(g);
 
@@ -212,12 +212,12 @@ class Instant
     return (this.granuleCount == 0);
   }
 
-   @NonNull @SideEffectFree public String toString(int g) throws TemporalException
+   @SideEffectFree public @NonNull String toString(int g) throws TemporalException
   {
     return getDatetimeString(g);
   }
 
-   @NonNull @SideEffectFree @Override public String toString()
+   @SideEffectFree @Override public @NonNull String toString()
   {
     try {
       return toString(Temporal.FINEST);
@@ -336,7 +336,7 @@ class Instant
   }
 
   // Take a list of instants and remove duplicate identical elements.
-  @NonNull public List<@NonNull Instant> coalesce(@NonNull List<@NonNull Instant> instants, int g) throws TemporalException
+  public @NonNull List<@NonNull Instant> coalesce(@NonNull List<@NonNull Instant> instants, int g) throws TemporalException
   {
     Instant i1, i2;
     List<@NonNull Instant> resultList = new ArrayList<>();

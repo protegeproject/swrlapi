@@ -23,5 +23,5 @@ class DefaultSQWRLNamedIndividualResultValue extends DefaultSQWRLEntityResultVal
     return true;
   }
 
-  @NonNull @Override public String getRendering() { return getShortName(); }
+  @Override public @NonNull String getRendering() { return getShortName(); }
 }

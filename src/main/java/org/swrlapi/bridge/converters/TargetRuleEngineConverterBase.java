@@ -11,14 +11,14 @@ import java.util.Optional;
  */
 public abstract class TargetRuleEngineConverterBase implements TargetRuleEngineConverter
 {
-  @NonNull private final SWRLRuleEngineBridge bridge;
+  private final @NonNull SWRLRuleEngineBridge bridge;
 
   protected TargetRuleEngineConverterBase(@NonNull SWRLRuleEngineBridge bridge)
   {
     this.bridge = bridge;
   }
 
-  @NonNull protected String iri2PrefixedName(IRI iri)
+  protected @NonNull String iri2PrefixedName(IRI iri)
   {
     Optional<@NonNull String> prefixedName = this.bridge.getIRIResolver().iri2PrefixedName(iri);
 
@@ -28,7 +28,7 @@ public abstract class TargetRuleEngineConverterBase implements TargetRuleEngineC
       throw new IllegalArgumentException("could not get prefixed name for IRI " + iri);
   }
 
-  @NonNull protected SWRLRuleEngineBridge getBridge()
+  protected @NonNull SWRLRuleEngineBridge getBridge()
   {
     return this.bridge;
   }

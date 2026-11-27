@@ -1,5 +1,6 @@
 package org.swrlapi.exceptions;
 
+import org.checkerframework.checker.nullness.qual.Nullable;
 import org.checkerframework.checker.nullness.qual.NonNull;
 
 public class IncompatibleSWRLBuiltInClassException extends SWRLBuiltInLibraryException
@@ -7,7 +8,7 @@ public class IncompatibleSWRLBuiltInClassException extends SWRLBuiltInLibraryExc
   private static final long serialVersionUID = 1L;
 
   public IncompatibleSWRLBuiltInClassException(@NonNull String className, @NonNull String message,
-    @NonNull Throwable cause)
+    @Nullable Throwable cause)
   {
     super("incompatible Java built-in class " + className + ": " + message, cause);
   }

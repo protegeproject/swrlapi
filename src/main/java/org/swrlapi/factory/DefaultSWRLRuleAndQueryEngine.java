@@ -43,10 +43,10 @@ import java.util.stream.Collectors;
  */
 class DefaultSWRLRuleAndQueryEngine implements SWRLRuleEngine, SQWRLQueryEngine
 {
-  @NonNull private final SWRLAPIOWLOntology swrlapiOWLOntology;
-  @NonNull private final TargetSWRLRuleEngine targetSWRLRuleEngine;
-  @NonNull private final SWRLBuiltInBridgeController builtInBridgeController;
-  @NonNull private final SWRLRuleEngineBridgeController ruleEngineBridgeController;
+  private final @NonNull SWRLAPIOWLOntology swrlapiOWLOntology;
+  private final @NonNull TargetSWRLRuleEngine targetSWRLRuleEngine;
+  private final @NonNull SWRLBuiltInBridgeController builtInBridgeController;
+  private final @NonNull SWRLRuleEngineBridgeController ruleEngineBridgeController;
 
   public DefaultSWRLRuleAndQueryEngine(@NonNull SWRLAPIOWLOntology swrlapiOWLOntology,
     @NonNull TargetSWRLRuleEngine targetSWRLRuleEngine,
@@ -111,7 +111,7 @@ class DefaultSWRLRuleAndQueryEngine implements SWRLRuleEngine, SQWRLQueryEngine
     exportInferredOWLAxioms();
   }
 
-  @NonNull @Override public SQWRLResult runSQWRLQuery(@NonNull String queryName) throws SQWRLException
+  @Override public @NonNull SQWRLResult runSQWRLQuery(@NonNull String queryName) throws SQWRLException
   {
     try {
       importSQWRLQueryAndOWLAxioms(queryName);
@@ -148,7 +148,7 @@ class DefaultSWRLRuleAndQueryEngine implements SWRLRuleEngine, SQWRLQueryEngine
     }
   }
 
-  @NonNull @Override public SQWRLResult runSQWRLQuery(@NonNull String queryName, @NonNull String queryText)
+  @Override public @NonNull SQWRLResult runSQWRLQuery(@NonNull String queryName, @NonNull String queryText)
     throws SWRLParseException, SQWRLException
   {
     createSQWRLQuery(queryName, queryText);
@@ -156,32 +156,32 @@ class DefaultSWRLRuleAndQueryEngine implements SWRLRuleEngine, SQWRLQueryEngine
     return runSQWRLQuery(queryName);
   }
 
-  @NonNull @Override public SQWRLResult getSQWRLResult(@NonNull String queryName) throws SQWRLException
+  @Override public @NonNull SQWRLResult getSQWRLResult(@NonNull String queryName) throws SQWRLException
   {
     return this.swrlapiOWLOntology.getSQWRLResult(queryName);
   }
 
-  @NonNull @Override public Set<@NonNull SQWRLQuery> getSQWRLQueries()
+  @Override public @NonNull Set<@NonNull SQWRLQuery> getSQWRLQueries()
   {
     return this.swrlapiOWLOntology.getSQWRLQueries();
   }
 
-  @NonNull @Override public Set<@NonNull String> getSQWRLQueryNames()
+  @Override public @NonNull Set<@NonNull String> getSQWRLQueryNames()
   {
     return this.swrlapiOWLOntology.getSQWRLQueryNames();
   }
 
-  @NonNull @Override public SQWRLQueryRenderer createSQWRLQueryRenderer()
+  @Override public @NonNull SQWRLQueryRenderer createSQWRLQueryRenderer()
   {
     return this.swrlapiOWLOntology.createSQWRLQueryRenderer();
   }
 
-  @NonNull public OWLOntology getOWLOntology()
+  public @NonNull OWLOntology getOWLOntology()
   {
     return getSWRLAPIOWLOntology().getOWLOntology();
   }
 
-  @NonNull @Override public OWL2RLEngine getOWL2RLEngine()
+  @Override public @NonNull OWL2RLEngine getOWL2RLEngine()
   {
     return this.targetSWRLRuleEngine.getOWL2RLEngine();
   }
@@ -235,7 +235,7 @@ class DefaultSWRLRuleAndQueryEngine implements SWRLRuleEngine, SQWRLQueryEngine
 
   // Convenience methods to display the contents of the bridge
 
-  @NonNull @Override public Set<@NonNull SWRLAPIRule> getSWRLRules()
+  @Override public @NonNull Set<@NonNull SWRLAPIRule> getSWRLRules()
   {
     return this.swrlapiOWLOntology.getSWRLRules();
   }
@@ -245,13 +245,13 @@ class DefaultSWRLRuleAndQueryEngine implements SWRLRuleEngine, SQWRLQueryEngine
     return this.swrlapiOWLOntology.getSWRLRule(ruleName);
   }
 
-  @NonNull @Override public SWRLAPIRule createSWRLRule(@NonNull String ruleName, @NonNull String rule)
+  @Override public @NonNull SWRLAPIRule createSWRLRule(@NonNull String ruleName, @NonNull String rule)
     throws SWRLParseException, SWRLBuiltInException
   {
     return this.swrlapiOWLOntology.createSWRLRule(ruleName, rule);
   }
 
-  @NonNull @Override public SWRLAPIRule createSWRLRule(@NonNull String ruleName, @NonNull String rule,
+  @Override public @NonNull SWRLAPIRule createSWRLRule(@NonNull String ruleName, @NonNull String rule,
     @NonNull String comment, boolean isActive) throws SWRLParseException, SWRLBuiltInException
   {
     return this.swrlapiOWLOntology.createSWRLRule(ruleName, rule, comment, isActive);
@@ -278,62 +278,62 @@ class DefaultSWRLRuleAndQueryEngine implements SWRLRuleEngine, SQWRLQueryEngine
     return this.swrlapiOWLOntology.isSWRLBuiltIn(shortName);
   }
 
-  @NonNull @Override public Set<@NonNull IRI> getSWRLBuiltInIRIs()
+  @Override public @NonNull Set<@NonNull IRI> getSWRLBuiltInIRIs()
   {
     return Collections.unmodifiableSet(this.swrlapiOWLOntology.getSWRLBuiltInIRIs());
   }
 
-  @NonNull @Override public SWRLParser createSWRLParser()
+  @Override public @NonNull SWRLParser createSWRLParser()
   {
     return this.swrlapiOWLOntology.createSWRLParser();
   }
 
-  @NonNull @Override public SWRLAutoCompleter createSWRLAutoCompleter()
+  @Override public @NonNull SWRLAutoCompleter createSWRLAutoCompleter()
   {
     return this.swrlapiOWLOntology.createSWRLAutoCompleter();
   }
 
-  @NonNull @Override public SWRLRuleRenderer createSWRLRuleRenderer()
+  @Override public @NonNull SWRLRuleRenderer createSWRLRuleRenderer()
   {
     return this.swrlapiOWLOntology.createSWRLRuleRenderer();
   }
 
-  @NonNull @Override public Set<@NonNull OWLAxiom> getAssertedOWLAxioms()
+  @Override public @NonNull Set<@NonNull OWLAxiom> getAssertedOWLAxioms()
   {
     return this.swrlapiOWLOntology.getOWLAxioms();
   }
 
-  @NonNull @Override public Set<@NonNull OWLAxiom> getInferredOWLAxioms()
+  @Override public @NonNull Set<@NonNull OWLAxiom> getInferredOWLAxioms()
   {
     return this.ruleEngineBridgeController.getInferredOWLAxioms();
   }
 
-  @NonNull @Override public Set<@NonNull OWLAxiom> getInjectedOWLAxioms()
+  @Override public @NonNull Set<@NonNull OWLAxiom> getInjectedOWLAxioms()
   {
     return this.builtInBridgeController.getInjectedOWLAxioms();
   }
 
-  @NonNull @Override public String getRuleEngineName()
+  @Override public @NonNull String getRuleEngineName()
   {
     return this.targetSWRLRuleEngine.getTargetRuleEngineName();
   }
 
-  @NonNull @Override public String getTargetQueryEngineName()
+  @Override public @NonNull String getTargetQueryEngineName()
   {
     return this.targetSWRLRuleEngine.getTargetRuleEngineName();
   }
 
-  @NonNull @Override public String getRuleEngineVersion()
+  @Override public @NonNull String getRuleEngineVersion()
   {
     return this.targetSWRLRuleEngine.getTargetRuleEngineVersion();
   }
 
-  @NonNull @Override public String getTargetQueryEngineVersion()
+  @Override public @NonNull String getTargetQueryEngineVersion()
   {
     return this.targetSWRLRuleEngine.getTargetRuleEngineVersion();
   }
 
-  @NonNull @Override public OWLReasoner getOWLReasoner()
+  @Override public @NonNull OWLReasoner getOWLReasoner()
   {
     return this.targetSWRLRuleEngine.getOWLReasoner();
   }
@@ -344,22 +344,22 @@ class DefaultSWRLRuleAndQueryEngine implements SWRLRuleEngine, SQWRLQueryEngine
       .loadExternalSWRLBuiltInLibraries(swrlBuiltInLibraryDirectory);
   }
 
-  @NonNull @Override public Icon getRuleEngineIcon()
+  @Override public @NonNull Icon getRuleEngineIcon()
   {
     return this.targetSWRLRuleEngine.getTargetRuleEngineIcon();
   }
 
-  @NonNull @Override public Icon getTargetQueryEngineIcon()
+  @Override public @NonNull Icon getTargetQueryEngineIcon()
   {
     return this.targetSWRLRuleEngine.getTargetRuleEngineIcon();
   }
 
-  @NonNull @Override public SWRLRuleEngine getSWRLRuleEngine()
+  @Override public @NonNull SWRLRuleEngine getSWRLRuleEngine()
   {
     return this;
   }
 
-  @NonNull @Override public SWRLAPIOWLOntology getSWRLAPIOWLOntology()
+  @Override public @NonNull SWRLAPIOWLOntology getSWRLAPIOWLOntology()
   {
     return this.swrlapiOWLOntology;
   }
@@ -401,7 +401,7 @@ class DefaultSWRLRuleAndQueryEngine implements SWRLRuleEngine, SQWRLQueryEngine
     getTargetSWRLRuleEngine().defineSQWRLQuery(query);
   }
 
-  @NonNull private TargetSWRLRuleEngine getTargetSWRLRuleEngine() throws SWRLRuleEngineException
+  private @NonNull TargetSWRLRuleEngine getTargetSWRLRuleEngine() throws SWRLRuleEngineException
   {
     if (this.targetSWRLRuleEngine == null)
       throw new SWRLRuleEngineException("no target rule engine specified");
@@ -431,12 +431,12 @@ class DefaultSWRLRuleAndQueryEngine implements SWRLRuleEngine, SQWRLQueryEngine
     }
   }
 
-  @NonNull private OWLOntologyManager getOWLOntologyManager()
+  private @NonNull OWLOntologyManager getOWLOntologyManager()
   {
     return this.getSWRLAPIOWLOntology().getOWLOntologyManager();
   }
 
-  @NonNull private SWRLBuiltInBridgeController getBuiltInBridgeController()
+  private @NonNull SWRLBuiltInBridgeController getBuiltInBridgeController()
   {
     return this.builtInBridgeController;
   }

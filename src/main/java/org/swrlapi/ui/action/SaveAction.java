@@ -15,9 +15,9 @@ public class SaveAction implements ActionListener
 
   private static final String ERROR_TITLE = "Error";
 
-  @NonNull private final Component parent;
-  @NonNull private final SWRLRuleEngineDialogManager dialogManager;
-  @NonNull private final FileBackedOntologyModel ontologyModel;
+  private final @NonNull Component parent;
+  private final @NonNull SWRLRuleEngineDialogManager dialogManager;
+  private final @NonNull FileBackedOntologyModel ontologyModel;
 
   public SaveAction(@NonNull Component parent, @NonNull FileBackedOntologyModel ontologyModel,
       @NonNull SWRLRuleEngineDialogManager dialogManager)

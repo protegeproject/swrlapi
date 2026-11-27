@@ -36,28 +36,30 @@ import java.util.Set;
  */
 public class DefaultSWRLBridge implements SWRLBridge
 {
-  @NonNull private final SWRLAPIOWLOntology swrlapiOWLOntology;
-  @NonNull private final OWL2RLPersistenceLayer owl2RLPersistenceLayer;
+  private final @NonNull SWRLAPIOWLOntology swrlapiOWLOntology;
+  private final @NonNull OWL2RLPersistenceLayer owl2RLPersistenceLayer;
 
   /**
    * OWL axioms inferred by a rule engine (via the {@link #inferOWLAxiom(org.semanticweb.owlapi.model.OWLAxiom)} call).
    * A {@link org.swrlapi.core.SWRLRuleEngine} can retrieve these using the the {@link #getInjectedOWLAxioms()} call
    * after calling {@link org.swrlapi.bridge.TargetSWRLRuleEngine#runRuleEngine()}.
    */
-  @NonNull private final Set<@NonNull OWLAxiom> inferredOWLAxioms;
+  private final @NonNull Set<@NonNull OWLAxiom> inferredOWLAxioms;
 
   /**
    * OWL axioms inferred by SWRL built-ins (via the {@link #inferOWLAxiom(org.semanticweb.owlapi.model.OWLAxiom)}). A
    * {@link org.swrlapi.core.SWRLRuleEngine} can retrieve these using the {@link #getInjectedOWLAxioms()} call after
    * calling {@link org.swrlapi.bridge.TargetSWRLRuleEngine#runRuleEngine()}.
    */
-  @NonNull private final Set<@NonNull OWLAxiom> injectedOWLAxioms;
+  private final @NonNull Set<@NonNull OWLAxiom> injectedOWLAxioms;
 
   /**
    * The target rule engine implementation (e.g., Drools, Jess)
    */
-  @MonotonicNonNull private TargetSWRLRuleEngine targetSWRLRuleEngine;
+  private @MonotonicNonNull TargetSWRLRuleEngine targetSWRLRuleEngine;
 
+  // Library reset uses the initialized ontology and sets; the target engine is installed later.
+  @SuppressWarnings("nullness:argument")
   public DefaultSWRLBridge(@NonNull SWRLAPIOWLOntology swrlapiOWLOntology,
     @NonNull OWL2RLPersistenceLayer owl2RLPersistenceLayer) throws SWRLBuiltInBridgeException
   {
@@ -100,17 +102,17 @@ public class DefaultSWRLBridge implements SWRLBridge
     }
   }
 
-  @NonNull @Override public IRIResolver getIRIResolver()
+  @Override public @NonNull IRIResolver getIRIResolver()
   {
     return this.swrlapiOWLOntology.getIRIResolver();
   }
 
-  @NonNull @Override public OWL2RLPersistenceLayer getOWL2RLPersistenceLayer()
+  @Override public @NonNull OWL2RLPersistenceLayer getOWL2RLPersistenceLayer()
   {
     return this.owl2RLPersistenceLayer;
   }
 
-  @NonNull @Override public Set<@NonNull OWLAxiom> getInjectedOWLAxioms()
+  @Override public @NonNull Set<@NonNull OWLAxiom> getInjectedOWLAxioms()
   {
     return Collections.unmodifiableSet(this.injectedOWLAxioms);
   }
@@ -125,7 +127,7 @@ public class DefaultSWRLBridge implements SWRLBridge
     return this.injectedOWLAxioms.contains(axiom);
   }
 
-  @NonNull @Override public Set<@NonNull OWLAxiom> getInferredOWLAxioms()
+  @Override public @NonNull Set<@NonNull OWLAxiom> getInferredOWLAxioms()
   {
     return this.inferredOWLAxioms;
   }
@@ -142,7 +144,7 @@ public class DefaultSWRLBridge implements SWRLBridge
       this.inferredOWLAxioms.add(axiom);
   }
 
-  @NonNull @Override public List<@NonNull List<@NonNull SWRLBuiltInArgument>> invokeSWRLBuiltIn(
+  @Override public @NonNull List<@NonNull List<@NonNull SWRLBuiltInArgument>> invokeSWRLBuiltIn(
     @NonNull String ruleName, @NonNull String builtInName, int builtInIndex, boolean isInConsequent,
     @NonNull List<@NonNull SWRLBuiltInArgument> arguments) throws SWRLBuiltInException
   {
@@ -171,12 +173,12 @@ public class DefaultSWRLBridge implements SWRLBridge
     return getOWLOntology().containsIndividualInSignature(individualIRI, Imports.INCLUDED);
   }
 
-  @NonNull public SQWRLResult getSQWRLResult(@NonNull String queryName) throws SQWRLException
+  public @NonNull SQWRLResult getSQWRLResult(@NonNull String queryName) throws SQWRLException
   {
     return this.swrlapiOWLOntology.getSQWRLResult(queryName);
   }
 
-  @NonNull @Override public SQWRLResultGenerator getSQWRLResultGenerator(@NonNull String queryName)
+  @Override public @NonNull SQWRLResultGenerator getSQWRLResultGenerator(@NonNull String queryName)
     throws SQWRLException
   {
     return this.swrlapiOWLOntology.getSQWRLResultGenerator(queryName);
@@ -195,27 +197,27 @@ public class DefaultSWRLBridge implements SWRLBridge
     }
   }
 
-  @NonNull @Override public OWLOntology getOWLOntology()
+  @Override public @NonNull OWLOntology getOWLOntology()
   {
     return this.swrlapiOWLOntology.getOWLOntology();
   }
 
-  @NonNull @Override public OWLLiteralFactory getOWLLiteralFactory()
+  @Override public @NonNull OWLLiteralFactory getOWLLiteralFactory()
   {
     return getSWRLAPIOWLDataFactory().getOWLLiteralFactory();
   }
 
-  @NonNull @Override public OWLDatatypeFactory getOWLDatatypeFactory()
+  @Override public @NonNull OWLDatatypeFactory getOWLDatatypeFactory()
   {
     return getSWRLAPIOWLDataFactory().getOWLDatatypeFactory();
   }
 
-  @NonNull @Override public SWRLBuiltInArgumentFactory getSWRLBuiltInArgumentFactory()
+  @Override public @NonNull SWRLBuiltInArgumentFactory getSWRLBuiltInArgumentFactory()
   {
     return getSWRLAPIOWLDataFactory().getSWRLBuiltInArgumentFactory();
   }
 
-  @NonNull @Override public SWRLAPIOWLDataFactory getSWRLAPIOWLDataFactory()
+  @Override public @NonNull SWRLAPIOWLDataFactory getSWRLAPIOWLDataFactory()
   {
     return this.swrlapiOWLOntology.getSWRLAPIOWLDataFactory();
   }
