@@ -1,102 +1,67 @@
-SWRLAPI
-=======
+# SWRLAPI
 
-[![Build Status](https://travis-ci.org/protegeproject/swrlapi.svg?branch=master)](https://travis-ci.org/protegeproject/swrlapi)
-[![Maven Central](https://maven-badges.herokuapp.com/maven-central/edu.stanford.swrl/swrlapi/badge.svg)](https://maven-badges.herokuapp.com/maven-central/edu.stanford.swrl/swrlapi)
+SWRLAPI is a Java library for OWL-based SWRL rules and SQWRL queries, with Swing
+components for editing and running them. The `protege-6` development branch targets
+**OWLAPI 5.5.1 / SWRLAPI 2.1.5-SNAPSHOT**. It uses Java 11 bytecode and is validated
+with JDK 17. The internal OWLAPI streams migration preserves the public SWRLAPI API;
+applications moving from OWLAPI 4 must recompile against OWLAPI 5.
 
-The SWRLAPI is a Java API for working with the [OWL](http://en.wikipedia.org/wiki/Web_Ontology_Language)-based [SWRL](http://www.w3.org/Submission/SWRL/) rule and [SQWRL](https://github.com/protegeproject/swrlapi/wiki/SQWRL) query languages. 
-It includes graphical tools for editing and executing rules and queries.
+## Run a query
 
-See the [SWRLAPI Wiki](https://github.com/protegeproject/swrlapi/wiki) for documentation.
-
-A standalone [SWRLTab](https://github.com/protegeproject/swrltab) application and a [Protégé-based](http://protege.stanford.edu/) 
-[SWRLTab Plugin](https://github.com/protegeproject/swrltab-plugin), both built using this API, are also available. 
-
-#### Getting Started
-
-The following examples can be used to quickly get started with the API. A sample SWRLAPI-based project can also be found [here](https://github.com/protegeproject/swrlapi-example).
-
-The library's dependency information can be found here:
-
-[![Maven Central](https://maven-badges.herokuapp.com/maven-central/edu.stanford.swrl/swrlapi/badge.svg)](https://maven-badges.herokuapp.com/maven-central/edu.stanford.swrl/swrlapi)
-
-If you'd like to be able to execute SWRL rules or SQWRL queries you will need a SWRLAPI-based rule engine implementation. Currently, a [Drools-based SWRL rule engine implementation](https://github.com/protegeproject/swrlapi-drools-engine) is provided. This implementation is also hosted on Maven Central. Its dependency information can be found here:
-
-[![Maven Central](https://maven-badges.herokuapp.com/maven-central/edu.stanford.swrl/swrlapi-drools-engine/badge.svg)](https://maven-badges.herokuapp.com/maven-central/edu.stanford.swrl/swrlapi-drools-engine)
-
-The SWRLAPI uses the [OWLAPI](https://github.com/owlcs/owlapi) to manage OWL ontologies.
-The following example illustrates how the library can be used to create a SWRL query engine using an ontology 
-created by the OWLAPI and then execute rules in that ontology.
+Include both `edu.stanford.swrl:swrlapi:2.1.5-SNAPSHOT` and
+`edu.stanford.swrl:swrlapi-drools-engine:2.1.5-SNAPSHOT` in your application.
+Build/install the sibling snapshot sources first using the build guide below;
+these coordinates do not imply that this branch has been published to Maven Central.
 
 ```java
- // Create OWLOntology instance using the OWLAPI
- OWLOntologyManager ontologyManager = OWLManager.createOWLOntologyManager();
- OWLOntology ontology = ontologyManager.loadOntologyFromOntologyDocument(new File("/ont/Ont1.owl"));
+import org.semanticweb.owlapi.apibinding.OWLManager;
+import org.semanticweb.owlapi.model.OWLOntology;
+import org.swrlapi.factory.SWRLAPIFactory;
+import org.swrlapi.sqwrl.SQWRLQueryEngine;
+import org.swrlapi.sqwrl.SQWRLResult;
 
- // Create a SWRL rule engine using the SWRLAPI
- SWRLRuleEngine swrlRuleEngine = SWRLAPIFactory.createSWRLRuleEngine(ontology);
-
- // Run the SWRL rules in the ontology
- swrlRuleEngine.infer();
+public class QueryExample {
+  public static void main(String[] args) throws Exception {
+    OWLOntology ontology = OWLManager.createOWLOntologyManager().createOntology();
+    SQWRLQueryEngine engine = SWRLAPIFactory.createSQWRLQueryEngine(ontology);
+    SQWRLResult result = engine.runSQWRLQuery("sum", "swrlb:add(?sum, 2, 2) -> sqwrl:select(?sum)");
+    while (result.next()) {
+      System.out.println(result.getLiteral("sum").getInteger()); // 4
+    }
+  }
+}
 ```
 
-This example shows how the API can be used to create a SQWRL query engine, create and execute a SQWRL query using
-this engine, and then process the results.
+For an ontology containing rules, create a rule engine with
+`SWRLAPIFactory.createSWRLRuleEngine(ontology)` and call `infer()` to export inferred
+axioms. Its `getOWLReasoner()` accessor instead queries an isolated materialization
+without adding inferred axioms to the source ontology; dispose that reasoner when finished.
 
-```java
- // Create OWLOntology instance using the OWLAPI
- OWLOntologyManager ontologyManager = OWLManager.createOWLOntologyManager();
- OWLOntology ontology = ontologyManager.loadOntologyFromOntologyDocument(new File("/ont/Ont1.owl"));
+## Build and test
 
- // Create SQWRL query engine using the SWRLAPI
- SQWRLQueryEngine queryEngine = SWRLAPIFactory.createSQWRLQueryEngine(ontology);
+Use sibling checkouts of the parent, library, engine, example, integration tests
+and build project on `protege-6`. From their workspace root:
 
- // Create and execute a SQWRL query using the SWRLAPI
- SQWRLResult result = queryEngine.runSQWRLQuery("q1","swrlb:add(?x, 2, 2) -> sqwrl:select(?x)");
-
- // Process the SQWRL result
- if (result.next()) 
-   System.out.println("Name: " + result.getLiteral("x").getInteger());
+```sh
+mvn -B -f swrlapi-project/pom.xml -Pcore,static-analysis clean verify
 ```
 
-Extensive documentation on the SWRLAPI can be found on the [SWRLAPI Wiki](https://github.com/protegeproject/swrlapi/wiki).
+The core gate includes public rule/query/reasoner integration tests and needs no
+Protégé installation. The parent owns dependency versions. See the
+[migration guide](https://github.com/protegeproject/swrlapi-project/blob/protege-6/docs/owlapi5-migration.md)
+for OWLAPI compatibility and the exact datatype/reasoner support boundary.
 
-#### Building from Source
+## UI and extensions
 
-To build this library you must have the following items installed:
+The [standalone SWRLTab](https://github.com/protegeproject/swrltab/tree/protege-6)
+and [Protégé 6 plugin](https://github.com/protegeproject/swrltab-plugin/tree/protege-6)
+provide rule and query editors. For third-party built-ins, follow the
+[registration guide](https://github.com/protegeproject/swrltab-plugin/blob/protege-6/docs/built-in-registration.md),
+including library-declared prefixes, lifecycle and shared OSGi API identity.
+The [wiki](https://github.com/protegeproject/swrlapi/wiki) contains the SWRL/SQWRL language reference.
 
-+ [Java 11](https://www.oracle.com/java/technologies/downloads/archive/)
-+ A tool for checking out a [Git](https://git-scm.com/) repository
-+ Apache's [Maven](https://maven.apache.org/index.html)
-+ A Protégé (5.6.0 or higher) distribution. Download [here](https://protege.stanford.edu/products.php#desktop-protege).
+[Build guide](https://github.com/protegeproject/swrlapi-project/blob/protege-6/README.md) · [Runbook](https://github.com/protegeproject/swrlapi-project/blob/protege-6/ops/runbook.md) · [Roadmap](https://github.com/protegeproject/swrlapi-project/blob/protege-6/ops/roadmap.md)
 
-Get a copy of the latest code:
+## License
 
-    git clone https://github.com/protegeproject/swrlapi.git 
-
-Change into the swrlapi directory:
-
-    cd swrlapi
-
-Then build it with Maven:
-
-    mvn clean install
-
-On build completion your local Maven repository will contain the generated swrlapi-${version}.jar file.
-
-This JAR is used by the [Protégé](http://protege.stanford.edu/) [SWRLTab Plugin](https://github.com/protegeproject/swrltab-plugin)
-and by the standalone [SWRLTab](https://github.com/protegeproject/swrltab) tool.
-
-A [Build Project](https://github.com/protegeproject/swrlapi-project) is provided to build core SWRLAPI-related components.
-A project containing a [library of integration tests](https://github.com/protegeproject/swrlapi-integration-tests) is also provided.
-
-#### License
-
-This software is licensed under the [BSD 2-clause License](https://github.com/protegeproject/swrlapi/blob/master/license.txt).
-
-#### Questions
-
-If you have questions about this library, please go to the main
-Protégé website and subscribe to the [Protégé Developer Support
-mailing list](http://protege.stanford.edu/support.php#mailingListSupport).
-After subscribing, send messages to protege-dev at lists.stanford.edu.
+[BSD 2-Clause](license.txt), copyright Stanford University.
