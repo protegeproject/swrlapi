@@ -4,13 +4,13 @@
   <parent>
     <groupId>edu.stanford.swrl</groupId>
     <artifactId>swrlapi-parent</artifactId>
-    <version>2.1.5-SNAPSHOT</version>
+    <version>3.0.0</version>
     <relativePath>../swrlapi-parent/pom.xml</relativePath>
   </parent>
   
   <groupId>edu.stanford.swrl</groupId>
   <artifactId>swrlapi</artifactId>
-  <version>2.1.5-SNAPSHOT</version>
+  <version>3.0.0</version>
   <packaging>bundle</packaging>
   <name>SWRLAPI</name>
   <description>Java  API for working with SWRL rules and SQWRL queries</description>
@@ -20,7 +20,7 @@
     <connection>scm:git:git@github.com:protegeproject/swrlapi.git</connection>
     <developerConnection>scm:git:git@github.com:protegeproject/swrlapi.git</developerConnection>
     <url>https://github.com/protegeproject/swrlapi</url>
-    <tag>HEAD</tag>
+    <tag>release-3.0.0</tag>
   </scm>
 
   <issueManagement>
