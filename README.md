@@ -2,7 +2,7 @@ SWRLAPI
 =======
 
 [![Build Status](https://travis-ci.org/protegeproject/swrlapi.svg?branch=master)](https://travis-ci.org/protegeproject/swrlapi)
-[![Maven Central](https://maven-badges.herokuapp.com/maven-central/edu.stanford.swrl/swrlapi/badge.svg)](https://maven-badges.herokuapp.com/maven-central/edu.stanford.swrl/swrlapi)
+[![Maven Central](https://img.shields.io/maven-central/v/edu.stanford.swrl/swrlapi)](https://central.sonatype.com/artifact/edu.stanford.swrl/swrlapi)
 
 The SWRLAPI is a Java API for working with the [OWL](http://en.wikipedia.org/wiki/Web_Ontology_Language)-based [SWRL](http://www.w3.org/Submission/SWRL/) rule and [SQWRL](https://github.com/protegeproject/swrlapi/wiki/SQWRL) query languages. 
 It includes graphical tools for editing and executing rules and queries.
@@ -18,11 +18,11 @@ The following examples can be used to quickly get started with the API. A sample
 
 The library's dependency information can be found here:
 
-[![Maven Central](https://maven-badges.herokuapp.com/maven-central/edu.stanford.swrl/swrlapi/badge.svg)](https://maven-badges.herokuapp.com/maven-central/edu.stanford.swrl/swrlapi)
+[![Maven Central](https://img.shields.io/maven-central/v/edu.stanford.swrl/swrlapi)](https://central.sonatype.com/artifact/edu.stanford.swrl/swrlapi)
 
 If you'd like to be able to execute SWRL rules or SQWRL queries you will need a SWRLAPI-based rule engine implementation. Currently, a [Drools-based SWRL rule engine implementation](https://github.com/protegeproject/swrlapi-drools-engine) is provided. This implementation is also hosted on Maven Central. Its dependency information can be found here:
 
-[![Maven Central](https://maven-badges.herokuapp.com/maven-central/edu.stanford.swrl/swrlapi-drools-engine/badge.svg)](https://maven-badges.herokuapp.com/maven-central/edu.stanford.swrl/swrlapi-drools-engine)
+[![Maven Central](https://img.shields.io/maven-central/v/edu.stanford.swrl/swrlapi-drools-engine)](https://central.sonatype.com/artifact/edu.stanford.swrl/swrlapi-drools-engine)
 
 The SWRLAPI uses the [OWLAPI](https://github.com/owlcs/owlapi) to manage OWL ontologies.
 The following example illustrates how the library can be used to create a SWRL query engine using an ontology 
